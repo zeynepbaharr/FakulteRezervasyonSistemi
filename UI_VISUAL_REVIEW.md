@@ -119,3 +119,36 @@ Yerel kod commitleri: `4db02e2` (teknik bakım yetkisi), `4870c93` (ortak tasar�
 - [Mobil akademisyen listesi](05_Dynamic_Testing/Evidence/UI32/firefox-student-1-390.png)
 
 Testler: seed güvenliği/tekrar çalıştırma 3/3, hesap regresyonu 7/7. Chrome mevcut 19 testte 18 başarılı; adsız hesapta iki “Hesabım” bağlantısı seçici çakışması düzeltildi ve etkilenen mobil profil/şifre testi ayrıca başarılı çalıştı (`profile-final.txt`). Testler silinmedi veya gevşetilmedi. İlk seed geliştirmesindeki yanlış ilişki alanı `block__academic` ile düzeltildi. Yerel komut iki defa başarıyla çalıştı. Son gerçek demo tarayıcı kontrolü taşma, başlıkta e-posta ve JavaScript hatası denetler (`visual-smoke.json`). İş servisleri, modeller ve migration'lar değişmedi; önceki 181 PostgreSQL başarılı test kanıtı korunur, bu kapsamda tam PostgreSQL/performance döngüsü tekrarlanmadı. İnsan tasarım kabulü beklenir; push/merge yok.
+
+## Aşama 3.3 — Hedefli kullanılabilirlik düzeltmeleri
+
+10.12.2026 · Dal: `dilara/proje-iyilestirme` · Yerel yedek: `backup/asama33-oncesi-20261210`.
+
+Avatar, `user_avatar.html` üzerinden üst bar, sol menü ve Hesabım'da ortaklaştırıldı. Sol menüde ad-soyad/rol özeti eklendi; e-posta ana kimlik değildir. Teknik kullanıcı adları ve kimlik doğrulama alanları veritabanında korunur. Yönetici kullanıcı listesinin ilk sütunu ad-soyad, e-posta sonraki sütundur. Rezervasyon listesi ve salt okunur öğrenci alanı ad-soyad gösterir. `User.__str__` yalnız sunum metnini değiştirir; Django seçim etiketleri, ilişkili kayıtlar ve diğer nesne başlıklarında da kullanıcı adı yerine ad-soyad (adsız hesapta e-posta) görünür. Şema, parola, rol veya giriş alanı değişmedi; `makemigrations --check --dry-run` değişiklik bulmadı.
+
+Akademisyen aynı yetkili panel görünümünün `?section=overview/office/pending/history` sunum bölümleri arasında yan menüden geçer. Yeni backend özellik/endpoint eklenmedi. Genel bakışta bugünkü ve yaklaşan onaylı görüşmelerin kısa açılır özetleri ve bekleyen talep sayısı vardır. Ofis saati yönetimi, bekleyen talepler ve geçmiş aynı anda gösterilmez. Hesabım mevcut ekranında kalır. Ekleme, düzenleme, kaldırma, onay ve ret mevcut POST/CSRF/servis akışlarını kullanır. Başarı sonrası mevcut genel bakış yönlendirmesi korunur; kullanıcı ilgili bölümü menüden açabilir.
+
+Yönetici filtre bloğu “Filtreler” olarak adlandırıldı. Fakülte/tarih/durum seçenekleri açık renk kartlarda gruplanır. “Kayıt sayılarını göster/gizle” ve “Filtreleri temizle” bağlantıları Django'nun aynı sorgu bağlantılarını kullanır; filtre veya izin mantığı değiştirilmedi. Mobilde kartlar alt alta, tablolar kendi alanlarında yatay kaydırılır.
+
+Değişen kaynaklar: `templates/user_avatar.html`, `academic_navigation.html`, `academic_panel.html`, `app_navigation.html`, `app_topbar.html`, `accounts/profile.html`, `admin/change_list.html`; `static/campus.css`, `campus-admin.css`; `apps/accounts/admin.py`, `models.py` (yalnız metin gösterimi); `apps/rooms/admin.py`; `apps/appointments/browser_tests.py`, `test_ui_sections.py`. Bu rapor, AI günlüğü ve UI33 kanıtları da güncellendi. Servisler, migration'lar, demo komutu/verileri ve güvenlik katmanı değişmedi.
+
+### Güncel görseller
+
+[UI33 kanıt klasörü](05_Dynamic_Testing/Evidence/UI33/) eski kanıtlardan ayrıdır. Chrome ve Firefox'ta 1366×768 ile 390×768 boyutlarında üç rol ve akademisyenin dört bölümü için 56 tam sayfa görüntü kaydedildi. Gerçek kullanıcı girişleri, yatay taşma, üst kimlikte e-posta bulunmaması ve JavaScript hataları denetlendi. Görüntüler açılarak özet/ayrı bölümler, avatar tutarlılığı, ad-soyad sütunları ve filtre kartları incelendi.
+
+- [Akademisyen genel bakış](05_Dynamic_Testing/Evidence/UI33/chromium-academic-0-1366.png)
+- [Ofis saatleri](05_Dynamic_Testing/Evidence/UI33/chromium-academic-1-1366.png)
+- [Bekleyen talepler](05_Dynamic_Testing/Evidence/UI33/chromium-academic-2-1366.png)
+- [Randevu geçmişi](05_Dynamic_Testing/Evidence/UI33/chromium-academic-3-1366.png)
+- [Mobil Hesabım](05_Dynamic_Testing/Evidence/UI33/firefox-academic-4-390.png)
+- [Yönetici rezervasyonlar ve filtreler](05_Dynamic_Testing/Evidence/UI33/chromium-admin-3-1366.png)
+- [Mobil filtreler](05_Dynamic_Testing/Evidence/UI33/firefox-admin-3-390.png)
+- [Kullanıcı listesi](05_Dynamic_Testing/Evidence/UI33/chromium-admin-1-1366.png)
+
+### Doğrulama
+
+İki yeni sunum testi bölümlerin ayrılmasını, ad-soyad gösterimini ve durum filtresi/temizleme bağlantısını doğrular. İlk fixture denemesinde iki boş e-postanın unique kısıtı tarafından reddedilmesi düzeltildi; sonraki deneme seçim etiketinde kalan kullanıcı adını yakaladı. Bu bulgu sunum düzeltmesiyle giderildi; kısıt veya test gevşetilmedi. İlk başarısız kayıtlar `targeted-initial-*.txt` içinde korunur. Yeni iki test ve mevcut yedi hesap testi birlikte **9/9 başarılı** (`targeted.txt`). Mevcut onay/ret tarayıcı senaryoları yeni menü navigasyonuyla aynı işlemleri doğrular; test kaldırılmadı.
+
+Uygulama <http://127.0.0.1:8000/> adresinde mevcut Aşama 3.2 kurgusal veritabanıyla çalışır; giriş/çalıştırma ayrıntıları [DEMO_DATA.md](DEMO_DATA.md) içinde korunur. Kullanıcının mevcut kayıtları ve kararları değiştirilmedi. Yeni performans veya katılımcılı kullanılabilirlik testi iddia edilmez. Manuel kabul beklenir; push/merge yapılmaz.
+
+Son sonuçlar: SQLite genel regresyon **187 test / 171 başarılı / 16 beklenen atlama** (`backend.txt`; 13 PostgreSQL eş zamanlılık testi ve 3 kapsam dışı test). Yeni iki sunum testiyle yedi hesap testinin hedefli koşusu **9/9** (`targeted.txt`); bunlar genel koşuyla toplanmaz. Chrome uçtan uca **19/19** (`browser.txt`). Chrome/Firefox gerçek yerel demo kontrolü **56 görüntü / 0 JavaScript hatası**, üç rol girişi ve taşma kontrolü başarılı (`visual-smoke.json`). Son `User.__str__` düzeltmesi hedefli hesap/sunum testleri ve yeni yerel tarayıcı koşusunda doğrulandı. PostgreSQL ve performans testleri bu sunum değişikliği için tekrarlanmadı; önceki kanıtlar korundu.
