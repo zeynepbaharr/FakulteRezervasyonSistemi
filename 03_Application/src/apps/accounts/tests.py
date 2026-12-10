@@ -69,3 +69,16 @@ class ProfileTests(TestCase):
             with self.subTest(label=label):
                 self.client.force_login(user)
                 self.assertContains(self.client.get(self.profile), f"<dd>{label}</dd>", html=True)
+
+
+class TechnicalMaintenanceAccessTests(TestCase):
+    def test_group_maintenance_requires_superuser_even_with_model_permission(self):
+        from django.contrib.auth.models import Permission
+        manager = User.objects.create_user("ui-manager", role=User.Role.ADMIN, is_staff=True)
+        manager.user_permissions.add(*Permission.objects.filter(content_type__app_label="auth", content_type__model="group"))
+        self.client.force_login(manager)
+        self.assertEqual(self.client.get(reverse("admin:auth_group_changelist")).status_code, 403)
+        self.assertEqual(self.client.get(reverse("admin:auth_group_add")).status_code, 403)
+        maintainer = User.objects.create_superuser("ui-maintainer", email="maintainer@example.test")
+        self.client.force_login(maintainer)
+        self.assertEqual(self.client.get(reverse("admin:auth_group_changelist")).status_code, 200)
