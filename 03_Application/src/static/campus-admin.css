@@ -89,3 +89,5 @@ body.admin-shell { display:block; font:15px/1.55 var(--font); min-width:0; min-h
 .admin-shell #toolbar input[type=submit]:hover,.admin-shell #changelist .actions .button:hover { background:var(--background); }
 /* Native responsive.css sizes form wrappers from the viewport; use their panel instead. */
 .admin-shell .aligned .form-row > div,.admin-shell .aligned .form-row .flex-container { width:100%; max-width:100%; }
+
+.admin-shell .management-grid .stat-value { font-size:28px; line-height:1.2; font-variant-numeric:tabular-nums; }

@@ -162,3 +162,5 @@ Django BSD-3-Clause, Psycopg LGPL-3.0, Playwright ve Locust Apache-2.0, Requests
 ### Aşama 3.1 arayüz revizyonu
 
 Üç rol ortak açık tasarım sistemini kullanır. Ekran bazlı önce/sonra görüntüleri, tarayıcı kapsamı, gerçek test sonuçları ve yerel inceleme komutu [UI_VISUAL_REVIEW.md](UI_VISUAL_REVIEW.md) içindedir. Kullanıcının manuel tasarım kabulü beklenmektedir; push/merge yapılmamıştır.
+
+Aşama 3.2 sunum kurulumu: [DEMO_DATA.md](DEMO_DATA.md). `seed_demo` artık yalnız ayrı `campus-demo-*.sqlite3` dosyası ve yerel parola ortam değişkeniyle çalışır; normal veritabanında kullanılmaz.

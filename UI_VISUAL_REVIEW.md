@@ -104,3 +104,18 @@ Bu komut bu oturumda hazırlanmış yerel demo veritabanını kullanır; yeni ku
 Son hedefli kayıtlar: `*-final.txt` (takvim/durum/ekranlar), `*-field-bounds.txt` (kart içinde form alanları), `*-admin-labels.txt` (gerçek akademisyen ekleme şablonu), `*-verification-final.txt` (geçersiz bağlantı dahil). Hepsi aynı kanıt klasöründedir. Başarılı testler yalnızca yeni görsel düzeltmenin etkilediği yerlerde tekrarlandı. Native tarih/saat alanlarının iç biçimi tarayıcı/işletim sistemi diline bağlıdır; başsız Firefox ortamında bazı alanlarda AM/PM veya ay/gün yer tutucusu görülebilir. Uygulama başlıkları, durumlar ve özetler Türkçedir; native denetimlerin hedef kullanıcının Türkçe tarayıcısındaki görünümü manuel kabulde ayrıca değerlendirilebilir.
 
 Yerel kod commitleri: `4db02e2` (teknik bakım yetkisi), `4870c93` (ortak tasarım sistemi ve tarayıcı regresyonları). Kanıtlar ve bu rapor ayrıca commitlenir; eski kayıtların geçmişi korunur.
+
+## Aşama 3.2 — Doğal sunum ve son düzenlemeler
+
+10.12.2026. Yedek: `backup/asama32-oncesi-20261210`. Mevcut palet ve altyapı korunur. Kurgusal 9 hesap, 3 doğrulanmış fakülte adı, farklı kapasitede 6 oda (biri kapalı), 4 rezervasyon ve bekleyen/onaylı/reddedilmiş toplam 4 randevu oluşturulur. Gerçek ve kurgusal kayıtların ayrımı, güvenli tekrar çalıştırma ve komutlar [DEMO_DATA.md](DEMO_DATA.md) içindedir.
+
+Üst çubuk e-posta yerine ad-soyad ve iki baş harf gösterir; adsız mevcut hesaplara “Hesabım” yedeği verilir. E-posta Hesabım ekranında korunur. Ortak alt bilgi sadeleştirildi; resmî hizmet olmadığı açıklaması korundu. Yaklaşan öğrenci işlemleri kota kartından önce gelir. Kart başlıkları ve profil simgeleri güçlendirildi, kart boşluğu azaltıldı. Akademisyenin bugünkü/yaklaşan görüşmeleri başlangıçta açık gösterilir. Yönetici sayısal istatistikleri belirginleştirildi; submit düğmelerinin mevcut POST adları/izin koşulları korunarak metinleri sadeleştirildi.
+
+[Güncel kanıtlar](05_Dynamic_Testing/Evidence/UI32/): Chrome ve Firefox, 1366×768 ve 390×768, üç rolün toplam 36 gerçek ekran görüntüsü. Öğrenci oda/akademisyen listeleri, geçmişler, hesap; akademisyen paneli; yönetici özet/kullanıcı/oda listeleri. Görüntüler açılarak isimler, hizalama, metin, boşluk ve mobil düzen incelendi. Eski UI31 kanıtları korunur.
+
+- [Öğrenci](05_Dynamic_Testing/Evidence/UI32/chromium-student-0-1366.png)
+- [Akademisyen](05_Dynamic_Testing/Evidence/UI32/chromium-academic-0-1366.png)
+- [Yönetici](05_Dynamic_Testing/Evidence/UI32/firefox-admin-0-1366.png)
+- [Mobil akademisyen listesi](05_Dynamic_Testing/Evidence/UI32/firefox-student-1-390.png)
+
+Testler: seed güvenliği/tekrar çalıştırma 3/3, hesap regresyonu 7/7. Chrome mevcut 19 testte 18 başarılı; adsız hesapta iki “Hesabım” bağlantısı seçici çakışması düzeltildi ve etkilenen mobil profil/şifre testi ayrıca başarılı çalıştı (`profile-final.txt`). Testler silinmedi veya gevşetilmedi. İlk seed geliştirmesindeki yanlış ilişki alanı `block__academic` ile düzeltildi. Yerel komut iki defa başarıyla çalıştı. Son gerçek demo tarayıcı kontrolü taşma, başlıkta e-posta ve JavaScript hatası denetler (`visual-smoke.json`). İş servisleri, modeller ve migration'lar değişmedi; önceki 181 PostgreSQL başarılı test kanıtı korunur, bu kapsamda tam PostgreSQL/performance döngüsü tekrarlanmadı. İnsan tasarım kabulü beklenir; push/merge yok.
