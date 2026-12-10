@@ -69,3 +69,23 @@ class ManagementTests(TestCase):
         self.assertEqual(self.client.get(reverse("rooms")).status_code, 200)
         User.objects.filter(pk=self.student.pk).update(is_active=False)
         self.assertRedirects(self.client.get(reverse("rooms")), "/giris/?next=/")
+
+    def test_reservation_list_filters_by_faculty_and_date(self):
+        wanted = self.booking()
+        other_faculty = Faculty.objects.create(name="Diğer Fakülte")
+        other_room = Room.objects.create(name="Diğer Oda", capacity=4, faculty=other_faculty)
+        day = timezone.localtime(wanted.starts_at).date()
+        reserve(self.student.pk, other_room.pk, day, 10, 1, "individual", None)
+        previous = wanted.starts_at - timedelta(days=1)
+        Reservation.objects.create(
+            room=self.room, student=self.student, starts_at=previous,
+            ends_at=previous + timedelta(hours=1), people=1, status=Reservation.Status.COMPLETED,
+        )
+        response = self.client.get(reverse("admin:rooms_reservation_changelist"), {
+            "room__faculty__id__exact": self.faculty.pk,
+            "starts_at__year": day.year,
+            "starts_at__month": day.month,
+            "starts_at__day": day.day,
+        })
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(list(response.context["cl"].result_list), [wanted])
