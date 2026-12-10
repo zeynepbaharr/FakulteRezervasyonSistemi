@@ -1,0 +1,30 @@
+{
+  "source": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "scope": "four principal text pairs only; no full WCAG claim",
+  "pairs": [
+    {
+      "foreground": "#ffffff",
+      "background": "#2655a5",
+      "contrast": 7.18,
+      "normal_text_4_5": true
+    },
+    {
+      "foreground": "#172638",
+      "background": "#ffffff",
+      "contrast": 15.32,
+      "normal_text_4_5": true
+    },
+    {
+      "foreground": "#4b5f75",
+      "background": "#f6f8fb",
+      "contrast": 6.18,
+      "normal_text_4_5": true
+    },
+    {
+      "foreground": "#1c407d",
+      "background": "#edf2fb",
+      "contrast": 8.99,
+      "normal_text_4_5": true
+    }
+  ]
+}

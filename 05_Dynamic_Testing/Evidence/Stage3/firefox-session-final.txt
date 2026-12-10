@@ -1,0 +1,14 @@
+Creating test database for alias 'default'...
+..............[10/Dec/2026 18:25:29,177] - Broken pipe from ('127.0.0.1', 51056)
+[10/Dec/2026 18:25:29,178] - Broken pipe from ('127.0.0.1', 51066)
+[10/Dec/2026 18:25:29,182] - Broken pipe from ('127.0.0.1', 51297)
+[10/Dec/2026 18:25:29,184] - Broken pipe from ('127.0.0.1', 51296)
+....
+----------------------------------------------------------------------
+Ran 18 tests in 103.479s
+
+OK
+Destroying test database for alias 'default'...
+Found 18 test(s).
+System check identified no issues (0 silenced).
+Browser: firefox 159.0

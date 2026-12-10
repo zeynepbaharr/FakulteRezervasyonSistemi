@@ -1,0 +1,20 @@
+{
+  "tests_run": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 32.8762
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_email_verification_browser_flow",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.8019
+    }
+  ]
+}

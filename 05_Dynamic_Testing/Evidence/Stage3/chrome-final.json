@@ -1,0 +1,116 @@
+{
+  "tests_run": 18,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_calendar_selection_copies_date_and_hour",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.9714
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_email_verification_browser_flow",
+      "status": "Fail",
+      "detail": "Locator expected to contain text 'doğrulandı'\nActual value: None\nError: element(s) not found \nCall log:\n  - Expect \"to_contain_text\" get_by_role(\"status\") with timeout 5000ms\n  - waiting for get_by_role(\"status\")\n\nAria snapshot:\n- link \"İçeriğe geç\":\n  - /url: \"#main-content\"\n- banner:\n  - link \"ISUBÜ Kampüs Rezervasyon Sistemi\":\n    - /url: /\n- main:\n  - heading \"İşlem doğrulanamadı\" [level=1]\n  - paragraph: Sayfa uzun süredir açık olabilir. Sayfayı yenileyip işlemi tekrar deneyin.\n  - link \"Giriş sayfasına dön\":\n    - /url: /giris/\n- contentinfo: Akademik proje / prototip · Üniversitenin resmî hizmeti değildir. Tüm saatler Türkiye saatidir (UTC+3).",
+      "seconds": 7.1313
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_profile_and_password_change_on_mobile",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.0512
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_01_student_registers",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.9059
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.9506
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_03_room_calendar",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.9782
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_04_room_reservation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.0254
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_05_student_cancels_reservation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.0938
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_06_academic_creates_office_hours",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.0516
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_07_student_requests_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.0925
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.961
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_09_cancel_confirmation_can_be_declined",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.1615
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_10_admin_closure_requires_counted_confirmation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.3299
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_11_team_capacity_and_live_summary",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.2039
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 37.4489
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_13_keyboard_skip_link_and_focus",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.5311
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.238
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 6.0659
+    }
+  ]
+}

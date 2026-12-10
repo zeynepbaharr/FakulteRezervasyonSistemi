@@ -1,0 +1,291 @@
+Creating test database for alias 'default'...
+EEEEEE
+======================================================================
+ERROR: test_academic_search_and_nearest_available_are_real (apps.rooms.test_discovery.DiscoveryTests.test_academic_search_and_nearest_available_are_real)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/test_discovery.py", line 20, in setUp
+    self.client.force_login(self.student)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 858, in force_login
+    self._login(user, backend)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 879, in _login
+    if self.session:
+       ^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 815, in session
+    session.save()
+    ~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 121, in save
+    return self.create()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 74, in create
+    self.save(must_create=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 123, in save
+    obj = self.create_model_instance(data)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 102, in create_model_instance
+    session_data=self.encode(data),
+                 ~~~~~~~~~~~^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/base.py", line 124, in encode
+    return signing.dumps(
+           ~~~~~~~~~~~~~^
+        session_dict,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        compress=True,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 174, in dumps
+    return TimestampSigner(key=key, salt=salt).sign_object(
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 205, in __init__
+    self.key = key or settings.SECRET_KEY
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/conf/__init__.py", line 90, in __getattr__
+    raise ImproperlyConfigured("The SECRET_KEY setting must not be empty.")
+django.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty.
+
+======================================================================
+ERROR: test_conflict_suggests_same_faculty_capacity_safely (apps.rooms.test_discovery.DiscoveryTests.test_conflict_suggests_same_faculty_capacity_safely)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/test_discovery.py", line 20, in setUp
+    self.client.force_login(self.student)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 858, in force_login
+    self._login(user, backend)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 879, in _login
+    if self.session:
+       ^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 815, in session
+    session.save()
+    ~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 121, in save
+    return self.create()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 74, in create
+    self.save(must_create=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 123, in save
+    obj = self.create_model_instance(data)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 102, in create_model_instance
+    session_data=self.encode(data),
+                 ~~~~~~~~~~~^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/base.py", line 124, in encode
+    return signing.dumps(
+           ~~~~~~~~~~~~~^
+        session_dict,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        compress=True,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 174, in dumps
+    return TimestampSigner(key=key, salt=salt).sign_object(
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 205, in __init__
+    self.key = key or settings.SECRET_KEY
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/conf/__init__.py", line 90, in __getattr__
+    raise ImproperlyConfigured("The SECRET_KEY setting must not be empty.")
+django.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty.
+
+======================================================================
+ERROR: test_dashboard_uses_future_quota_and_private_records (apps.rooms.test_discovery.DiscoveryTests.test_dashboard_uses_future_quota_and_private_records)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/test_discovery.py", line 20, in setUp
+    self.client.force_login(self.student)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 858, in force_login
+    self._login(user, backend)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 879, in _login
+    if self.session:
+       ^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 815, in session
+    session.save()
+    ~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 121, in save
+    return self.create()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 74, in create
+    self.save(must_create=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 123, in save
+    obj = self.create_model_instance(data)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 102, in create_model_instance
+    session_data=self.encode(data),
+                 ~~~~~~~~~~~^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/base.py", line 124, in encode
+    return signing.dumps(
+           ~~~~~~~~~~~~~^
+        session_dict,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        compress=True,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 174, in dumps
+    return TimestampSigner(key=key, salt=salt).sign_object(
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 205, in __init__
+    self.key = key or settings.SECRET_KEY
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/conf/__init__.py", line 90, in __getattr__
+    raise ImproperlyConfigured("The SECRET_KEY setting must not be empty.")
+django.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty.
+
+======================================================================
+ERROR: test_invalid_search_cannot_offer_past_or_four_hour_booking (apps.rooms.test_discovery.DiscoveryTests.test_invalid_search_cannot_offer_past_or_four_hour_booking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/test_discovery.py", line 20, in setUp
+    self.client.force_login(self.student)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 858, in force_login
+    self._login(user, backend)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 879, in _login
+    if self.session:
+       ^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 815, in session
+    session.save()
+    ~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 121, in save
+    return self.create()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 74, in create
+    self.save(must_create=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 123, in save
+    obj = self.create_model_instance(data)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 102, in create_model_instance
+    session_data=self.encode(data),
+                 ~~~~~~~~~~~^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/base.py", line 124, in encode
+    return signing.dumps(
+           ~~~~~~~~~~~~~^
+        session_dict,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        compress=True,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 174, in dumps
+    return TimestampSigner(key=key, salt=salt).sign_object(
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 205, in __init__
+    self.key = key or settings.SECRET_KEY
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/conf/__init__.py", line 90, in __getattr__
+    raise ImproperlyConfigured("The SECRET_KEY setting must not be empty.")
+django.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty.
+
+======================================================================
+ERROR: test_search_excludes_overlap_but_keeps_adjacent_time (apps.rooms.test_discovery.DiscoveryTests.test_search_excludes_overlap_but_keeps_adjacent_time)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/test_discovery.py", line 20, in setUp
+    self.client.force_login(self.student)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 858, in force_login
+    self._login(user, backend)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 879, in _login
+    if self.session:
+       ^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 815, in session
+    session.save()
+    ~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 121, in save
+    return self.create()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 74, in create
+    self.save(must_create=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 123, in save
+    obj = self.create_model_instance(data)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 102, in create_model_instance
+    session_data=self.encode(data),
+                 ~~~~~~~~~~~^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/base.py", line 124, in encode
+    return signing.dumps(
+           ~~~~~~~~~~~~~^
+        session_dict,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        compress=True,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 174, in dumps
+    return TimestampSigner(key=key, salt=salt).sign_object(
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 205, in __init__
+    self.key = key or settings.SECRET_KEY
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/conf/__init__.py", line 90, in __getattr__
+    raise ImproperlyConfigured("The SECRET_KEY setting must not be empty.")
+django.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty.
+
+======================================================================
+ERROR: test_search_query_count_does_not_grow_per_room (apps.rooms.test_discovery.DiscoveryTests.test_search_query_count_does_not_grow_per_room)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/test_discovery.py", line 20, in setUp
+    self.client.force_login(self.student)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 858, in force_login
+    self._login(user, backend)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 879, in _login
+    if self.session:
+       ^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 815, in session
+    session.save()
+    ~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 121, in save
+    return self.create()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 74, in create
+    self.save(must_create=True)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 123, in save
+    obj = self.create_model_instance(data)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/db.py", line 102, in create_model_instance
+    session_data=self.encode(data),
+                 ~~~~~~~~~~~^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/sessions/backends/base.py", line 124, in encode
+    return signing.dumps(
+           ~~~~~~~~~~~~~^
+        session_dict,
+        ^^^^^^^^^^^^^
+    ...<2 lines>...
+        compress=True,
+        ^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 174, in dumps
+    return TimestampSigner(key=key, salt=salt).sign_object(
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/signing.py", line 205, in __init__
+    self.key = key or settings.SECRET_KEY
+                      ^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/conf/__init__.py", line 90, in __getattr__
+    raise ImproperlyConfigured("The SECRET_KEY setting must not be empty.")
+django.core.exceptions.ImproperlyConfigured: The SECRET_KEY setting must not be empty.
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.017s
+
+FAILED (errors=6)
+Destroying test database for alias 'default'...
+Found 6 test(s).
+System check identified no issues (0 silenced).

@@ -152,3 +152,15 @@ Bu oturumda teknik çalışma tamamlandı; tüm ders teslimlerinin insan bağım
 - [x] E-posta doğrulama/reset alınmadı; panelden süper kullanıcı açma kapalı, bu özelliklerin 3 testi gerekçeli Skip olarak korundu.
 - [ ] Onaylı v1.0, işveren kararları, panelden ek yönetici kapsam kararı, gerçek NFR-04/BG-02, bağımsız UAT ve insan PR incelemeleri bekler.
 - [ ] Push/uzak CI yapılmadı. Boş [insan yürütme formu](06_Validation/DEGERLENDIRME_KAYDI.md) kaynak daldan alındı; sonuç doldurulmadı.
+
+## 10. Aşama 3 — CR-03 ve kullanılabilirlik geliştirmesi
+
+- [x] 7744b76 yerel yedeği; dört Dilara ve üç entegrasyon commiti, main ve eski etiketler korundu.
+- [x] Bildirilen e-posta onayı CR-03; ayrı SRS/UC/US/AC revizyonu ve gerçek onay kanıtı için boş alan.
+- [x] Güvenli doğrulama, geçiş, kendi oturumuyla sınırlı yeniden gönderim, özel yerel posta; şifre sıfırlama/genel bildirim yok.
+- [x] ISUBÜ tipografik kimlik, resmî kaynak araştırması, gerçek oda/akademisyen araması, özetler, filtreler ve yönetim sayaçları.
+- [x] PostgreSQL 180 Pass/3 Skip; SQLite 167 Pass/16 Skip; iki tarayıcıda 18'er Pass; dört ekran genişliği.
+- [x] 30 oda/1000 rezervasyon/20 kullanıcı, 309,63 saniye/9012 istek/0 hata; p95 oluşturma 930 ms. Kalıcılık, satır/dal eşikleri ve statik kontroller geçti.
+- [x] Üç güncel PDF eki ve dört XLSX'te Aşama 3 CR03 sayfası; eski dosyalar/hücreler/arşivler korundu. 112 kimlik RTM ile bağlı.
+- [ ] Gerçek SMTP/HTTPS teslimi, gerçek onay belgesi/SRS v1.0, bağımsız UAT, beş katılımcı ve insan PR/katkı beyanları bekler. KALAN_INSAN_GOREVLERI.md adımları geçerlidir.
+- [ ] Ayrı statement ölçümü yapılmadı; coverage.py yürütülebilir satır ve dal sonuçları açık adlarıyla raporlanır. Uzak CI/push yapılmadı.

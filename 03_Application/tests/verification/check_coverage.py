@@ -5,7 +5,7 @@ import sys
 totals = json.load(open(sys.argv[1], encoding="utf-8"))["totals"]
 ratios = {}
 for label, covered, total, target in [
-    ("Statement (executable lines)", "covered_lines", "num_statements", .8),
+    ("Executable line coverage", "covered_lines", "num_statements", .8),
     ("Branch", "covered_branches", "num_branches", .7),
 ]:
     denominator = totals[total]

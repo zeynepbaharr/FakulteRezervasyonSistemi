@@ -2,7 +2,40 @@
 
 Django tabanlı Türkçe web uygulaması. Öğrenciler oda rezervasyonu ve akademisyen randevusu oluşturur; akademisyenler ofis saatlerini ve talepleri yönetir; yöneticiler fakülteleri, odaları, hesapları ve rezervasyonları yönetir. Mevcut Django Templates, Django Admin ve SQLite/PostgreSQL mimarisi korunmuştur.
 
-## Güncel kontrollü entegrasyon — 10 Aralık 2026
+## Güncel Aşama 3 — CR-03 ve ISUBÜ arayüzü
+
+Uygulama kodu `815e6a2` / `4267033` / `ba842ed` / `2f78360`; çalışma dalı `dilara/proje-iyilestirme`. Yerel yedek `backup/asama3-oncesi-20261210` → `7744b76`. Main, eski commitler ve etiketler korunur; push/merge yapılmadı.
+
+Öğrenci e-posta doğrulaması bu talepte bildirilen işveren onayıyla **CR-03** olarak eklendi; gerçek imza/mesaj kanıtı bekler. Kayıt doğrulanmamış hesap oluşturur; öğrenci işlemlerine erişim için tek kullanımlık bağlantıyla onay gerekir. Şifre sıfırlama ve genel bildirimler hâlâ kapsam dışıdır. Eski e-posta bayrakları kanıt sayılmaz; `0007` öğrencileri doğrulama bekliyor durumuna geçirir, hesap/şifre/ilişkileri korur. Gerçek veriye migration öncesinde veri yedeği ve `migrate --plan` gerekir; bu oturumda yalnız izole/sentetik veriye yazıldı.
+
+- PostgreSQL: **183 senaryo, 180 Pass / 3 kapsam Skip**, SQLite: **167 Pass / 16 Skip** (13 PostgreSQL yarışı ve aynı 3 kapsam senaryosu).
+- Chrome ve Firefox: **18'er Pass**; 1366×768, 1920×1080, 768×768, 390×768. Gerçek üç rol ve doğrulama bekleyen demo akışı ayrıca kontrol edildi.
+- Coverage.py: **1025/1081 yürütülebilir satır (%94,82)**; **203/244 dal (%83,20)**. Bu satır ölçümü ayrı AST statement sayımı değildir. Mevcut %80 satır/%70 dal CI kapıları korundu. Ruff/üretim Bandit: 0 bulgu.
+- NFR-01: **30 oda, 1000 başlangıç rezervasyonu, 20 kullanıcı, 309,65 saniye, 10268 istek/0 hata**. Takvim p95 **120 ms**, oluşturma p95 **350 ms**, toplam p95 **290 ms**.
+- Gerçek veriye dayalı öğrenci özeti, oda/tarih/saat/kapasite/müsaitlik araması ve alternatifler; akademisyen araması/en yakın slot; durum/dönem filtreleri, akademisyen ajandası ve yönetim sayaçları. Mevcut kota/doluluk/iptal/transaction kuralları korunur.
+
+[UI/UX raporu](UI_UX_IMPROVEMENT_REPORT.md), [doğrulama mimarisi ve demo](EMAIL_VERIFICATION_REPORT.md), [insan görevleri](KALAN_INSAN_GOREVLERI.md), [RTM](02_Test_Planning/Stage3_Traceability.json), [CR](07_Defect_Management/CR-03_EMAIL_VERIFICATION.md) ve [ham kanıtlar](05_Dynamic_Testing/Evidence/Stage3/). Güncel PDF ekleri `01_Requirements/SRS_CR03_Revision.pdf`, `07_Defect_Management/Change_Request_CR03.pdf`, `08_Final_Assessment/Stage3_Verification_Report.pdf` içindedir. XLSX'lerde yeni **Aşama 3 CR03** sayfası vardır; önceki dosyalar `Archive/pre-Stage3-7744b76/` içinde birebir korunur. Diğer PDF'ler önceki revizyonların tarihli kayıtlarıdır.
+
+### Hazır yerel demo
+
+`http://127.0.0.1:8000/giris/` açıktır. Ayrı SQLite: `/private/tmp/faculty-stage3-demo.sqlite3`. Sentetik adresler: `student@students.example.test`, `academic@demo.example.test`, `admin@demo.example.test`; doğrulama denemesi için `pending@students.example.test`. Parola kaynak kodunda/raporda yoktur; kullanıcıya oturum sonunda bildirilir ve yalnız özel yerel `/private/tmp/faculty-audit/stage3-demo-credentials.json` dosyasında tutulur. Bunlar gerçek üniversite hesapları değildir. Önceden doğrulanmış sentetik öğrenci yalnız demo/test fixture'ıdır; üretim için doğrulama atlatma anahtarı yoktur.
+
+Sunucu durdurulursa kökten:
+
+```bash
+DJANGO_DEBUG=1 STUDENT_EMAIL_DOMAIN=students.example.test SQLITE_PATH=/private/tmp/faculty-stage3-demo.sqlite3 EMAIL_FILE_PATH=/private/tmp/faculty-stage3-mail .venv314/bin/python 03_Application/src/manage.py runserver 127.0.0.1:8000 --noreload
+```
+
+Doğrulamayı gösterme:
+
+1. Bekleyen sentetik hesapla giriş yapın veya `students.example.test` uzantısıyla yeni sentetik kayıt oluşturun.
+2. Bekleme ekranında spam/süre açıklamasını görün. Mevcut oturum kendi adresi için yeniden gönderebilir; 60 saniye dolmadan sunucu ve arayüz engeller.
+3. `/private/tmp/faculty-stage3-mail/` içindeki son mesajı yerel editörde açın; bağlantıyı tarayıcıda açıp **E-posta adresimi doğrula** düğmesine basın. GET tek başına doğrulamaz.
+4. Giriş yapıp rezervasyon deneyin. Bağlantıyı yeniden açtığınızda ikinci tüketim kabul edilmez.
+
+Bu **yerel posta simülasyonudur**, gerçek teslim değildir. Özel posta dizini 0700, dosyaları 0600; tokenleri ekran görüntüsüne/Git'e kopyalamayın. Üretimde yerel backend kapalıdır; HTTPS ve gerçek SMTP gerekir. SMTP ayarları ve durum modeli [e-posta raporunda](EMAIL_VERIFICATION_REPORT.md), değişkenler `.env.example` içindedir; ortam dosyası otomatik yüklenmez. SMTP sağlanmadı; bu insan yapılandırma görevidir.
+
+## Önceki kontrollü entegrasyon — tarihli kayıt
 
 `dilara/proje-iyilestirme` üzerinde Zeynep'in `987ea96` commitinden uygun arayüz ve Hesabım geliştirmeleri seçilerek alındı. Uygulama kodu `c961602`; önceki dört Dilara commiti, servis güvenliği, veritabanı kısıtları ve CI korundu. Kaynak dalın tamamı Git merge ile alınmadı.
 

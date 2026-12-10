@@ -13,8 +13,8 @@ class BookingLinkTests(TestCase):
     def test_past_slot_does_not_offer_the_request_form(self):
         academic = User.objects.create_user(
             "link-academic", email="link-academic@example.test", role=User.Role.ACADEMIC,
-        )
-        student = User.objects.create_user("link-student", email="link-student@example.test")
+         email_verified=True)
+        student = User.objects.create_user("link-student", email="link-student@example.test", email_verified=True)
         self.client.force_login(student)
         now = timezone.now()
         start = now - timedelta(minutes=20)

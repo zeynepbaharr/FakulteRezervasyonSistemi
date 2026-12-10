@@ -39,8 +39,8 @@ class AccountAdmin(UserAdmin):
     add_fieldsets = ((None, {"fields": (
         "username", "email", "first_name", "last_name", "faculty", "password1", "password2",
     )}),)
-    fieldsets = ((None, {"fields": ("email", "first_name", "last_name", "faculty", "role", "is_active", "email_verified", "verified_at")}),)
-    readonly_fields = ("role", "email_verified", "verified_at")
+    fieldsets = ((None, {"fields": ("email", "first_name", "last_name", "faculty", "role", "is_active", "email_verified", "verification_date")}),)
+    readonly_fields = ("role", "email_verified", "verification_date")
     list_display = ("email", "first_name", "last_name", "role", "faculty", "is_active")
     list_filter = ("role", "faculty", "is_active", "email_verified")
     actions = ["activate", "deactivate"]
@@ -55,3 +55,7 @@ class AccountAdmin(UserAdmin):
     @admin.action(description="Seçili hesapları pasifleştir")
     def deactivate(self, request, queryset):
         queryset.exclude(pk=request.user.pk).update(is_active=False)
+
+    @admin.display(description="E-posta doğrulama tarihi")
+    def verification_date(self, obj):
+        return obj.verified_at
