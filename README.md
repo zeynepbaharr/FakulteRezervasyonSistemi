@@ -158,3 +158,7 @@ NFR-04/BG-02 için [beş katılımcılı plan ve boş kayıt formu](06_Validatio
 Bu bağlantılar önceki teslim kayıtlarından korunmuştur; bu oturumda uzak çalıştırmalar yeniden sorgulanmadı. Yeni CI yapılandırması hesap, eş zamanlılık, kapsam ve iki tarayıcı işlerini içerir; branch push edilmediği için uzakta çalışmadı. Eski commitler ve etiketler değiştirilmedi; push/merge kullanıcı incelemesine bırakılmıştır. Teknik v1.1 etiketi, bağımsız kabulün tamamlandığını kanıtlamaz.
 
 Django BSD-3-Clause, Psycopg LGPL-3.0, Playwright ve Locust Apache-2.0, Requests Apache-2.0, Ruff MIT, Radon MIT, Bandit Apache-2.0, Coverage.py Apache-2.0 lisanslıdır. Kullanılan gerçek paket sürümleri [ortam kaydındadır](05_Dynamic_Testing/Evidence/Improvement/environment.txt). Mevcut kütüphane görseli önceki ImageGen çalışmasından korunmuştur.
+
+### Aşama 3.1 arayüz revizyonu
+
+Üç rol ortak açık tasarım sistemini kullanır. Ekran bazlı önce/sonra görüntüleri, tarayıcı kapsamı, gerçek test sonuçları ve yerel inceleme komutu [UI_VISUAL_REVIEW.md](UI_VISUAL_REVIEW.md) içindedir. Kullanıcının manuel tasarım kabulü beklenmektedir; push/merge yapılmamıştır.
