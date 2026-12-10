@@ -4,6 +4,7 @@ from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import AdminUserCreationForm
 
 from .models import User
+from apps.rooms.admin_lists import ListControlsMixin
 
 
 class AcademicCreationForm(AdminUserCreationForm):
@@ -34,7 +35,11 @@ class AcademicCreationForm(AdminUserCreationForm):
 
 
 @admin.register(User)
-class AccountAdmin(UserAdmin):
+class AccountAdmin(ListControlsMixin, UserAdmin):
+    search_fields = ('first_name', 'last_name', 'email')
+    search_hint = 'Ad soyad veya e-posta'
+    control_filters = (('role__exact', 'Rol', User.Role.choices), ('faculty__id__exact', 'Fakülte', 'faculties'), ('is_active__exact', 'Hesap durumu', [('1', 'Etkin'), ('0', 'Pasif')]), ('email_verified__exact', 'E-posta doğrulaması', [('1', 'Doğrulandı'), ('0', 'Bekliyor')]))
+    list_per_page = 25
     add_form = AcademicCreationForm
     add_fieldsets = ((None, {"fields": (
         "username", "email", "first_name", "last_name", "faculty", "password1", "password2",

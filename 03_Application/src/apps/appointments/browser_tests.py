@@ -390,3 +390,38 @@ class CampusBrowserTests(StaticLiveServerTestCase):
             self.page.set_viewport_size({"width": width, "height": 1080 if width == 1920 else 768})
             self.check_layout()
             self.capture(f"{label}-{width}")
+
+    def test_admin_combined_filter_form(self):
+        self.student.first_name = 'Elif'
+        self.student.last_name = 'Aydın'
+        self.student.save()
+        reserve(self.student.pk, self.room.pk, self.tomorrow, 10, 1, 'individual', None)
+        self.login(self.admin)
+        self.open('admin:rooms_reservation_changelist')
+        before = self.page.url
+        self.page.get_by_label('Öğrenci adı soyadı veya oda adı', exact=True).fill('Elif Aydın')
+        self.page.get_by_label('Fakülte', exact=True).select_option(str(self.faculty.pk))
+        self.page.get_by_label('Başlangıç tarihi', exact=True).fill(str(self.tomorrow))
+        self.page.get_by_label('Bitiş tarihi', exact=True).fill(str(self.tomorrow))
+        self.page.get_by_label('Durum', exact=True).select_option('active')
+        self.assertEqual(self.page.url, before)
+        self.page.get_by_role('button', name='Filtrele', exact=True).click()
+        expect(self.page.locator('#result_list')).to_contain_text('Elif Aydın')
+        self.page.reload()
+        expect(self.page.get_by_label('Durum', exact=True)).to_have_value('active')
+        expect(self.page.get_by_label('Başlangıç tarihi', exact=True)).to_have_value(str(self.tomorrow))
+        self.page.get_by_role('link', name='Detay', exact=True).click()
+        expect(self.page.locator('#content')).to_contain_text('Elif Aydın')
+        self.open('admin:rooms_reservation_changelist')
+        self.page.get_by_label('Durum', exact=True).select_option('cancelled')
+        self.page.get_by_role('button', name='Filtrele', exact=True).click()
+        expect(self.page.locator('#content')).to_contain_text('0 rezervasyon')
+        self.page.get_by_role('link', name='Temizle', exact=True).click()
+        expect(self.page.locator('#result_list')).to_contain_text('Elif Aydın')
+        for width in [1366, 390]:
+            self.page.set_viewport_size({'width': width, 'height': 768})
+            for name in ['admin:rooms_reservation_changelist', 'admin:accounts_user_changelist', 'admin:rooms_room_changelist', 'admin:rooms_faculty_changelist']:
+                self.open(name)
+                self.assertTrue(self.page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'))
+                expect(self.page.locator('.admin-list-controls')).to_be_visible()
+                self.capture(f'filters-{name.split(":")[1]}-{width}')

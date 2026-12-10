@@ -33,4 +33,4 @@ class PresentationTests(TestCase):
             self.assertContains(response, 'Filtreler')
         response = self.client.get(reverse('admin:rooms_reservation_changelist'), {'status__exact': 'cancelled'})
         self.assertNotContains(response, 'Elif Aydın')
-        self.assertContains(response, 'Filtreleri temizle')
+        self.assertContains(response, 'Temizle')

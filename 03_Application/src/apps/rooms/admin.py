@@ -9,10 +9,17 @@ from django.template.response import TemplateResponse
 from django.utils import timezone
 
 from .models import Faculty, Reservation, Room
+from .admin_lists import ListControlsMixin
+from django.urls import reverse
+from django.utils.html import format_html
 from .services import archive_room, set_room_open, sync_completed
 
 
-admin.site.register(Faculty)
+@admin.register(Faculty)
+class FacultyAdmin(ListControlsMixin, admin.ModelAdmin):
+    search_fields = ('name',)
+    search_hint = 'Fakülte adı'
+    list_per_page = 25
 
 
 class RoomForm(forms.ModelForm):
@@ -30,7 +37,10 @@ class RoomForm(forms.ModelForm):
 
 
 @admin.register(Room)
-class RoomAdmin(admin.ModelAdmin):
+class RoomAdmin(ListControlsMixin, admin.ModelAdmin):
+    search_fields = ('name',)
+    search_hint = 'Oda adı'
+    control_filters = (('faculty__id__exact', 'Fakülte', 'faculties'), ('is_open__exact', 'Oda durumu', [('1', 'Açık'), ('0', 'Kapalı')]), ('archived__exact', 'Arşiv', [('1', 'Arşivlendi'), ('0', 'Güncel')]))
     form = RoomForm
     list_display = ["name", "faculty", "capacity", "is_open", "archived"]
     list_filter = ["faculty", "is_open", "archived"]
@@ -86,8 +96,12 @@ class RoomAdmin(admin.ModelAdmin):
 
 
 @admin.register(Reservation)
-class ReservationAdmin(admin.ModelAdmin):
-    list_display = ["id", "room", "student_name", "starts_at", "ends_at", "status"]
+class ReservationAdmin(ListControlsMixin, admin.ModelAdmin):
+    search_fields = ('student__first_name', 'student__last_name', 'room__name')
+    search_hint = 'Öğrenci adı soyadı veya oda adı'
+    control_filters = (('room__faculty__id__exact', 'Fakülte', 'faculties'), ('starts_at__date__gte', 'Başlangıç tarihi', 'date'), ('starts_at__date__lte', 'Bitiş tarihi', 'date'), ('status__exact', 'Durum', Reservation.Status.choices))
+    list_display = ["room", "student_name", "starts_at", "ends_at", "status_badge", "detail_link"]
+    list_display_links = None
     list_filter = ["room__faculty", "starts_at", "status"]
     list_select_related = ["room", "student"]
     readonly_fields = ["room", "student_name", "starts_at", "ends_at", "people", "status"]
@@ -95,7 +109,14 @@ class ReservationAdmin(admin.ModelAdmin):
     def student_name(self, obj):
         return obj.student.get_full_name() or "Ad soyad girilmemiş"
 
-    date_hierarchy = "starts_at"
+    @admin.display(description="Durum", ordering="status")
+    def status_badge(self, obj):
+        style = {'active': 'available', 'completed': 'state-completed', 'cancelled': 'state-closed', 'admin_cancelled': 'state-closed'}[obj.status]
+        return format_html('<span class="state {}">{}</span>', style, obj.get_status_display())
+
+    @admin.display(description="İşlem")
+    def detail_link(self, obj):
+        return format_html('<a href="{}">Detay</a>', reverse('admin:rooms_reservation_change', args=[obj.pk]))
 
     def changelist_view(self, request, extra_context=None):
         if self.has_view_or_change_permission(request):

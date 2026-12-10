@@ -2,20 +2,5 @@
 {% block content_title %}<h1>{% if opts.model_name == 'user' %}Kullanıcılar{% elif opts.model_name == 'room' %}Çalışma odaları{% elif opts.model_name == 'faculty' %}Fakülteler{% elif opts.model_name == 'reservation' %}Rezervasyonlar{% else %}{{ opts.verbose_name_plural|capfirst }}{% endif %}</h1>{% endblock %}
 {% block breadcrumbs %}<a href="{% url 'admin:index' %}">Genel bakış</a> / {{ opts.verbose_name_plural|capfirst }}{% endblock %}
 
-      {% block filters %}
-        {% if cl.has_filters %}
-          <nav id="changelist-filter" aria-labelledby="changelist-filter-header">
-            <h2 id="changelist-filter-header">Filtreler</h2>
-            {% if cl.is_facets_optional or cl.has_active_filters %}<div id="changelist-filter-extra-actions">
-              {% if cl.is_facets_optional %}<h3>
-                {% if cl.add_facets %}<a href="{{ cl.remove_facet_link }}" class="hidelink">Kayıt sayılarını gizle</a>
-                {% else %}<a href="{{ cl.add_facet_link }}" class="viewlink">Kayıt sayılarını göster</a>{% endif %}
-              </h3>{% endif %}
-              {% if cl.has_active_filters %}<h3>
-                <a href="{{ cl.clear_all_filters_qs }}">Filtreleri temizle</a>
-              </h3>{% endif %}
-            </div>{% endif %}
-            {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
-          </nav>
-        {% endif %}
-      {% endblock %}
+{% block filters %}{% if not list_controls %}{{ block.super }}{% endif %}{% endblock %}
+{% block search %}{% if list_controls %}<form method="get" class="admin-list-controls" role="search" aria-label="Listeyi filtrele"><h2>Filtreler</h2>{{ list_controls.non_field_errors }}{% for field in list_controls %}<div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}<div class="list-control-actions"><button type="submit">Filtrele</button><a class="quiet button" href="{{ request.path }}">Temizle</a></div></form>{% else %}{{ block.super }}{% endif %}{% endblock %}
