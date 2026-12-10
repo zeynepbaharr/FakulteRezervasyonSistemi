@@ -37,6 +37,17 @@ class DiscoveryTests(TestCase):
         reserve(self.student.pk,self.room.pk,self.day,10,1,'individual',None)
         response=self.client.post(reverse('schedule',args=[self.room.pk]),{'day':self.day.isoformat(),'hour':10,'duration':1,'kind':'team','people':4})
         self.assertEqual([r.pk for r in response.context['alternatives']],[self.other.pk])
+        # Simulate a close that commits after the view read its initial calendar.
+        from unittest.mock import patch
+        from django.core.exceptions import ValidationError
+        def close_during_reserve(*args, **kwargs):
+            Room.objects.filter(pk=self.room.pk).update(is_open=False)
+            raise ValidationError("Oda kapalı.")
+        with patch('apps.rooms.views.reserve',side_effect=close_during_reserve):
+            response=self.client.post(reverse('schedule',args=[self.room.pk]),{'day':self.day.isoformat(),'hour':11,'duration':1,'kind':'individual'})
+        self.assertFalse(response.context['room'].is_open)
+        self.assertTrue(all(status=='Kapalı' for hour,status in response.context['slots']))
+        self.assertNotContains(response,'Rezervasyonu oluştur')
 
     def test_dashboard_uses_future_quota_and_private_records(self):
         reserve(self.student.pk,self.room.pk,self.day,10,1,'individual',None)

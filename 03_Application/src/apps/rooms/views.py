@@ -120,6 +120,11 @@ def schedule(request, room_id):
         except ValidationError as exc:
             data=form.cleaned_data.copy()
             form.add_error(None, exc)
+            room.refresh_from_db(fields=["is_open", "archived", "capacity"])
+            try:
+                slots = daily_slots(room, day)
+            except ValidationError:
+                slots = []
             alternatives=available_rooms(Room.objects.filter(faculty=room.faculty,capacity__gte=data.get("people") or 1).exclude(pk=room.pk),slot_time(data["day"],data["hour"]),data["duration"])[:5] if data["hour"]+data["duration"]<=22 and slot_time(data["day"],data["hour"])>timezone.now() else []
         else:
             messages.success(request, f"Rezervasyon oluşturuldu. Rezervasyon numarası {booking.pk}.")
