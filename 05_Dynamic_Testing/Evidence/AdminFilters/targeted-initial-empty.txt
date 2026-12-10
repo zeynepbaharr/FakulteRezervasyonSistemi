@@ -1,0 +1,18 @@
+Creating test database for alias 'default'...
+.F...........
+======================================================================
+FAIL: test_date_bounds_invalid_values_and_empty_controls (apps.rooms.test_admin_lists.AdminListTests.test_date_bounds_invalid_values_and_empty_controls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/test_admin_lists.py", line 40, in test_date_bounds_invalid_values_and_empty_controls
+    self.assertEqual(response.context['cl'].result_count,count)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 1
+
+----------------------------------------------------------------------
+Ran 13 tests in 8.514s
+
+FAILED (failures=1)
+Destroying test database for alias 'default'...
+Found 13 test(s).
+System check identified no issues (0 silenced).
