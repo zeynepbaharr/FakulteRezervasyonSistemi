@@ -35,11 +35,11 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.room = Room.objects.create(faculty=self.faculty, name="Örnek Oda", capacity=6)
         self.student = User.objects.create_user(
             "system-student", email=f"system-student@{settings.STUDENT_EMAIL_DOMAIN}", password=PASSWORD,
-        )
+         email_verified=True)
         self.academic = User.objects.create_user(
             "system-academic", email="academic@example.test", password=PASSWORD,
             role=User.Role.ACADEMIC, faculty=self.faculty, first_name="Test", last_name="Akademisyeni",
-        )
+         email_verified=True)
         self.tomorrow = timezone.localdate() + timedelta(days=1)
         self.admin = User.objects.create_superuser("system-admin", email="system-admin@example.test", password=PASSWORD)
         self.page = self.browser.new_page(viewport={"width": 1366, "height": 768}, locale="tr-TR", timezone_id="Europe/Istanbul")
@@ -74,7 +74,7 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.page.locator("#id_email").fill(f"new-browser@{settings.STUDENT_EMAIL_DOMAIN}")
         self.page.locator("#id_password").fill(PASSWORD)
         self.page.get_by_role("button", name="Öğrenci kaydı").click()
-        expect(self.page.get_by_role("heading", name="Hoş geldiniz")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="E-posta doğrulama")).to_be_visible()
 
     def test_system_02_student_login_and_logout(self):
         self.login(self.student)
@@ -97,7 +97,7 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.book_room()
         self.page.once("dialog", lambda dialog: dialog.accept())
         self.page.get_by_role("button", name="İptal et").click()
-        expect(self.page.get_by_text("İptal edildi", exact=True)).to_be_visible()
+        expect(self.page.locator(".record-card").get_by_text("İptal edildi", exact=True)).to_be_visible()
 
     def test_system_06_academic_creates_office_hours(self):
         self.login(self.academic)
@@ -112,7 +112,7 @@ class CampusBrowserTests(StaticLiveServerTestCase):
     def test_system_07_student_requests_appointment(self):
         self.login(self.student)
         self.request_appointment()
-        expect(self.page.get_by_text("Talep edildi", exact=True)).to_be_visible()
+        expect(self.page.locator(".record-card").get_by_text("Talep edildi", exact=True)).to_be_visible()
 
     def test_system_08_academic_approves_appointment(self):
         self.login(self.student)
@@ -144,7 +144,7 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.book_room()
         self.page.once("dialog", lambda dialog: dialog.dismiss())
         self.page.get_by_role("button", name="İptal et").click()
-        expect(self.page.get_by_text("Aktif", exact=True)).to_be_visible()
+        expect(self.page.locator(".record-card").get_by_text("Aktif", exact=True)).to_be_visible()
         self.assertEqual(self.page.locator('[aria-busy="true"]').count(), 0)
 
     def test_system_10_admin_closure_requires_counted_confirmation(self):
@@ -176,8 +176,8 @@ class CampusBrowserTests(StaticLiveServerTestCase):
 
     def test_system_12_all_screens_desktop_and_mobile(self):
         block = save_block(self.academic, self.tomorrow, time(14), time(15))
-        for width in [1366, 390]:
-            self.page.set_viewport_size({"width": width, "height": 768})
+        for width in [1366, 1920, 768, 390]:
+            self.page.set_viewport_size({"width": width, "height": 1080 if width == 1920 else 768})
             self.open("login")
             self.check_layout()
             self.capture(f"e01-login-{width}")
@@ -264,7 +264,7 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.page.get_by_role("button", name="Talebi gönder").click()
         self.page.once("dialog", lambda dialog: dialog.accept())
         self.page.get_by_role("button", name="İptal et").click()
-        expect(self.page.get_by_text("İptal edildi", exact=True)).to_be_visible()
+        expect(self.page.locator(".record-card").get_by_text("İptal edildi", exact=True)).to_be_visible()
 
 
     def logout(self):
@@ -299,3 +299,24 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.page.get_by_role("button", name="Şifreyi güncelle").click()
         expect(self.page.get_by_text("Şifreniz güncellendi.")).to_be_visible()
         expect(self.page.get_by_role("heading", name="Hesabım")).to_be_visible()
+
+    def test_email_verification_browser_flow(self):
+        import re
+        from django.core import mail
+        from django.test import override_settings
+        with override_settings(DEBUG=True, EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend", PUBLIC_APP_URL=self.live_server_url):
+            self.open("register")
+            self.page.locator("#id_first_name").fill("Sentetik")
+            self.page.locator("#id_last_name").fill("Doğrulama")
+            email=f"email-browser@{settings.STUDENT_EMAIL_DOMAIN}"
+            self.page.locator("#id_email").fill(email)
+            self.page.locator("#id_password").fill(PASSWORD)
+            self.page.get_by_role("button",name="Öğrenci kaydı").click()
+            expect(self.page.get_by_role("heading",name="E-posta doğrulama")).to_be_visible()
+            link=re.search(r"https?://\S+",mail.outbox[-1].body)[0]
+            self.page.goto(link)
+            self.assertNotIn("#",self.page.url)
+            self.page.get_by_role("button",name="E-posta adresimi doğrula").click()
+            expect(self.page.get_by_role("status")).to_contain_text("doğrulandı")
+            self.login(User.objects.get(email=email))
+            expect(self.page.get_by_role("heading",name="Çalışma odaları")).to_be_visible()

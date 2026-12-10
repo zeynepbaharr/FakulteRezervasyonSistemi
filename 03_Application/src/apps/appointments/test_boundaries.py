@@ -31,8 +31,8 @@ class BoundaryAndStateTests(TestCase):
         self.day = timezone.localdate() + timedelta(days=1)
         self.faculty = Faculty.objects.create(name="Sınır Fakültesi")
         self.room = Room.objects.create(name="Sınır Odası", capacity=6, faculty=self.faculty)
-        self.student = User.objects.create_user("boundary", email="boundary@example.test")
-        self.academic = User.objects.create_user("boundary-academic", email="boundary-academic@example.test", role=User.Role.ACADEMIC)
+        self.student = User.objects.create_user("boundary", email="boundary@example.test", email_verified=True)
+        self.academic = User.objects.create_user("boundary-academic", email="boundary-academic@example.test", role=User.Role.ACADEMIC, email_verified=True)
 
     def booking(self, duration=1, **kwargs):
         return reserve(self.student.pk, self.room.pk, kwargs.get("day", self.day), kwargs.get("hour", 10), duration,
@@ -246,7 +246,7 @@ class BoundaryAndStateTests(TestCase):
         response = self.client.get(reverse("appointment_history"))
         self.assertNotContains(response, topic)
         self.assertContains(response, "&lt;script&gt;")
-        other = User.objects.create_user("private-other", email="private-other@example.test")
+        other = User.objects.create_user("private-other", email="private-other@example.test", email_verified=True)
         self.client.force_login(other)
         self.assertNotContains(self.client.get(reverse("appointment_history")), "sentetik")
         self.assertEqual(self.client.post(reverse("appointment_cancel", args=[item.pk])).status_code, 404)

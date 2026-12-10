@@ -11,8 +11,8 @@ from .services import request_appointment, save_block
 
 class ServiceGuardTests(TestCase):
     def setUp(self):
-        self.academic = User.objects.create_user("guard-academic", email="guard-academic@example.test", role=User.Role.ACADEMIC)
-        self.student = User.objects.create_user("guard-student", email="guard-student@example.test")
+        self.academic = User.objects.create_user("guard-academic", email="guard-academic@example.test", role=User.Role.ACADEMIC, email_verified=True)
+        self.student = User.objects.create_user("guard-student", email="guard-student@example.test", email_verified=True)
         self.day = timezone.localdate() + timedelta(days=1)
         self.block = save_block(self.academic, self.day, time(14), time(15))
 

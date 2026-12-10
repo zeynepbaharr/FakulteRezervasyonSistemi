@@ -55,7 +55,7 @@ class AccountHistoryMigrationTests(TransactionTestCase):
             self.assertTrue(updated.check_password("MigrationPass42"))
             self.assertEqual(updated.failed_attempts, 4)
             self.assertEqual(updated.locked_until, student.locked_until)
-            self.assertEqual(updated.email_verified, True if legacy_flag is None else legacy_flag)
+            self.assertEqual(updated.email_verified, False)
             self.assertEqual(CurrentUser.objects.count(), 2)
             actual = [updated.pk, CurrentUser.objects.get(pk=academic.pk).pk, CurrentRoom.objects.get().pk,
                       CurrentReservation.objects.get().pk, ReservationSlot.objects.get().pk, OfficeBlock.objects.get().pk,

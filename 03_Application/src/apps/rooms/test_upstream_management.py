@@ -5,7 +5,7 @@ from apps.accounts.models import User
 
 class UpstreamAdministratorBoundaryTests(TestCase):
     def setUp(self):
-        self.student = User.objects.create_user("upstream-student", email="upstream-student@example.test")
+        self.student = User.objects.create_user("upstream-student", email="upstream-student@example.test", email_verified=True)
 
     def test_student_cannot_create_administrator(self):
         self.client.force_login(self.student)

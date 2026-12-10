@@ -13,7 +13,7 @@ from .views import verify_credentials
 class AccountSecurityTests(TestCase):
     def setUp(self):
         self.now = timezone.make_aware(datetime(2026, 12, 10, 9))
-        self.user = User.objects.create_user("security", email="security@example.test", password="Synthetic42")
+        self.user = User.objects.create_user("security", email="security@example.test", password="Synthetic42", email_verified=True)
 
     def test_four_five_six_failures_and_exact_unlock(self):
         with patch("django.utils.timezone.now", return_value=self.now):
@@ -55,7 +55,7 @@ class AccountSecurityTests(TestCase):
         response = self.client.post(reverse("register"), data | {"email": "synthetic@example.test"})
         self.assertIn("email", response.context["form"].errors)
         email = f"new@{settings.STUDENT_EMAIL_DOMAIN}"
-        self.assertRedirects(self.client.post(reverse("register"), data | {"email": email}), reverse("login"))
+        self.assertRedirects(self.client.post(reverse("register"), data | {"email": email}), reverse("verification_waiting"))
         response = self.client.post(reverse("register"), data | {"email": email.upper()})
         self.assertIn("email", response.context["form"].errors)
         user = User.objects.get(email=email)

@@ -19,9 +19,9 @@ class AcceptanceCriteriaTests(TestCase):
     def setUpTestData(cls):
         cls.faculty = Faculty.objects.create(name="Sentetik Fakülte")
         cls.room = Room.objects.create(faculty=cls.faculty, name="AC Odası", capacity=6)
-        cls.student = User.objects.create_user("ac-student", email="ac-student@example.test", password="Synthetic42")
-        cls.other = User.objects.create_user("ac-other", email="ac-other@example.test")
-        cls.academic = User.objects.create_user("ac-academic", email="ac-academic@example.test", role=User.Role.ACADEMIC, password="Synthetic42", faculty=cls.faculty)
+        cls.student = User.objects.create_user("ac-student", email="ac-student@example.test", password="Synthetic42", email_verified=True)
+        cls.other = User.objects.create_user("ac-other", email="ac-other@example.test", email_verified=True)
+        cls.academic = User.objects.create_user("ac-academic", email="ac-academic@example.test", role=User.Role.ACADEMIC, password="Synthetic42", faculty=cls.faculty, email_verified=True)
         cls.admin = User.objects.create_superuser("ac-admin", email="ac-admin@example.test")
 
     def setUp(self):
@@ -58,7 +58,7 @@ class AcceptanceCriteriaTests(TestCase):
         return self.client.post(reverse("admin:rooms_room_changelist"), data | {"confirm_close": "yes"})
 
     def test_ac_01_1_student_role_after_registration(self):
-        self.assertRedirects(self.registration(), reverse("login"))
+        self.assertRedirects(self.registration(), reverse("verification_waiting"))
         self.assertEqual(User.objects.get(email=f"new@{settings.STUDENT_EMAIL_DOMAIN}").role, User.Role.STUDENT)
 
     def test_ac_01_2_non_student_domain_rejected(self):
@@ -233,7 +233,7 @@ class AcceptanceCriteriaTests(TestCase):
 
     def test_ac_08_3_foreign_academic_cannot_approve(self):
         _, item = self.appointment()
-        self.client.force_login(User.objects.create_user("foreign", email="foreign@example.test", role=User.Role.ACADEMIC))
+        self.client.force_login(User.objects.create_user("foreign", email="foreign@example.test", role=User.Role.ACADEMIC, email_verified=True))
         self.assertEqual(self.client.post(reverse("appointment_decide", args=[item.pk, "approve"])).status_code, 404)
         item.refresh_from_db()
         self.assertEqual(item.status, Appointment.Status.PENDING)

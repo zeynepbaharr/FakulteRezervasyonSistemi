@@ -13,8 +13,11 @@ class User(AbstractUser):
         ADMIN = "admin", "Yönetici"
 
     email = models.EmailField("E-posta", unique=True)
-    # Historical compatibility with 987ea96 databases only; no verification gate or mail flow.
-    email_verified = models.BooleanField(default=True, verbose_name="E-posta doğrulandı", editable=False)
+    # CR-03: historical flags reset by 0007; only token consumption supplies new proof.
+    email_verified = models.BooleanField(default=False, verbose_name="E-posta doğrulandı", editable=False)
+    verification_digest = models.CharField(max_length=64, blank=True, editable=False)
+    verification_sent_at = models.DateTimeField(null=True, editable=False)
+    verified_at = models.DateTimeField(null=True, editable=False)
     faculty = models.ForeignKey("rooms.Faculty", verbose_name="Fakülte", null=True, blank=True, on_delete=models.PROTECT)
     role = models.CharField("Rol", max_length=12, choices=Role.choices, default=Role.STUDENT)
     failed_attempts = models.PositiveSmallIntegerField(default=0)
@@ -31,4 +34,16 @@ class User(AbstractUser):
 
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
+        if self.pk and self.role == self.Role.STUDENT and (kwargs.get("update_fields") is None or "email" in kwargs["update_fields"]):
+            previous = type(self).objects.filter(pk=self.pk).values_list("email",flat=True).first()
+            if previous and previous != self.email:
+                self.email_verified, self.verified_at, self.verification_digest = False, None, ""
+                if kwargs.get("update_fields") is not None:
+                    kwargs["update_fields"]=set(kwargs["update_fields"]) | {"email_verified","verified_at","verification_digest"}
         super().save(*args, **kwargs)
+
+
+class VerificationLimit(models.Model):
+    key = models.CharField(max_length=64, unique=True)
+    window_start = models.DateTimeField()
+    count = models.PositiveIntegerField(default=0)

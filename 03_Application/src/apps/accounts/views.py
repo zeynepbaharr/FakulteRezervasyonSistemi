@@ -1,9 +1,9 @@
 from datetime import timedelta
 
+from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
-from django.contrib import messages
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
@@ -50,6 +50,8 @@ def sign_in(request):
         user, error = verify_credentials(**form.cleaned_data)
         if user:
             login(request, user)
+            if user.role == User.Role.STUDENT and not user.email_verified:
+                return redirect("verification_waiting")
             if user.can_manage:
                 return redirect("admin:index")
             return redirect("academic_panel" if user.role == User.Role.ACADEMIC else "rooms")
@@ -62,9 +64,13 @@ def sign_in(request):
 @require_http_methods(["GET", "POST"])
 def register(request):
     form = Registration(request.POST if request.method == "POST" else None)
-    if form.is_valid() and form.register():
-        messages.success(request, "Hesabınız oluşturuldu. E-posta adresiniz ve şifrenizle giriş yapabilirsiniz.")
-        return redirect("login")
+    user = form.register() if form.is_valid() else None
+    if user:
+        request.session["verification_pending_user"] = user.pk
+        from .verification import send_verification
+        if not send_verification(user.pk, request.META.get("REMOTE_ADDR")):
+            messages.warning(request,"Doğrulama mesajı şu anda gönderilemedi. Lütfen daha sonra yeniden deneyin.")
+        return redirect("verification_waiting")
     return render(request, "auth.html", {"form": form, "title": "Öğrenci kaydı", "registration": True})
 
 

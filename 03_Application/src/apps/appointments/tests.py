@@ -25,7 +25,7 @@ class AppointmentFlowTests(TestCase):
     def make_user(self, name, role):
         return User.objects.create_user(
             username=name, email=f"{name}@example.test", role=role, faculty=self.faculty,
-        )
+         email_verified=True)
 
     def book(self, start=None, topic="Proje değerlendirmesi"):
         self.client.force_login(self.student)

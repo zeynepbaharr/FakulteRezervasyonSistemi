@@ -16,7 +16,7 @@ if User.objects.exists() or Faculty.objects.exists():
 faculty = Faculty.objects.create(name="Sentetik yük fakültesi")
 rooms = [Room.objects.create(faculty=faculty, name=f"Yük odası {index}", capacity=6) for index in range(30)]
 students = [
-    User.objects.create_user(f"load-{index}", email=f"load-{index}@example.test", password=os.environ["LOAD_PASSWORD"])
+    User.objects.create_user(f"load-{index}", email_verified=True, email=f"load-{index}@example.test", password=os.environ["LOAD_PASSWORD"])
     for index in range(20)
 ]
 today = timezone.localdate()

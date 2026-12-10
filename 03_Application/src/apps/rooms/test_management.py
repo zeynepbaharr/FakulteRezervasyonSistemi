@@ -12,7 +12,7 @@ from .services import reserve
 class ManagementTests(TestCase):
     def setUp(self):
         self.admin = User.objects.create_superuser(username="admin-test", email="admin@example.test")
-        self.student = User.objects.create_user(username="student-test", email="student@example.test")
+        self.student = User.objects.create_user(username="student-test", email="student@example.test", email_verified=True)
         self.faculty = Faculty.objects.create(name="Deneme Fakültesi")
         self.room = Room.objects.create(name="Deneme Odası", capacity=6, faculty=self.faculty)
         self.client.force_login(self.admin)
@@ -133,7 +133,7 @@ class ManagementTests(TestCase):
         self.assertEqual(Room.objects.filter(name=self.room.name, faculty=self.faculty).count(), 1)
 
     def test_reactivation_and_academic_existing_session(self):
-        academic = User.objects.create_user("passive-academic", email="passive-academic@example.test", role=User.Role.ACADEMIC)
+        academic = User.objects.create_user("passive-academic", email="passive-academic@example.test", role=User.Role.ACADEMIC, email_verified=True)
         self.client.force_login(academic)
         self.assertEqual(self.client.get(reverse("academic_panel")).status_code, 200)
         User.objects.filter(pk=academic.pk).update(is_active=False)

@@ -20,7 +20,7 @@ class QuotaAndOccupancyTests(TestCase):
         faculty = Faculty.objects.create(name="Kota Fakültesi")
         self.room = Room.objects.create(faculty=faculty, name="Kota Odası", capacity=6)
         self.other_room = Room.objects.create(faculty=faculty, name="Diğer Oda", capacity=6)
-        self.student = User.objects.create_user("quota-student", email="quota-student@example.test")
+        self.student = User.objects.create_user("quota-student", email="quota-student@example.test", email_verified=True)
 
     def running(self):
         with patch("django.utils.timezone.now", return_value=slot_time(self.day, 9)):

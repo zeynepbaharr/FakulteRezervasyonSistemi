@@ -39,10 +39,10 @@ class AccountAdmin(UserAdmin):
     add_fieldsets = ((None, {"fields": (
         "username", "email", "first_name", "last_name", "faculty", "password1", "password2",
     )}),)
-    fieldsets = ((None, {"fields": ("email", "first_name", "last_name", "faculty", "role", "is_active")}),)
-    readonly_fields = ("role",)
+    fieldsets = ((None, {"fields": ("email", "first_name", "last_name", "faculty", "role", "is_active", "email_verified", "verified_at")}),)
+    readonly_fields = ("role", "email_verified", "verified_at")
     list_display = ("email", "first_name", "last_name", "role", "faculty", "is_active")
-    list_filter = ("role", "faculty", "is_active")
+    list_filter = ("role", "faculty", "is_active", "email_verified")
     actions = ["activate", "deactivate"]
 
     def has_delete_permission(self, request, obj=None):

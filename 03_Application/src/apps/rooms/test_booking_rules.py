@@ -15,7 +15,7 @@ class BookingRuleTests(TestCase):
         clock = patch("django.utils.timezone.now", return_value=self.now)
         clock.start()
         self.addCleanup(clock.stop)
-        self.student = User.objects.create_user("boundary-student", email="rules@example.test")
+        self.student = User.objects.create_user("boundary-student", email="rules@example.test", email_verified=True)
         self.client.force_login(self.student)
         faculty = Faculty.objects.create(name="Mühendislik")
         self.room = Room.objects.create(faculty=faculty, name="Atlas", capacity=6)

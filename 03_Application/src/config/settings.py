@@ -26,6 +26,7 @@ TEMPLATES = [{
     "APP_DIRS": True,
     "OPTIONS": {"context_processors": [
         "django.template.context_processors.request",
+        "config.branding.branding",
         "django.contrib.auth.context_processors.auth",
         "django.contrib.messages.context_processors.messages",
     ]},
@@ -61,3 +62,22 @@ CSRF_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SECURE = os.environ.get("DJANGO_HTTPS") == "1"
 CSRF_COOKIE_SECURE = SESSION_COOKIE_SECURE
 SECURE_SSL_REDIRECT = SESSION_COOKIE_SECURE
+
+# CR-03: verification only. No password reset or general notification flows.
+VERIFICATION_TTL = int(os.environ.get("VERIFICATION_TTL", "86400"))
+VERIFICATION_COOLDOWN = int(os.environ.get("VERIFICATION_COOLDOWN", "60"))
+VERIFICATION_ACCOUNT_LIMIT = int(os.environ.get("VERIFICATION_ACCOUNT_LIMIT", "5"))
+VERIFICATION_IP_LIMIT = int(os.environ.get("VERIFICATION_IP_LIMIT", "10"))
+PUBLIC_APP_URL = os.environ.get("PUBLIC_APP_URL", "http://127.0.0.1:8000" if DEBUG else "")
+EMAIL_BACKEND = os.environ.get("EMAIL_BACKEND", "apps.accounts.mailbox.EmailBackend" if DEBUG else "django.core.mail.backends.smtp.EmailBackend")
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "")
+EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Kampüs Prototip <noreply@example.test>")
+
+EMAIL_FILE_PATH = os.environ.get("EMAIL_FILE_PATH", "/private/tmp/faculty-stage3-mail")
+
+PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "ISUBÜ Kampüs Rezervasyon Sistemi")

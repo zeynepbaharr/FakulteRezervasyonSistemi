@@ -19,7 +19,7 @@ class ConcurrentBookingTests(TransactionTestCase):
         faculty = Faculty.objects.create(name="Eş zamanlılık fakültesi")
         room = Room.objects.create(faculty=faculty, name="Oda", capacity=4)
         students = [
-            User.objects.create_user(username=f"student-{index}", email=f"student-{index}@example.test")
+            User.objects.create_user(username=f"student-{index}", email=f"student-{index}@example.test", email_verified=True)
             for index in range(2)
         ]
         day = timezone.localdate() + timedelta(days=1)

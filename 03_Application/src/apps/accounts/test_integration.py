@@ -8,11 +8,11 @@ from .models import User
 
 class IntegratedAccountSecurityTests(TestCase):
     def setUp(self):
-        self.user = User.objects.create_user("integration-student", email="integration-student@example.test", password="CurrentPass42")
+        self.user = User.objects.create_user("integration-student", email="integration-student@example.test", password="CurrentPass42", email_verified=True)
         self.client.force_login(self.user)
 
     def test_profile_post_cannot_edit_another_user_or_escalate_role(self):
-        other = User.objects.create_user("integration-other", email="integration-other@example.test", first_name="Korunan")
+        other = User.objects.create_user("integration-other", email="integration-other@example.test", first_name="Korunan", email_verified=True)
         response = self.client.post(reverse("profile"), {"action": "update_profile", "first_name": "Yeni", "last_name": "Ad",
             "pk": other.pk, "email": "changed@example.test", "faculty": 999, "role": "admin", "is_staff": True, "is_superuser": True})
         self.assertRedirects(response, reverse("profile"))
@@ -53,7 +53,7 @@ class IntegratedAccountSecurityTests(TestCase):
         self.user.email_verified = False
         self.user.save(update_fields=["email_verified"])
         self.client.logout()
-        self.assertRedirects(self.client.post(reverse("login"), {"email": self.user.email, "password": "CurrentPass42"}), reverse("rooms"))
+        self.assertRedirects(self.client.post(reverse("login"), {"email": self.user.email, "password": "CurrentPass42"}), reverse("verification_waiting"))
         for url in ["/sifremi-unuttum/", "/sifremi-unuttum/gonderildi/", "/eposta-dogrula/sentetik/", "/sifre-yenile/a/b/"]:
             self.assertEqual(self.client.get(url).status_code, 404)
         response = self.client.get(reverse("login"))
@@ -98,7 +98,7 @@ class IntegratedAccountSecurityTests(TestCase):
         self.assertFalse(User.objects.filter(username="forged-admin").exists())
 
     def test_delegated_admin_cannot_promote_accounts(self):
-        admin = User.objects.create_user("delegated", email="delegated@example.test", role=User.Role.ADMIN, is_staff=True)
+        admin = User.objects.create_user("delegated", email="delegated@example.test", role=User.Role.ADMIN, is_staff=True, email_verified=True)
         admin.user_permissions.add(Permission.objects.get(codename="change_user", content_type__app_label="accounts"))
         self.client.force_login(admin)
         response = self.client.post(reverse("admin:accounts_user_change", args=[self.user.pk]), {

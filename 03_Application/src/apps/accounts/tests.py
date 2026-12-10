@@ -8,7 +8,7 @@ class ProfileTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(
             username="profile-test", email="profile@example.test", password="OldPassword42",
-        )
+         email_verified=True)
         self.profile = reverse("profile")
 
     def test_profile_requires_login(self):
@@ -63,7 +63,7 @@ class ProfileTests(TestCase):
     def test_academic_and_admin_can_open_profile(self):
         academic = User.objects.create_user(
             username="profile-academic", email="profile-academic@example.test", role=User.Role.ACADEMIC,
-        )
+         email_verified=True)
         admin = User.objects.create_superuser("profile-admin", email="profile-admin@example.test")
         for user, label in [(academic, "Akademisyen"), (admin, "Yönetici")]:
             with self.subTest(label=label):

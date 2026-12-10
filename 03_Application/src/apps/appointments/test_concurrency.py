@@ -20,8 +20,8 @@ from .services import LIVE, cancel, decide, remove_block, request_appointment, s
 class TransactionRaceTests(TransactionTestCase):
     def setUp(self):
         self.day = timezone.localdate() + timedelta(days=1)
-        self.academic = User.objects.create_user("race-academic", email="race-academic@example.test", role=User.Role.ACADEMIC)
-        self.students = [User.objects.create_user(f"race-{i}", email=f"race-{i}@example.test") for i in range(3)]
+        self.academic = User.objects.create_user("race-academic", email="race-academic@example.test", role=User.Role.ACADEMIC, email_verified=True)
+        self.students = [User.objects.create_user(f"race-{i}", email=f"race-{i}@example.test", email_verified=True) for i in range(3)]
         self.faculty = Faculty.objects.create(name="Yarış Fakültesi")
         self.rooms = [Room.objects.create(faculty=self.faculty, name=f"Race {i}", capacity=6) for i in range(3)]
         self.block = save_block(self.academic, self.day, time(14), time(15))

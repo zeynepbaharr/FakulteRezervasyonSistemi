@@ -11,7 +11,7 @@ class UpstreamOutOfScopeTests(TestCase):
     def test_password_reset_requires_email_link_and_changes_password(self):
         student = User.objects.create_user(
             "reset-user", email="reset@example.test", password="OldPassword42",
-        )
+         email_verified=True)
         response = self.client.post(reverse("password_reset"), {"email": student.email})
         self.assertRedirects(response, reverse("password_reset_done"))
         link = re.search(r"http://testserver(\S+)", mail.outbox[-1].body)[1]
@@ -31,7 +31,7 @@ class UpstreamOutOfScopeTests(TestCase):
     def test_inactive_account_password_reset_shows_same_message_without_email(self):
         student = User.objects.create_user(
             "disabled-user", email="disabled@example.test", password="OldPassword42", is_active=False,
-        )
+         email_verified=True)
         response = self.client.post(reverse("password_reset"), {"email": student.email})
         self.assertRedirects(response, reverse("password_reset_done"))
         self.assertFalse(mail.outbox)
