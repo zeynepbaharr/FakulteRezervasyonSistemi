@@ -22,6 +22,8 @@ document.addEventListener("click", (event) => {
   const slot = event.target.closest("[data-booking-hour]");
   const hour = document.getElementById("id_hour");
   if (slot && hour) {
+    const day = document.getElementById("id_day");
+    if (day && slot.dataset.bookingDay) day.value = slot.dataset.bookingDay;
     hour.value = slot.dataset.bookingHour;
     hour.dispatchEvent(new Event("change", { bubbles: true }));
     hour.focus();
@@ -62,4 +64,19 @@ if (topic && counter) {
   const refreshCount = () => { counter.textContent = `${topic.value.trim().length} / 200 karakter`; };
   topic.addEventListener("input", refreshCount);
   refreshCount();
+}
+
+// Zeynep 987ea96 mobile navigation; links remain visible when JavaScript is disabled.
+const menuToggle = document.querySelector(".menu-toggle");
+if (menuToggle) {
+  menuToggle.parentElement.classList.add("nav-ready");
+  menuToggle.addEventListener("click", () => {
+    menuToggle.setAttribute("aria-expanded", String(menuToggle.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.focus();
+    }
+  });
 }

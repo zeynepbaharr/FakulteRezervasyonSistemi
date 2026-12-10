@@ -1,24 +1,35 @@
 {% extends 'base.html' %}
+{% load static %}
 {% block title %}Çalışma odaları · Kampüs Rezervasyon{% endblock %}
 {% block content %}
-<h1>Çalışma odaları</h1>
-<p class="muted">08:00–22:00 arasında çalışmak için bir oda ve size uygun bir saat seçin.</p>
-<form class="filter" method="get">
-<p><label for="faculty">Fakülte</label><select id="faculty" name="faculty">
-<option value="">Tüm fakülteler</option>
-{% for faculty in faculties %}
-<option value="{{ faculty.pk }}"{% if selected == faculty.pk|stringformat:"s" %} selected{% endif %}>{{ faculty.name }}</option>
-{% endfor %}
-</select></p><button>Göster</button>
-</form>
+<header class="directory-hero">
+  <div>
+    <h1>Çalışma odaları</h1>
+    <p>08:00–22:00 arasında çalışmak için fakültenizi, odanızı ve uygun bir saati seçin.</p>
+  </div>
+  <img src="{% static 'campus-library.webp' %}" alt="">
+</header>
+{% include 'faculty_filter.html' %}
 {% for faculty in displayed_faculties %}
-<section><h2>{{ faculty.name }}</h2><div class="grid">
-{% for room in faculty.room_set.all %}
-<article class="panel room"><h3><a href="{% url 'schedule' room.pk %}">{{ room.name }}</a></h3>
-<p>{{ room.capacity }} kişilik</p><span class="state {% if room.is_open %}available{% endif %}">{% if room.is_open %}Rezervasyona açık{% else %}Kapalı{% endif %}</span></article>
-{% empty %}<p>Bu fakültede oda bulunmuyor.</p>
-{% endfor %}
-</div></section>
-{% empty %}<p class="panel">Henüz fakülte ve oda eklenmedi.</p>
+<section class="directory-group">
+  <h2>{{ faculty.name }}</h2>
+  <div class="grid directory-grid">
+  {% for room in faculty.room_set.all %}
+    <article class="panel room directory-card" data-testid="room-card">
+      <div class="directory-card-top">
+        <span class="room-symbol" aria-hidden="true"></span>
+        <span class="state {% if room.is_open %}available{% else %}state-closed{% endif %}">{% if room.is_open %}Açık{% else %}Kapalı{% endif %}</span>
+      </div>
+      <h3>{{ room.name }}</h3>
+      <p class="muted">{{ room.capacity }} kişilik</p>
+      <a class="directory-link" href="{% url 'schedule' room.pk %}" aria-label="{{ room.name }} saat tablosu">Saat tablosu <span aria-hidden="true">→</span></a>
+    </article>
+  {% empty %}
+    <p class="empty-state">Bu fakültede oda bulunmuyor.</p>
+  {% endfor %}
+  </div>
+</section>
+{% empty %}
+<p class="empty-state">Henüz fakülte ve oda eklenmedi.</p>
 {% endfor %}
 {% endblock %}

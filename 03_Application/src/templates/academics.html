@@ -1,20 +1,19 @@
 {% extends 'base.html' %}
 {% block title %}Akademisyenler · Kampüs Rezervasyon{% endblock %}
 {% block content %}
-<h1>Akademisyenler</h1>
-<form class="filter" method="get">
-<p><label for="faculty">Fakülte</label><select id="faculty" name="faculty">
-<option value="">Tüm fakülteler</option>
-{% for faculty in faculties %}
-<option value="{{ faculty.pk }}"{% if selected == faculty.pk|stringformat:"s" %} selected{% endif %}>{{ faculty.name }}</option>
-{% endfor %}
-</select></p>
-<button>Göster</button>
-</form>
-<section class="grid">
-{% for academic in people %}
-<article class="panel room"><h2><a href="{% url 'availability' academic.pk %}">{{ academic.get_full_name|default:academic.email }}</a></h2>
-{% if academic.faculty %}<p>{{ academic.faculty }}</p>{% endif %}</article>
-{% empty %}<p class="panel">Bu seçim için akademisyen bulunamadı.</p>{% endfor %}
+<header class="screen-heading">
+  <h1>Akademisyenler</h1>
+  <p>Görüşmek istediğiniz akademisyeni seçip ofis saatlerine bakın.</p>
+</header>
+{% include 'faculty_filter.html' %}
+<section class="grid directory-grid directory-group" aria-label="Akademisyen listesi">
+  {% for academic in people %}
+  <article class="panel room directory-card">
+    <span class="person-initial" aria-hidden="true">{% if academic.first_name %}{{ academic.first_name|slice:":1"|upper }}{{ academic.last_name|slice:":1"|upper }}{% else %}{{ academic.email|slice:":1"|upper }}{% endif %}</span>
+    <h2>{{ academic.get_full_name|default:academic.email }}</h2>
+    {% if academic.faculty %}<p class="muted">{{ academic.faculty }}</p>{% endif %}
+    <a class="directory-link" href="{% url 'availability' academic.pk %}" aria-label="{{ academic.get_full_name|default:academic.email }} ofis saatleri">Ofis saatlerini gör <span aria-hidden="true">→</span></a>
+  </article>
+  {% empty %}<p class="empty-state">Bu seçim için akademisyen bulunamadı.</p>{% endfor %}
 </section>
 {% endblock %}

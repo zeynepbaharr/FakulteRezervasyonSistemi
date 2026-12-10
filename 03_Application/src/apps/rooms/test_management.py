@@ -42,6 +42,14 @@ class ManagementTests(TestCase):
 
     def test_room_close_cancels_booking_and_reopening_does_not_restore_it(self):
         item = self.booking()
+        preview = self.client.post(reverse("admin:rooms_room_changelist"), {
+            "action": "close_rooms", "_selected_action": self.room.pk,
+        })
+        self.assertContains(preview, "1 aktif rezervasyon")
+        self.room.refresh_from_db()
+        item.refresh_from_db()
+        self.assertTrue(self.room.is_open)
+        self.assertEqual(item.status, Reservation.Status.ACTIVE)
         self.assertEqual(self.room_action("close_rooms").status_code, 302)
         self.room.refresh_from_db()
         item.refresh_from_db()

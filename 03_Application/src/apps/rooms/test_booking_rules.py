@@ -91,3 +91,12 @@ class BookingRuleTests(TestCase):
         self.assertContains(response, "Çınar")
         self.assertNotContains(response, "Atlas")
 
+
+    def test_started_reservation_does_not_count_toward_future_quota(self):
+        Reservation.objects.create(
+            student=self.student, room=self.room, starts_at=self.now - timedelta(minutes=30),
+            ends_at=self.now + timedelta(minutes=30), people=1,
+        )
+        self.assertRedirects(self.book(hour=16), reverse("history"))
+        self.assertRedirects(self.book(hour=17), reverse("history"))
+        self.assertContains(self.book(hour=18), "En fazla iki aktif rezervasyonunuz olabilir.")

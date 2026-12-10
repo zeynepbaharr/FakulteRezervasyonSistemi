@@ -6,15 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}Kampüs Rezervasyon{% endblock %}</title>
 <link rel="stylesheet" href="{% static 'campus.css' %}">
+<link rel="stylesheet" href="{% static 'workspace.css' %}">
+{% block page_styles %}{% endblock %}
 <script src="{% static 'campus.js' %}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">İçeriğe geç</a>
 <header class="top"><div class="wrap bar">
-<a class="brand" href="{% if user.is_staff %}{% url 'admin:index' %}{% elif user.role == 'academic' %}{% url 'academic_panel' %}{% else %}{% url 'rooms' %}{% endif %}"><span class="brand-mark" aria-hidden="true"></span>Kampüs Rezervasyon</a>
+<a class="brand" href="{% if user.can_manage %}{% url 'admin:index' %}{% elif user.role == 'academic' %}{% url 'academic_panel' %}{% else %}{% url 'rooms' %}{% endif %}"><span class="brand-mark" aria-hidden="true"></span>Kampüs Rezervasyon</a>
 {% if user.is_authenticated %}
-<nav aria-label="Ana menü">
-{% if user.is_staff %}
+<button type="button" class="quiet menu-toggle" aria-controls="main-navigation" aria-expanded="false">Menü</button>
+<nav id="main-navigation" aria-label="Ana menü">
+{% if user.can_manage %}
 <a href="{% url 'admin:index' %}">Yönetim</a>
 {% elif user.role == 'academic' %}
 <a href="{% url 'academic_panel' %}"{% if request.resolver_match.url_name == 'academic_panel' %} aria-current="page"{% endif %}>Akademisyen paneli</a>
@@ -24,6 +27,7 @@
 <a href="{% url 'history' %}"{% if request.resolver_match.url_name == 'history' %} aria-current="page"{% endif %}>Rezervasyonlarım</a>
 <a href="{% url 'appointment_history' %}"{% if request.resolver_match.url_name == 'appointment_history' %} aria-current="page"{% endif %}>Randevularım</a>
 {% endif %}
+<a href="{% url 'profile' %}"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>Hesabım</a>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">Çıkış</button></form>
 </nav>
 {% endif %}

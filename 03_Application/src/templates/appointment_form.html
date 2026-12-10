@@ -1,14 +1,21 @@
 {% extends 'base.html' %}
 {% block title %}Randevu talebi · Kampüs Rezervasyon{% endblock %}
 {% block content %}
-<p><a href="{% url 'availability' academic.pk %}">Saatlere dön</a></p>
-<section class="panel auth">
-<h1>Randevu talebi</h1>
-<p>{{ academic.get_full_name|default:academic.email }} · {{ starts|date:"d.m.Y H:i" }}</p>
-<p class="muted">Görüşme süresi 20 dakikadır. Talebiniz akademisyenin onayına sunulur.</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}
-<p class="muted" id="topic-help">Görüşme konusu 10–200 karakter olmalıdır. Aynı akademisyenden aynı gün için bir bekleyen veya onaylı randevu alabilirsiniz.</p>
-<p class="helptext" id="topic-count" aria-live="polite"></p>
-<button>Talebi gönder</button></form>
-</section>
+<div class="task-page">
+  <header class="screen-heading">
+    <p class="breadcrumb"><a href="{% url 'availability' academic.pk %}">Ofis saatlerine dön</a></p>
+    <h1>Randevu talebi</h1>
+  </header>
+  <section class="panel work-panel booking-form">
+    <div class="appointment-summary">
+      <strong>{{ academic.get_full_name|default:academic.email }}</strong>
+      <span>{{ starts|date:"d F Y, l" }} · {{ starts|time:"H:i" }}</span>
+    </div>
+    <form method="post">{% csrf_token %}{{ form.as_p }}
+      <p class="muted" id="topic-help">Görüşme süresi 20 dakikadır. Görüşme konusu 10–200 karakter olmalıdır. Aynı akademisyenden aynı gün için bir bekleyen veya onaylı randevu alabilirsiniz.</p>
+      <p class="helptext" id="topic-count" aria-live="polite"></p>
+      <button>Talebi gönder</button>
+    </form>
+  </section>
+</div>
 {% endblock %}

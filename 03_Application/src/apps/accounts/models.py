@@ -13,6 +13,8 @@ class User(AbstractUser):
         ADMIN = "admin", "Yönetici"
 
     email = models.EmailField("E-posta", unique=True)
+    # Historical compatibility with 987ea96 databases only; no verification gate or mail flow.
+    email_verified = models.BooleanField(default=True, verbose_name="E-posta doğrulandı", editable=False)
     faculty = models.ForeignKey("rooms.Faculty", verbose_name="Fakülte", null=True, blank=True, on_delete=models.PROTECT)
     role = models.CharField("Rol", max_length=12, choices=Role.choices, default=Role.STUDENT)
     failed_attempts = models.PositiveSmallIntegerField(default=0)

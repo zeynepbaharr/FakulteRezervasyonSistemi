@@ -79,7 +79,7 @@ class CampusBrowserTests(StaticLiveServerTestCase):
     def test_system_02_student_login_and_logout(self):
         self.login(self.student)
         expect(self.page.get_by_role("heading", name="Çalışma odaları")).to_be_visible()
-        self.page.get_by_role("button", name="Çıkış").click()
+        self.logout()
         expect(self.page.get_by_role("heading", name="Hoş geldiniz")).to_be_visible()
 
     def test_system_03_room_calendar(self):
@@ -117,7 +117,7 @@ class CampusBrowserTests(StaticLiveServerTestCase):
     def test_system_08_academic_approves_appointment(self):
         self.login(self.student)
         self.request_appointment()
-        self.page.get_by_role("button", name="Çıkış").click()
+        self.logout()
         self.login(self.academic)
         self.page.get_by_role("button", name="Onayla").click()
         expect(self.page.get_by_text("Onaylandı", exact=True)).to_be_visible()
@@ -187,22 +187,22 @@ class CampusBrowserTests(StaticLiveServerTestCase):
             self.login(self.student)
             for name, args, label in [
                 ("rooms", [], "e02-rooms"), ("schedule", [self.room.pk], "e03-schedule"),
-                ("history", [], "e04-reservations-empty"), ("appointment_history", [], "e04-appointments-empty"),
+                ("history", [], "e04-reservations-empty"), ("profile", [], "profile-student"), ("appointment_history", [], "e04-appointments-empty"),
                 ("academics", [], "e05-academics"), ("availability", [self.academic.pk], "e05-availability"),
                 ("appointment_book", [block.pk, int(block.starts_at.timestamp())], "e05-request"),
             ]:
                 self.open(name, *args)
                 self.check_layout()
                 self.capture(f"{label}-{width}")
-            self.page.get_by_role("button", name="Çıkış").click()
+            self.logout()
             self.login(self.academic)
-            for name, args, label in [("academic_panel", [], "e06-panel"), ("block_add", [], "e06-block-add"), ("block_edit", [block.pk], "e06-block-edit")]:
+            for name, args, label in [("academic_panel", [], "e06-panel"), ("profile", [], "profile-academic"), ("block_add", [], "e06-block-add"), ("block_edit", [block.pk], "e06-block-edit")]:
                 self.open(name, *args)
                 self.check_layout()
                 self.capture(f"{label}-{width}")
-            self.page.get_by_role("button", name="Çıkış").click()
+            self.logout()
             self.login(self.admin)
-            for name, label in [("admin:index", "e07-index"), ("admin:rooms_room_changelist", "e07-rooms"),
+            for name, label in [("admin:index", "e07-index"), ("profile", "profile-admin"), ("admin:rooms_room_changelist", "e07-rooms"),
                                 ("admin:rooms_reservation_changelist", "e07-reservations"), ("admin:accounts_user_changelist", "e07-accounts")]:
                 self.open(name)
                 self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
@@ -231,11 +231,11 @@ class CampusBrowserTests(StaticLiveServerTestCase):
     def test_system_15_reject_and_cancel_appointment(self):
         self.login(self.student)
         self.request_appointment()
-        self.page.get_by_role("button", name="Çıkış").click()
+        self.logout()
         self.login(self.academic)
         self.page.get_by_role("button", name="Reddet").click()
         expect(self.page.get_by_text("Reddedildi", exact=True)).to_be_visible()
-        self.page.get_by_role("button", name="Çıkış").click()
+        self.logout()
         self.login(self.student)
         self.open("availability", self.academic.pk)
         self.page.get_by_role("link", name="Talep et").first.click()
@@ -246,3 +246,36 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.page.get_by_role("button", name="İptal et").click()
         expect(self.page.get_by_text("İptal edildi", exact=True)).to_be_visible()
 
+
+    def logout(self):
+        menu = self.page.get_by_role("button", name="Menü", exact=True)
+        if menu.is_visible() and menu.get_attribute("aria-expanded") == "false":
+            menu.click()
+        self.page.get_by_role("button", name="Çıkış").click()
+
+    def test_calendar_selection_copies_date_and_hour(self):
+        self.login(self.student)
+        self.open("schedule", self.room.pk)
+        self.page.locator("#id_calendar-day").fill(self.tomorrow.isoformat())
+        self.page.get_by_role("button", name="Göster", exact=True).click()
+        self.page.locator("#id_day").fill(timezone.localdate().isoformat())
+        self.page.get_by_role("button", name="10:00 saatini seç").click()
+        expect(self.page.locator("#id_day")).to_have_value(self.tomorrow.isoformat())
+        expect(self.page.locator("#id_hour")).to_have_value("10")
+
+    def test_profile_and_password_change_on_mobile(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.login(self.student)
+        self.page.get_by_role("button", name="Menü", exact=True).click()
+        self.page.get_by_role("link", name="Hesabım").click()
+        expect(self.page.get_by_role("heading", name="Hesabım")).to_be_visible()
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        self.page.locator("#id_first_name").fill("Deneme")
+        self.page.get_by_role("button", name="Bilgileri kaydet").click()
+        expect(self.page.get_by_text("Profil bilgileriniz güncellendi.")).to_be_visible()
+        self.page.locator("#id_old_password").fill(PASSWORD)
+        self.page.locator("#id_new_password1").fill("NewSynthetic42")
+        self.page.locator("#id_new_password2").fill("NewSynthetic42")
+        self.page.get_by_role("button", name="Şifreyi güncelle").click()
+        expect(self.page.get_by_text("Şifreniz güncellendi.")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Hesabım")).to_be_visible()

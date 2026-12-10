@@ -98,7 +98,7 @@ class AcceptanceCriteriaTests(TestCase):
         Room.objects.create(faculty=self.faculty, name="İkinci", capacity=2)
         Room.objects.create(faculty=self.faculty, name="Üçüncü", capacity=12)
         response = self.client.get(reverse("rooms"), {"faculty": self.faculty.pk})
-        self.assertContains(response, 'class="panel room"', count=3)
+        self.assertContains(response, 'data-testid="room-card"', count=3)
         for capacity in (2, 6, 12):
             self.assertContains(response, f"{capacity} kişilik")
 

@@ -1,0 +1,9 @@
+<form class="directory-filter filter" method="get">
+  <p><label for="faculty">Fakülte</label><select id="faculty" name="faculty">
+    <option value="">Tüm fakülteler</option>
+    {% for faculty in faculties %}
+    <option value="{{ faculty.pk }}"{% if selected == faculty.pk|stringformat:"s" %} selected{% endif %}>{{ faculty.name }}</option>
+    {% endfor %}
+  </select></p>
+  <button>Göster</button>
+</form>

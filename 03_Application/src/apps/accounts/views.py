@@ -11,6 +11,12 @@ from django.views.decorators.http import require_http_methods, require_POST
 from .forms import Credentials, Registration
 from .models import User
 
+LOGIN_ROLES = {
+    User.Role.STUDENT: ("Öğrenci", "Çalışma odası ayırmak veya randevu almak için giriş yapın."),
+    User.Role.ACADEMIC: ("Akademisyen", "Yöneticinizin açtığı hesapla ofis saatlerini ve randevuları yönetin."),
+    User.Role.ADMIN: ("Yönetici", "Yönetici hesabınızla odaları, fakülteleri ve kullanıcıları yönetin."),
+}
+
 
 @transaction.atomic
 def verify_credentials(email, password):
@@ -48,7 +54,9 @@ def sign_in(request):
                 return redirect("admin:index")
             return redirect("academic_panel" if user.role == User.Role.ACADEMIC else "rooms")
         form.add_error(None, error)
-    return render(request, "auth.html", {"form": form, "title": "Giriş yap", "registration": False})
+    selected_role = request.GET.get("rol", "")
+    return render(request, "auth.html", {"form": form, "title": "Giriş yap", "registration": False,
+        "login_roles": LOGIN_ROLES, "selected_role": selected_role, "role_details": LOGIN_ROLES.get(selected_role)})
 
 
 @require_http_methods(["GET", "POST"])

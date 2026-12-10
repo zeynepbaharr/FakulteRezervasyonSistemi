@@ -53,9 +53,12 @@ class RoomAdmin(admin.ModelAdmin):
     @admin.action(description="Seçili odaları kapat ve gelecekteki rezervasyonları iptal et")
     def close_rooms(self, request, queryset):
         if request.POST.get("confirm_close") != "yes":
-            rooms = queryset.filter(archived=False).annotate(future_count=Count(
+            rooms = queryset.filter(archived=False, is_open=True).select_related("faculty").annotate(future_count=Count(
                 "reservation", filter=Q(reservation__status=Reservation.Status.ACTIVE, reservation__starts_at__gt=timezone.now()),
             ))
+            if not rooms:
+                self.message_user(request, "Kapatılabilecek açık oda seçilmedi.", level=messages.WARNING)
+                return None
             return TemplateResponse(request, "admin/rooms/confirm_close.html", {
                 **self.admin_site.each_context(request), "title": "Odaları kapatmayı onaylayın",
                 "rooms": rooms, "opts": self.model._meta, "action_checkbox_name": ACTION_CHECKBOX_NAME,
@@ -120,3 +123,4 @@ admin.site.site_header = "Kampüs Rezervasyon Yönetimi"
 admin.site.site_title = "Kampüs Yönetimi"
 admin.site.index_title = "Fakülte, oda ve hesap yönetimi"
 admin.site.site_url = None
+admin.site.index_template = "faculty_admin_index.html"

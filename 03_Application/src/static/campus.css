@@ -216,3 +216,29 @@ button:disabled { cursor: not-allowed; opacity: .65; }
   .filter { align-items: stretch; }
   .filter p { flex: 1 1 180px; }
 }
+
+.role-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .45rem;
+  margin-top: 1rem;
+}
+.role-options a {
+  display: grid;
+  min-height: 44px;
+  place-items: center;
+  padding: .4rem .25rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.role-options a[aria-current="page"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+@media (max-width: 360px) {
+  .role-options { grid-template-columns: 1fr 1.3fr 1fr; gap: .25rem; }
+  .role-options a { padding-inline: .2rem; font-size: .8rem; }
+}

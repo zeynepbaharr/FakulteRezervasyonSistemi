@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django import forms
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import AdminUserCreationForm
 
@@ -17,6 +18,12 @@ class AcademicCreationForm(AdminUserCreationForm):
 
     def clean_email(self):
         return self.cleaned_data["email"].lower()
+
+    def clean(self):
+        cleaned = super().clean()
+        if self.data.get("account_role", User.Role.ACADEMIC) != User.Role.ACADEMIC:
+            raise forms.ValidationError("Bu panel yalnızca akademisyen hesabı oluşturur.")
+        return cleaned
 
     def save(self, commit=True):
         user = super().save(commit=False)

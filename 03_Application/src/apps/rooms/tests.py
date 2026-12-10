@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.conf import settings
+from django.core import mail
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -73,3 +74,16 @@ class ReservationFlowTests(TestCase):
         self.client.force_login(user)
         self.assertEqual(self.client.get(reverse("rooms")).status_code, 403)
 
+
+    def test_srs_student_registers_and_logs_in_without_email_service(self):
+        email = f"direct@{settings.STUDENT_EMAIL_DOMAIN}"
+        password = "Deneme123"
+        self.assertRedirects(self.client.post(reverse("register"), {
+            "email": email, "first_name": "Örnek", "last_name": "Öğrenci",
+            "password": password, "confirm_password": password,
+        }), reverse("login"))
+        self.assertRedirects(self.client.post(reverse("login"), {
+            "email": email, "password": password,
+        }), reverse("rooms"))
+        self.assertFalse(mail.outbox)
+        self.assertEqual(self.client.get("/sifremi-unuttum/").status_code, 404)

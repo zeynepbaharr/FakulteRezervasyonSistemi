@@ -9,8 +9,14 @@
         <a href="{% url 'login' %}"{% if not registration %} aria-current="page"{% endif %}>Giriş yap</a>
         <a href="{% url 'register' %}"{% if registration %} aria-current="page"{% endif %}>Öğrenci kaydı</a>
       </div>
-      <h1>{% if registration %}Öğrenci hesabı oluştur{% else %}Hoş geldiniz{% endif %}</h1>
+      <h1>{% if registration %}Öğrenci hesabı oluştur{% elif role_details %}{{ role_details.0 }} girişi{% else %}Hoş geldiniz{% endif %}</h1>
       <p class="muted">{% if registration %}Kayıt olmak için okul e-posta adresinizi kullanın.{% else %}Kampüs hesabınıza e-posta adresinizle giriş yapın.{% endif %}</p>
+      {% if not registration %}
+      <nav class="role-options" aria-label="Giriş türü">{% for role, details in login_roles.items %}
+        <a href="{% url 'login' %}?rol={{ role }}"{% if selected_role == role %} aria-current="page"{% endif %}>{{ details.0 }}</a>
+      {% endfor %}</nav>
+      {% if role_details %}<p class="helptext">{{ role_details.1 }}</p>{% endif %}
+      {% endif %}
       <form method="post">
         {% csrf_token %}
         {{ form.as_p }}

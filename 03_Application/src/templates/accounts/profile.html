@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Hesabım · Kampüs Rezervasyon{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'profile.css' %}">{% endblock %}
+{% block content %}
+<div class="account-page">
+  <header class="account-heading">
+    <h1>Hesabım</h1>
+    <p>Profil bilgilerinizi ve giriş şifrenizi yönetin.</p>
+  </header>
+
+  <div class="account-layout">
+    <aside class="account-summary" aria-label="Hesap özeti">
+      <div class="account-identity">
+        <div class="account-avatar" aria-hidden="true">
+          {% if user.first_name %}{{ user.first_name|slice:":1"|upper }}{{ user.last_name|slice:":1"|upper }}{% else %}{{ user.email|slice:":1"|upper }}{% endif %}
+        </div>
+        <h2>{{ user.get_full_name|default:"Hesap bilgilerim" }}</h2>
+        <dl class="account-role">
+          <dt class="account-sr-only">Rol</dt>
+          <dd>{% if user.can_manage %}Yönetici{% else %}{{ user.get_role_display }}{% endif %}</dd>
+        </dl>
+      </div>
+      <dl class="account-meta">
+        <div><dt>E-posta</dt><dd>{{ user.email }}</dd></div>
+        {% if user.faculty %}<div><dt>Fakülte</dt><dd>{{ user.faculty }}</dd></div>{% endif %}
+      </dl>
+    </aside>
+
+    <div class="account-settings">
+      <section class="account-card" aria-labelledby="profile-details">
+        <header class="account-card-heading">
+          <h2 id="profile-details">Profil bilgileri</h2>
+        </header>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="update_profile">
+          {{ profile_form.non_field_errors }}
+          <div class="account-fields">
+            {% for field in profile_form %}
+            <div class="account-field">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {{ field.errors }}
+            </div>
+            {% endfor %}
+          </div>
+          <div class="account-card-actions"><button>Bilgileri kaydet</button></div>
+        </form>
+      </section>
+
+      <section class="account-card" aria-labelledby="change-password">
+        <header class="account-card-heading">
+          <h2 id="change-password">Şifre değiştir</h2>
+          <p>Yeni şifreniz 8–20 karakter, en az bir harf ve bir rakam içermelidir.</p>
+        </header>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="change_password">
+          {{ password_form.non_field_errors }}
+          <div class="account-fields">
+            {% for field in password_form %}
+            <div class="account-field{% if field.name == 'old_password' %} account-field-wide{% endif %}">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {{ field.errors }}
+            </div>
+            {% endfor %}
+          </div>
+          <div class="account-card-actions"><button>Şifreyi güncelle</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+</div>
+{% endblock %}
