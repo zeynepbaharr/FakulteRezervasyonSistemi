@@ -53,7 +53,7 @@ if (bookingForm) {
     const usable=h=>Number.isInteger(hours) && hours>=1 && hours<=3 && h+hours<=22 && (!sameDay || Array.from({length:hours},(_,i)=>h+i).every(x=>openHours.has(x)));
     for(const option of hour.options) option.disabled=!usable(Number(option.value));
     duration.setCustomValidity(usable(start)?'':'Seçilen aralık uygun değil. Müsait ve ardışık 1–3 saat seçin.');
-    for(const node of slotNodes) node.classList.toggle('selected-slot',sameDay && Number(node.dataset.slotHour)>=start && Number(node.dataset.slotHour)<end);
+    for(const node of slotNodes) node.classList.toggle('selected-slot',node.classList.contains('slot-open') && sameDay && Number(node.dataset.slotHour)>=start && Number(node.dataset.slotHour)<end);
     const text = document.getElementById("booking-summary-text");
     text.textContent = `${day.value ? day.value.split("-").reverse().join(".") : "Tarih seçin"} · ${String(start).padStart(2, "0")}:00–${String(end).padStart(2, "0")}:00 · ${hours} saat · ${team ? `${people.value || "?"} kişilik ekip` : "Bireysel, 1 kişi"}`;
     if (calendar && day.value !== calendar.value) {

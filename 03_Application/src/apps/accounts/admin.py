@@ -58,4 +58,4 @@ class AccountAdmin(UserAdmin):
 
     @admin.display(description="E-posta doğrulama tarihi")
     def verification_date(self, obj):
-        return obj.verified_at
+        return obj.verified_at or "Kaydedilmedi"

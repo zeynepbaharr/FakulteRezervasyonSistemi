@@ -1,6 +1,6 @@
 {% extends "admin/index.html" %}
 {% load static %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'faculty-admin.css' %}">{% endblock %}
+
 {% block coltype %}colM{% endblock %}
 {% block sidebar %}{% endblock %}
 {% block content %}
@@ -22,9 +22,7 @@
     {% if perms.rooms.view_reservation %}
     <a href="{% url 'admin:rooms_reservation_changelist' %}"><strong>Rezervasyonlar</strong><span>Kayıtları fakülte ve tarihe göre görüntüleyin.</span></a>
     {% endif %}
-    {% if perms.auth.change_group %}
-    <a href="{% url 'admin:auth_group_changelist' %}"><strong>Yetki grupları</strong><span>Yönetim paneli izin gruplarını düzenleyin.</span></a>
-    {% endif %}
+
     <a href="{% url 'profile' %}"><strong>Hesabım</strong><span>Profil bilgilerinizi ve şifrenizi güncelleyin.</span></a>
   </div>
 </section>
