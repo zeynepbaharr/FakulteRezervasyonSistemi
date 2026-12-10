@@ -41,9 +41,13 @@ class AccountAdmin(UserAdmin):
     )}),)
     fieldsets = ((None, {"fields": ("email", "first_name", "last_name", "faculty", "role", "is_active", "email_verified", "verification_date")}),)
     readonly_fields = ("role", "email_verified", "verification_date")
-    list_display = ("email", "first_name", "last_name", "role", "faculty", "is_active")
+    list_display = ("display_name", "email", "role", "faculty", "is_active")
     list_filter = ("role", "faculty", "is_active", "email_verified")
     actions = ["activate", "deactivate"]
+
+    @admin.display(description="Ad soyad", ordering="first_name")
+    def display_name(self, obj):
+        return obj.get_full_name() or "Ad soyad girilmemiş"
 
     def has_delete_permission(self, request, obj=None):
         return False

@@ -7,6 +7,10 @@ from .managers import UserManager
 
 class User(AbstractUser):
     objects = UserManager()
+
+    def __str__(self):
+        return self.get_full_name() or self.email or "Kullanıcı"
+
     class Role(models.TextChoices):
         STUDENT = "student", "Öğrenci"
         ACADEMIC = "academic", "Akademisyen"

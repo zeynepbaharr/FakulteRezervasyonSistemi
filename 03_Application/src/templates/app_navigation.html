@@ -11,12 +11,13 @@
 {% if perms.accounts.view_user %}<a href="{% url 'admin:accounts_user_changelist' %}"{% if 'accounts_user' in request.resolver_match.url_name and request.resolver_match.url_name != 'accounts_user_add' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='user' %} Kullanıcılar</a>{% endif %}
 {% if perms.accounts.add_user %}<a href="{% url 'admin:accounts_user_add' %}"{% if request.resolver_match.url_name == 'accounts_user_add' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='user' %} Akademisyen hesapları</a>{% endif %}
 {% if perms.rooms.view_reservation %}<a href="{% url 'admin:rooms_reservation_changelist' %}"{% if 'rooms_reservation' in request.resolver_match.url_name %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='calendar' %} Rezervasyonlar</a>{% endif %}
-{% elif user.role == 'academic' %}<a href="{% url 'academic_panel' %}"{% if request.resolver_match.url_name != 'profile' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='calendar' %} Akademisyen paneli</a>
+{% elif user.role == 'academic' %}
+{% include 'academic_navigation.html' %}
 {% else %}
 <a href="{% url 'rooms' %}"{% if request.resolver_match.url_name == 'rooms' or request.resolver_match.url_name == 'schedule' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='home' %} Çalışma odaları</a>
 <a href="{% url 'academics' %}"{% if request.resolver_match.url_name == 'academics' or request.resolver_match.url_name == 'availability' or request.resolver_match.url_name == 'appointment_book' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='user' %} Akademisyenler</a>
 <a href="{% url 'history' %}"{% if request.resolver_match.url_name == 'history' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='calendar' %} Rezervasyonlarım</a>
 <a href="{% url 'appointment_history' %}"{% if request.resolver_match.url_name == 'appointment_history' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='calendar' %} Randevularım</a>
 {% endif %}
-<div class="nav-account"><span class="nav-caption">HESAP</span><a href="{% url 'profile' %}"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='user' %} Hesabım</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">{% include 'nav_icon.html' %} Çıkış</button></form></div>
+<div class="nav-account"><div class="sidebar-identity">{% include 'user_avatar.html' %}<span>{{ user.get_full_name|default:"Hesabım" }}<small>{{ user.get_role_display }}</small></span></div><span class="nav-caption">HESAP</span><a href="{% url 'profile' %}"{% if request.resolver_match.url_name == 'profile' %} aria-current="page"{% endif %}>{% include 'nav_icon.html' with icon='user' %} Hesabım</a><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">{% include 'nav_icon.html' %} Çıkış</button></form></div>
 </nav></div></aside>

@@ -87,10 +87,14 @@ class RoomAdmin(admin.ModelAdmin):
 
 @admin.register(Reservation)
 class ReservationAdmin(admin.ModelAdmin):
-    list_display = ["id", "room", "student", "starts_at", "ends_at", "status"]
+    list_display = ["id", "room", "student_name", "starts_at", "ends_at", "status"]
     list_filter = ["room__faculty", "starts_at", "status"]
     list_select_related = ["room", "student"]
-    readonly_fields = ["room", "student", "starts_at", "ends_at", "people", "status"]
+    readonly_fields = ["room", "student_name", "starts_at", "ends_at", "people", "status"]
+    @admin.display(description="Öğrenci", ordering="student__first_name")
+    def student_name(self, obj):
+        return obj.student.get_full_name() or "Ad soyad girilmemiş"
+
     date_hierarchy = "starts_at"
 
     def changelist_view(self, request, extra_context=None):

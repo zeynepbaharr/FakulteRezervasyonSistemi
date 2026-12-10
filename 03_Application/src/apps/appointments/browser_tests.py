@@ -119,7 +119,9 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.request_appointment()
         self.logout()
         self.login(self.academic)
+        self.page.goto(self.live_server_url + reverse("academic_panel") + "?section=pending")
         self.page.get_by_role("button", name="Onayla").click()
+        self.page.goto(self.live_server_url + reverse("academic_panel") + "?section=history")
         expect(self.page.get_by_text("Onaylandı", exact=True)).to_be_visible()
 
     def capture(self, name):
@@ -261,7 +263,9 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.request_appointment()
         self.logout()
         self.login(self.academic)
+        self.page.goto(self.live_server_url + reverse("academic_panel") + "?section=pending")
         self.page.get_by_role("button", name="Reddet").click()
+        self.page.goto(self.live_server_url + reverse("academic_panel") + "?section=history")
         expect(self.page.get_by_text("Reddedildi", exact=True)).to_be_visible()
         self.logout()
         self.login(self.student)

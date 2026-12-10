@@ -91,3 +91,8 @@ body.admin-shell { display:block; font:15px/1.55 var(--font); min-width:0; min-h
 .admin-shell .aligned .form-row > div,.admin-shell .aligned .form-row .flex-container { width:100%; max-width:100%; }
 
 .admin-shell .management-grid .stat-value { font-size:28px; line-height:1.2; font-variant-numeric:tabular-nums; }
+.admin-shell #changelist-filter { padding-bottom:16px; }
+.admin-shell #changelist-filter-extra-actions { display:flex; gap:16px; flex-wrap:wrap; padding:12px 20px; border-bottom:1px solid var(--border); }
+.admin-shell #changelist-filter-extra-actions h3 { margin:0; font-size:13px; }
+.admin-shell #changelist-filter details { margin:16px 12px 0; padding:12px; background:var(--background); border:1px solid var(--border); border-radius:8px; width:260px; }
+.admin-shell #changelist-filter h2 { text-transform:none; }
