@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<p><a href="{% url 'rooms' %}">Çalışma odaları</a> / {{ room.faculty }}</p>
+<h1>{{ room.name }}</h1>
+<p class="muted">{{ room.capacity }} kişilik çalışma odası</p>
+<div class="columns">
+<section class="panel"><h2>Saat tablosu</h2>
+<form method="get" class="filter">{{ day_form.as_p }}<button>Göster</button></form>
+<ul class="slots">
+{% for hour, status in slots %}
+<li>
+{% if status == 'Müsait' %}
+<button type="button" class="slot-select" data-booking-hour="{{ hour }}" aria-label="{{ hour|stringformat:'02d' }}:00 saatini seç">{{ hour|stringformat:"02d" }}:00</button>
+{% else %}<strong>{{ hour|stringformat:"02d" }}:00</strong>{% endif %}
+<span class="state {% if status == 'Müsait' %}available{% endif %}">{{ status }}</span>
+</li>
+{% endfor %}
+</ul></section>
+<section class="panel"><h2>Rezervasyon yap</h2>
+{% if room.is_open %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Rezervasyonu oluştur</button></form>
+{% else %}<p>Bu oda şu anda kapalı.</p>{% endif %}
+</section></div>
+{% endblock %}

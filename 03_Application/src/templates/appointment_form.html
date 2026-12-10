@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<p><a href="{% url 'availability' academic.pk %}">Saatlere dön</a></p>
+<section class="panel auth">
+<h1>Randevu talebi</h1>
+<p>{{ academic.get_full_name|default:academic.email }} · {{ starts|date:"d.m.Y H:i" }}</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}
+<p class="muted">Görüşme konusu 10–200 karakter olmalıdır.</p>
+<button>Talebi gönder</button></form>
+</section>
+{% endblock %}

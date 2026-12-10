@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Akademisyenler · Kampüs Rezervasyon{% endblock %}
+{% block content %}
+<h1>Akademisyenler</h1>
+<form class="filter" method="get">
+<p><label for="faculty">Fakülte</label><select id="faculty" name="faculty">
+<option value="">Tüm fakülteler</option>
+{% for faculty in faculties %}
+<option value="{{ faculty.pk }}"{% if selected == faculty.pk|stringformat:"s" %} selected{% endif %}>{{ faculty.name }}</option>
+{% endfor %}
+</select></p>
+<button>Göster</button>
+</form>
+<section class="grid">
+{% for academic in people %}
+<article class="panel room"><h2><a href="{% url 'availability' academic.pk %}">{{ academic.get_full_name|default:academic.email }}</a></h2>
+{% if academic.faculty %}<p>{{ academic.faculty }}</p>{% endif %}</article>
+{% empty %}<p class="panel">Bu seçim için akademisyen bulunamadı.</p>{% endfor %}
+</section>
+{% endblock %}

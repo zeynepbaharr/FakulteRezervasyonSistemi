@@ -1,0 +1,104 @@
+# TESLİM KLASÖRLERİ VE ÇIKTI KONTROL LİSTESİ
+
+> **Proje:** Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi  
+> **Esas Alınan Kaynak:** `VV FinalProjesi Yonerge (4).pdf` (Bölüm 2–9)  
+> **Final Teslim Tarihi:** 12.12.2026 | **Sunum Tarihi:** 17.12.2026  
+> **Durum Kuralı:** Gerçekleştirilmemiş hiçbir çıktı tamamlandı (`[x]`) olarak işaretlenmeyecektir.
+
+---
+
+## 1. Sorumluluk Ayrımı Özeti
+
+- **İşveren Ekibi (Eray Selçuk Erna, Tunahan Karabulut):** `01_Requirements/` altındaki işveren gereksinim belgeleri (v0.1, Requirements Review ve onaylı v1.0).
+- **Geliştirici ve QA Ekibi (Zeynep Bahar Evcil, Dilara Bebek):** `02_Test_Planning/`, `03_Application/`, `04_Static_Verification/`, `05_Dynamic_Testing/`, `07_Defect_Management/`, `08_Final_Assessment/`, `.github/workflows/`, `README.md` ve `06_Validation/UAT_Report.pdf` içindeki geliştirici yanıt bölümü.
+- **Bağımsız Değerlendirici Grup (Ders Sorumlusunca Eşleştirilecek):** `06_Validation/UAT_Report.pdf` içindeki bağımsız kabul testi yürütmesi, bulguları ve değerlendirici onayı.
+
+---
+
+## 2. Dizin Bazlı Zorunlu Teslim Çıktıları
+
+### `01_Requirements/` *(Sorumlu: İşveren Ekibi — Geliştirici Ekip Depoda Arşivler)*
+- [ ] `Project_Vision.pdf` — Amaç, kapsam, kapsam dışı, roller, değer, başarı ölçütleri *(v0.1 mevcut, ayrı PDF ve v1.0 bekleniyor)*
+- [ ] `SRS_v0.1.pdf` — İlk taslak SRS (değiştirilmeden korunur)
+- [ ] `SRS_v1.0.pdf` (veya `SRS.pdf`) — İşveren Requirements Review sonrası onaylı sürüm
+- [ ] `User_Stories.pdf` — US-01..US-10 ve Given–When–Then kabul kriterleri (AC-01.1..AC-10.4)
+- [ ] `Use_Case_Specs.pdf` — UC-01..UC-05 (aktör, tetikleyici, ön/son koşul, normal/alternatif/istisnai akışlar)
+- [ ] `Requirements_Review.pdf` — İşveren ekibi inceleme kontrol listesi (Tablo 16) ve bulgular/karar/düzeltme kanıtı (Tablo 17)
+- [ ] *(İsteğe bağlı)* `Wireframes/` — Varsa prototip veya ekran taslakları
+
+### `02_Test_Planning/` *(Sorumlu: Geliştirici ve QA Ekibi — Koddan Önce Commit Edilecek)*
+- [x] `Software_Test_Plan.pdf` — Amaç, kapsam/kapsam dışı, test seviyeleri, strateji, araçlar, ortam/sürümler, veri yönetimi, takvim, roller, riskler, giriş/çıkış ve durdurma/yeniden başlama kriterleri, hata yönetimi, teslim çıktıları
+- [x] `Risk_Analysis.xlsx` — Risk ID, Olasılık (1–5), Etki (1–5), Risk Skoru, Önlem, Sorumlu
+- [ ] `Test_Cases.xlsx` — EP, BVA, Decision Table, State Transition tasarım tabloları + tüm test senaryoları + yürütme kayıtları (v1.0 ve v1.1 ayrı satırlarda!)
+- [ ] `Traceability_Matrix.xlsx` — FR-01..FR-17 ve NFR-01..NFR-06 ↔ US/AC ↔ Test ID çift yönlü eşleşme, öncelik, test seviyesi, sürüm, sonuç, Bug ID, retest, kanıt bağlantısı (%100 gereksinim kapsamı)
+- [ ] `Test_Data/` — Gerçek kişisel veri içermeyen sentetik test verileri (JSON/CSV/seed tanımları)
+
+### `03_Application/` *(Sorumlu: Geliştirici ve QA Ekibi)*
+- [ ] `src/` — Django uygulama kaynak kodu (`config/`, `apps/core/`, `apps/accounts/`, `apps/rooms/`, `apps/appointments/`, `apps/management/`, `templates/`, `static/`)
+- [ ] `tests/` — Otomatik test kodları (`unit/` ≥15, `integration/` ≥6, `system/` ≥8, `performance/` Locust)
+- [ ] Bağımlılık ve yapılandırma dosyaları (`requirements.txt`, `requirements-dev.txt`, `pyproject.toml`, `.env.example`)
+- [ ] Depoda gerçek kişisel veri, parola, token veya API anahtarı bulunmadığının doğrulanması
+
+### `04_Static_Verification/` *(Sorumlu: Geliştirici ve QA Ekibi)*
+- [ ] `Code_Review_Report.pdf` — Her iki öğrencinin en az 1 PR incelemesi, GitHub PR bağlantıları, bulgular, geliştirici yanıtları ve kapanış kanıtları
+- [ ] `Static_Analysis_Report.pdf` — Ruff, Radon (LOC, Cyclomatic Complexity, Maintainability Index), Bandit (güvenlik) ve kod tekrarı analizi (en az 3 farklı ölçüt, ölçülemeyen varsa gerekçeli); **aynı araç/ayarlarla önce–sonra karşılaştırması** ve ham araç çıktıları
+
+### `05_Dynamic_Testing/` *(Sorumlu: Geliştirici ve QA Ekibi)*
+- [ ] `Unit_Test_Report.pdf` — ≥15 otomatik birim testi, test verisi, beklenen/gerçek sonuç, özgün pytest çıktısı
+- [ ] `Integration_Test_Report.pdf` — ≥6 entegrasyon testi (modüller arası akış, PostgreSQL, eş zamanlı çakışma, RBAC, cascade iptal), özgün araç çıktısı
+- [ ] `System_Test_Report.pdf` — ≥8 Playwright fonksiyonel E2E testi + fonksiyonel olmayan testler:
+  - Performans testi: Locust (NFR-01: 20 eş zamanlı kullanıcı, 5 dk, ≥30 oda & ≥1000 rezervasyon, p95 ≤ 2 sn) + özgün HTML/CSV çıktısı
+  - Güvenlik testi: Yetkilendirme, RBAC, IDOR, girdi doğrulama, şifre özetleme incelemesi (NFR-02, NFR-03, NFR-06)
+  - Kullanılabilirlik testi: 5 katılımcı, 3 görev, tamamlama süresi/hata/geri bildirim (NFR-04, BG-02)
+  - Güvenilirlik / kalıcılık testi: Sunucu yeniden başlatma sonrası veri kalıcılığı (NFR-05)
+- [ ] `Coverage_Report/` — HTML ve JSON kapsam çıktıları (Statement Coverage ≥ %80, Branch Coverage ≥ %70, yalnızca uygulama kodu, dışlanan dosyaların gerekçesi ve `coverage.py` kapsam türü açıklaması)
+
+### `06_Validation/` *(Sorumlu: Bağımsız Değerlendirici Grup + Geliştirici Yanıtı)*
+- [ ] `UAT_Report.pdf` — ≥5 bağımsız kabul senaryosu, değerlendirici grup bilgisi, sürüm (`v1.0`), senaryo/AC ID, Given–When–Then, gerçek sonuç, Pass/Fail, kullanıcı geri bildirimi, kanıt, kabul/koşullu kabul/ret kararı, değerlendirici onayı ve geliştirici ekip yanıtı
+
+### `07_Defect_Management/` *(Sorumlu: Geliştirici ve QA Ekibi)*
+- [ ] `Bug_Report.xlsx` — GitHub Issues bağlantılarıyla tüm doğrulanmış hatalar (Bug ID, ilgili FR/TC, başlık, tespit sürümü, ortam, yeniden üretim adımları, beklenen/gerçek sonuç, severity, priority, sorumlu, durum, kanıt, kök neden, düzeltme commit SHA, düzeltilen sürüm, retest sonucu)
+- [ ] `Change_Request.pdf` — `v1.0` sonrası en az 1 anlamlı değişiklik talebi (gerekçe, etkilenen gereksinimler/modüller/testler, risk, onay)
+- [ ] `Regression_Test_Report.pdf` — Düzeltilen hatanın yeniden testi (**Retest**) ile en az 5 mevcut testin **Regresyon Testi** ayrı gösterilerek önce/sonra sonuçları, yeni hatalar ve kalan riskler
+
+### `08_Final_Assessment/` *(Sorumlu: Geliştirici ve QA Ekibi)*
+- [ ] `Quality_Metrics_Report.pdf` — `v1.0` ve `v1.1` karşılaştırmalı ham sayılar ve araç bilgileriyle: Test Pass Rate (+ Pass/Fail/Blocked/Not Run), Requirements Coverage, Defect Density (KLOC), Defect Closure Rate, Statement Coverage, Branch Coverage (payda sıfırsa `N/A`)
+- [ ] `VV_Summary_Report.pdf` — Doğrulama vs Geçerleme kanıt eşleştirmesi, hedef–gerçekleşen metrikler, önce/sonra karşılaştırması, açık hatalar ve kalan riskler, kabul kararı, çıkarılan dersler, gelecek iyileştirmeler ve *"yüksek test kapsamının hatasızlık garantisi olmadığı"* tartışması *(Quality Metrics ile tek birleşik PDF de olabilir; ayrı tutulması önerilir)*
+- [ ] `Individual_Contributions.pdf` — Zeynep Bahar Evcil ve Dilara Bebek için ayrı görev, doküman, commit/PR/Issue bağlantıları ve test katkıları
+- [ ] `AI_Usage_Declaration.pdf` — Kullanılan AI araçları, kullanım amacı, doğrulama yöntemi ve yapılan düzeltmeler
+
+### Kök Dizin ve CI *(Sorumlu: Geliştirici ve QA Ekibi)*
+- [ ] `.github/workflows/ci.yml` — Push/PR üzerinde otomatik birim/entegrasyon testleri, statik analiz ve kapsam çıktısı; en az 1 başarılı ve 1 başarısız çalıştırma kanıtı
+- [ ] `README.md` — Kurulum, çalıştırma, test komutları, örnek veri hazırlama, araç/sürüm listesi, doküman bağlantıları, üçüncü taraf lisans bilgileri, depo URL'si, `v1.1` etiketi ve commit SHA
+
+---
+
+## 3. Aşama 1 Planlama Belgeleri Durumu (Mevcut Durum — 08.12.2026)
+
+Aşağıdaki Aşama 1 planlama belgeleri çalışma klasöründe oluşturulmuştur (uygulama kodu henüz yazılmamıştır):
+- [x] `PROJECT_ANALYSIS.md`
+- [x] `REQUIREMENTS_GAP_ANALYSIS.md`
+- [x] `TECHNICAL_ARCHITECTURE_PLAN.md`
+- [x] `DEVELOPMENT_ROADMAP.md`
+- [x] `TEAM_TASK_DISTRIBUTION.md`
+- [x] `DELIVERABLE_CHECKLIST.md`
+- [x] `AI_USAGE_LOG.md`
+
+## 4. İlk geliştirme ve test tasarımı (09.12.2026)
+
+- İlk test planı ve risk analizi hazır. Test senaryoları ve izlenebilirlik matrisinde 44 planlı senaryo ve 23 gereksinim var. v1.0 ve v1.1 yürütme kayıtları bekliyor.
+- Django uygulamasında öğrenci kaydı, giriş, hesap kilidi, oda takvimi, rezervasyon ve iptal akışı çalışır. Yerel SQLite üzerinde 5 başlangıç testi geçti.
+- Bu klasör bağımsız bir Git deposu olmadığı için yönergedeki kod öncesi GitHub kaydı ve sürüm kanıtları beklemede.
+
+## 5. Uygulama işlevleri ve yerel doğrulama (09.12.2026)
+
+- Öğrenci oda rezervasyonu ve randevu talebi gönderebilir, geçmişini görüntüleyebilir ve süre koşulu sağlanıyorsa iptal edebilir.
+- Akademisyen ofis saati tanımlar, düzenler ve kaldırır. Randevu taleplerini onaylar veya reddeder.
+- Yönetici fakülte ve oda kayıtlarını, oda açma ve kapatma işlemlerini, akademisyen hesaplarını ve hesap durumlarını yönetir. Rezervasyonları fakülte ve tarihe göre izleyebilir.
+- Yerel SQLite üzerinde 15 Django testi geçti. Şema geçişleri uygulandı. Çalışan sunucuda giriş ve kayıt ekranları HTTP 200 döndürdü.
+- Bu çalışma yerel işlev doğrulamasıdır. PostgreSQL eş zamanlılık, Playwright, Locust, kapsam ölçümü ve bağımsız kabul kanıtları bekliyor.
+
+## 6. Rezervasyon iş kuralları ve PostgreSQL test hazırlığı (09.12.2026)
+
+- Oda listesinde fakülte filtresi, takvimde müsait saat seçimi ve rezervasyon formunda alan bazlı iş kuralı mesajları eklendi. Yönetim listesi, bitmiş rezervasyonların durumunu Tamamlandı olarak günceller.
+- SQLite koşusunda 24 test geçti. PostgreSQL gerektiren 1 eş zamanlılık testi atlandı. PostgreSQL 16 servisini kullanan GitHub Actions iş akışı hazır. GitHub çalıştırma kanıtı bekliyor.

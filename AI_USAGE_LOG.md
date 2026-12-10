@@ -1,0 +1,34 @@
+# YAPAY ZEKÂ KULLANIM GÜNLÜĞÜ (AI USAGE LOG)
+
+> **Proje:** Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi  
+> **Amaç:** Yazılım Doğrulama ve Geçerleme dersi Final Projesi Yönergesi Bölüm 8.1 uyarınca, proje süresince kullanılan yapay zekâ araçlarının, kullanım amaçlarının, üretilen çıktıların ekip tarafından nasıl doğrulandığının ve yapılan düzeltmelerin şeffaf biçimde kayıt altına alınması.  
+> **Final Dönüşümü:** Bu günlük Aşama 11'de `08_Final_Assessment/AI_Usage_Declaration.pdf` belgesinin resmi kaynağı olarak kullanılacaktır.
+
+---
+
+## 1. Kullanım İlkeleri ve Akademik Dürüstlük Taahhüdü
+
+1. Yapay zekâ araçları analiz, planlama, doküman taslağı oluşturma, kod/test yazım desteği ve hata ayıklama amacıyla yardımcı araç olarak kullanılmaktadır.
+2. Yapay zekâ tarafından üretilen **hiçbir test sonucu, kapsam yüzdesi, hata kaydı, kullanıcı geri bildirimi veya bağımsız UAT çıktısı** uydurulmayacak; tüm test ve analiz sonuçları gerçek araç çalıştırmalarından elde edilecektir.
+3. İşveren ekibinin sorumluluğundaki `v1.0` gereksinim onayı veya `Requirements Review` sonuçları yapay zekâ ile uydurulmayacaktır.
+4. Üretilen tüm belgeler, mimari kararlar, kaynak kodlar ve testler ekip üyeleri (Zeynep Bahar Evcil ve Dilara Bebek) tarafından tek tek incelenecek, doğrulanacak ve sunumda (17.12.2026) bizzat açıklanabilecek düzeyde sahiplenilecektir.
+
+---
+
+## 2. Kronolojik Kullanım Kayıtları
+
+| Kayıt ID | Tarih | Aşama | Kullanılan Araç | Kullanım Amacı | Üretilen Çıktılar | Ekip Doğrulaması ve Düzeltmeler | Sorumlu |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **AI-01** | 08.12.2026 | Aşama 1 | Antigravity (Google DeepMind) | Yönerge PDF'i (`VV FinalProjesi Yonerge (4).pdf`) ve İşveren Gereksinim Belgesi v0.1 (`Fakülte Çalışma Odası ve Akademisyen Randevu Sistem Gereksinimleri.docx`) üzerinde kapsamlı gereksinim analizi, boşluk/tutarsızlık tespiti, teknik mimari ve 11 aşamalı V&V planlaması taslaklarının oluşturulması | `PROJECT_ANALYSIS.md`, `REQUIREMENTS_GAP_ANALYSIS.md`, `TECHNICAL_ARCHITECTURE_PLAN.md`, `DEVELOPMENT_ROADMAP.md`, `TEAM_TASK_DISTRIBUTION.md`, `DELIVERABLE_CHECKLIST.md`, `AI_USAGE_LOG.md` | *Bekliyor:* Zeynep Bahar Evcil ve Dilara Bebek tarafından kaynak PDF/DOCX ile satır satır karşılaştırılacak, işveren ekibine iletilecek GAP soruları onaylanacak ve gerekli ekip düzeltmeleri bu sütuna işlenecektir. | Zeynep Bahar Evcil, Dilara Bebek |
+| **AI-02** | 09–10.12.2026 | Test planlama ve uygulama | OpenAI Codex | Django uygulaması, test planı, test senaryoları, izlenebilirlik matrisi ve otomatik testlerin hazırlanması | Uygulama kaynak kodu, başlangıç raporları ve GitHub Actions yapılandırması | Codex yerel Django testlerini çalıştırdı. Ekip incelemesi ve bağımsız kabul bekliyor. | Geliştirici ve QA ekibi |
+| **AI-03** | 09.12.2026 | Arayüz | OpenAI Codex ve ImageGen | Giriş ve kayıt düzeninin yenilenmesi, kütüphane görseli oluşturulması | Django şablonları, ortak CSS ve kampüs görseli | Codex giriş ve kayıt ekranlarını 1440 ve 390 pikselde tarayıcıda kontrol etti. | Geliştirici ve QA ekibi |
+
+---
+
+## 3. Sonraki Aşamalarda Kayıt Kuralları
+
+Aşama 2'den Aşama 11'e kadar her yapay zekâ desteğinde yukarıdaki tabloya yeni satır (`AI-02`, `AI-03`, ...) eklenecek; özellikle:
+- Hangi dosya/modül/test için destek alındığı,
+- AI çıktısında tespit edilen hatalar veya eksikler,
+- Ekibin yaptığı manuel doğrulama ve düzeltmeler
+açıkça belirtilecektir.

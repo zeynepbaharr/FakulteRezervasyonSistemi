@@ -1,0 +1,50 @@
+from django.contrib import admin
+from django.contrib.auth.admin import UserAdmin
+from django.contrib.auth.forms import AdminUserCreationForm
+
+from .models import User
+
+
+class AcademicCreationForm(AdminUserCreationForm):
+    class Meta(AdminUserCreationForm.Meta):
+        model = User
+        fields = ["username", "email", "first_name", "last_name", "faculty"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for name in ("email", "first_name", "last_name", "faculty"):
+            self.fields[name].required = True
+
+    def clean_email(self):
+        return self.cleaned_data["email"].lower()
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.role = User.Role.ACADEMIC
+        if commit:
+            user.save()
+        return user
+
+
+@admin.register(User)
+class AccountAdmin(UserAdmin):
+    add_form = AcademicCreationForm
+    add_fieldsets = ((None, {"fields": (
+        "username", "email", "first_name", "last_name", "faculty", "password1", "password2",
+    )}),)
+    fieldsets = ((None, {"fields": ("email", "first_name", "last_name", "faculty", "role", "is_active")}),)
+    readonly_fields = ("role",)
+    list_display = ("email", "first_name", "last_name", "role", "faculty", "is_active")
+    list_filter = ("role", "faculty", "is_active")
+    actions = ["activate", "deactivate"]
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    @admin.action(description="Seçili hesapları aktifleştir")
+    def activate(self, request, queryset):
+        queryset.update(is_active=True)
+
+    @admin.action(description="Seçili hesapları pasifleştir")
+    def deactivate(self, request, queryset):
+        queryset.exclude(pk=request.user.pk).update(is_active=False)

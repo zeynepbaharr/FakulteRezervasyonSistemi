@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ title }} · Kampüs Rezervasyon{% endblock %}
+{% block content %}
+<section class="access">
+  <div class="access-form">
+    <div class="access-inner">
+      <div class="access-tabs" aria-label="Hesap işlemleri">
+        <a href="{% url 'login' %}"{% if not registration %} aria-current="page"{% endif %}>Giriş yap</a>
+        <a href="{% url 'register' %}"{% if registration %} aria-current="page"{% endif %}>Öğrenci kaydı</a>
+      </div>
+      <h1>{% if registration %}Öğrenci hesabı oluştur{% else %}Hoş geldiniz{% endif %}</h1>
+      <p class="muted">{% if registration %}Kayıt olmak için okul e-posta adresinizi kullanın.{% else %}Kampüs hesabınıza e-posta adresinizle giriş yapın.{% endif %}</p>
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="primary-action">{{ title }} <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </div>
+  <aside class="access-visual">
+    <img src="{% static 'campus-library.webp' %}" alt="">
+    <div class="visual-caption">
+      <h2>Çalışma odaları ve<br>akademisyen randevuları</h2>
+      <p>Uygun bir saat seçin ve kampüsteki zamanınızı planlayın.</p>
+    </div>
+  </aside>
+</section>
+{% endblock %}
