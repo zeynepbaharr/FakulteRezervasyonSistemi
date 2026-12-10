@@ -1,0 +1,116 @@
+{
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_delegated_admin_cannot_promote_accounts",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.4324
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_email_verification_and_reset_have_no_routes_or_links",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.802
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_forged_admin_creation_is_rejected_even_for_superuser",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.4151
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_inactive_profile_session_cannot_write",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.3883
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_login_role_choice_does_not_grant_authority",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.7796
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_password_boundaries_and_mismatch_leave_existing_password",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.8564
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_password_change_accepts_exact_eight_and_twenty_character_boundaries",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.7556
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_profile_post_cannot_edit_another_user_or_escalate_role",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.3934
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_profile_requires_csrf_and_post_action",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.3935
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_admin_creates_academic_with_faculty",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.7757
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_deactivation_blocks_existing_student_session",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0118
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_faculty_create_edit_delete_and_protected_delete",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0203
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_reactivation_and_academic_existing_session",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0195
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_reservation_list_filters_by_faculty_and_date",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0182
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0227
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0101
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_room_removal_preserves_history_and_blocks_active_bookings",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.019
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_room_update_and_duplicate_name_validation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0183
+    }
+  ]
+}

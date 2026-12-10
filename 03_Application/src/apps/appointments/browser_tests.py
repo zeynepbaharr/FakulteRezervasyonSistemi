@@ -207,6 +207,26 @@ class CampusBrowserTests(StaticLiveServerTestCase):
                 self.open(name)
                 self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
                 self.capture(f"{label}-{width}")
+            for name, args, label in [
+                ("admin:rooms_faculty_changelist", [], "e07-faculties"),
+                ("admin:rooms_faculty_add", [], "e07-faculty-add"),
+                ("admin:rooms_faculty_change", [self.faculty.pk], "e07-faculty-edit"),
+                ("admin:rooms_faculty_delete", [self.faculty.pk], "e07-faculty-protected-delete"),
+                ("admin:rooms_room_add", [], "e07-room-add"),
+                ("admin:rooms_room_change", [self.room.pk], "e07-room-edit"),
+                ("admin:accounts_user_add", [], "e07-academic-add"),
+                ("admin:accounts_user_change", [self.academic.pk], "e07-academic-edit"),
+                ("admin:auth_group_changelist", [], "e07-groups"),
+                ("admin:password_change", [], "e07-admin-password"),
+            ]:
+                self.open(name, *args)
+                expect(self.page.locator("#content h1")).to_be_visible()
+                self.assertNotIn("Traceback", self.page.content())
+                self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+                if name == "admin:accounts_user_add":
+                    expect(self.page.locator("#id_faculty")).to_have_attribute("required", "")
+                    expect(self.page.locator('[name="account_role"], [name="is_superuser"]')).to_have_count(0)
+                self.capture(f"{label}-{width}")
             self.page.context.clear_cookies()
 
     def test_system_13_keyboard_skip_link_and_focus(self):

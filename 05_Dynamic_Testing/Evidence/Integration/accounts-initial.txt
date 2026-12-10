@@ -1,0 +1,248 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 16 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: accounts, admin, appointments, auth, contenttypes, rooms, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying rooms.0001_initial... OK
+  Applying rooms.0002_remove_room_unique_faculty_room_name_room_archived_and_more... OK
+  Applying rooms.0003_alter_faculty_options_alter_reservation_options_and_more... OK
+  Applying accounts.0002_user_faculty... OK
+  Applying accounts.0003_alter_user_options_alter_user_managers_and_more... OK
+  Applying accounts.0004_alter_user_email_alter_user_faculty_alter_user_role... OK
+  Applying accounts.0003_user_email_verified... OK
+  Applying accounts.0005_merge_account_histories... OK
+  Applying accounts.0006_alter_user_email_verified... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying appointments.0001_initial... OK
+  Applying appointments.0002_appointment_appointment_topic_length_and_more... OK
+  Applying sessions.0001_initial...test_anonymous_protected_pages_redirect_to_login (apps.accounts.test_security.AccountSecurityTests.test_anonymous_protected_pages_redirect_to_login) ... ok
+test_csrf_failure_is_turkish_without_technical_details (apps.accounts.test_security.AccountSecurityTests.test_csrf_failure_is_turkish_without_technical_details) ... ok
+test_csrf_logout_and_session_rotation (apps.accounts.test_security.AccountSecurityTests.test_csrf_logout_and_session_rotation) ... ok
+test_four_five_six_failures_and_exact_unlock (apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock) ... ok
+test_inactive_and_unknown_accounts_cannot_login (apps.accounts.test_security.AccountSecurityTests.test_inactive_and_unknown_accounts_cannot_login) ... ok
+test_registration_rejects_external_and_duplicate_email (apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email) ... ok
+test_role_home_and_student_admin_warning (apps.accounts.test_security.AccountSecurityTests.test_role_home_and_student_admin_warning) ... ok
+test_role_matrix_blocks_foreign_read_and_write_actions (apps.accounts.test_security.AccountSecurityTests.test_role_matrix_blocks_foreign_read_and_write_actions) ... ok
+test_success_resets_consecutive_failures (apps.accounts.test_security.AccountSecurityTests.test_success_resets_consecutive_failures) ... ok
+test_superuser_is_created_with_admin_role (apps.accounts.test_security.AccountSecurityTests.test_superuser_is_created_with_admin_role) ... ok
+test_academic_and_admin_can_open_profile (apps.accounts.tests.ProfileTests.test_academic_and_admin_can_open_profile) ... ok
+test_new_password_must_meet_campus_rules (apps.accounts.tests.ProfileTests.test_new_password_must_meet_campus_rules) ... ERROR
+test_password_change_keeps_current_session_and_expires_other_sessions (apps.accounts.tests.ProfileTests.test_password_change_keeps_current_session_and_expires_other_sessions) ... ERROR
+test_profile_requires_login (apps.accounts.tests.ProfileTests.test_profile_requires_login) ... ok
+test_student_can_change_only_own_name (apps.accounts.tests.ProfileTests.test_student_can_change_only_own_name) ... ok
+test_wrong_current_password_leaves_password_unchanged (apps.accounts.tests.ProfileTests.test_wrong_current_password_leaves_password_unchanged) ... ERROR
+
+======================================================================
+ERROR: test_new_password_must_meet_campus_rules (apps.accounts.tests.ProfileTests.test_new_password_must_meet_campus_rules)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/tests.py", line 41, in test_new_password_must_meet_campus_rules
+    response = self.client.post(self.profile, {
+        "action": "change_password", "old_password": "OldPassword42",
+        "new_password1": "onlyletters", "new_password2": "onlyletters",
+    })
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 1156, in post
+    response = super().post(
+        path,
+    ...<5 lines>...
+        **extra,
+    )
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 499, in post
+    return self.generic(
+           ~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<6 lines>...
+        **extra,
+        ^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 671, in generic
+    return self.request(**r)
+           ~~~~~~~~~~~~^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 1090, in request
+    self.check_exception(response)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 805, in check_exception
+    raise exc_value
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/profile.py", line 43, in profile
+    return account_form(request, user)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/profile.py", line 26, in account_form
+    if password_form.is_valid():
+       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 206, in is_valid
+    return self.is_bound and not self.errors
+                                 ^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 201, in errors
+    self.full_clean()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 337, in full_clean
+    self._clean_fields()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 347, in _clean_fields
+    value = getattr(self, "clean_%s" % name)()
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/forms.py", line 67, in clean_new_password2
+    return validate_campus_password(super().clean_new_password2())
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'clean_new_password2'
+
+======================================================================
+ERROR: test_password_change_keeps_current_session_and_expires_other_sessions (apps.accounts.tests.ProfileTests.test_password_change_keeps_current_session_and_expires_other_sessions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/tests.py", line 53, in test_password_change_keeps_current_session_and_expires_other_sessions
+    response = self.client.post(self.profile, {
+        "action": "change_password", "old_password": "OldPassword42",
+        "new_password1": "NewPassword42", "new_password2": "NewPassword42",
+    })
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 1156, in post
+    response = super().post(
+        path,
+    ...<5 lines>...
+        **extra,
+    )
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 499, in post
+    return self.generic(
+           ~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<6 lines>...
+        **extra,
+        ^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 671, in generic
+    return self.request(**r)
+           ~~~~~~~~~~~~^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 1090, in request
+    self.check_exception(response)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 805, in check_exception
+    raise exc_value
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/profile.py", line 43, in profile
+    return account_form(request, user)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/profile.py", line 26, in account_form
+    if password_form.is_valid():
+       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 206, in is_valid
+    return self.is_bound and not self.errors
+                                 ^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 201, in errors
+    self.full_clean()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 337, in full_clean
+    self._clean_fields()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 347, in _clean_fields
+    value = getattr(self, "clean_%s" % name)()
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/forms.py", line 67, in clean_new_password2
+    return validate_campus_password(super().clean_new_password2())
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'clean_new_password2'
+
+======================================================================
+ERROR: test_wrong_current_password_leaves_password_unchanged (apps.accounts.tests.ProfileTests.test_wrong_current_password_leaves_password_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/tests.py", line 31, in test_wrong_current_password_leaves_password_unchanged
+    response = self.client.post(self.profile, {
+        "action": "change_password", "old_password": "WrongPassword42",
+        "new_password1": "NewPassword42", "new_password2": "NewPassword42",
+    })
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 1156, in post
+    response = super().post(
+        path,
+    ...<5 lines>...
+        **extra,
+    )
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 499, in post
+    return self.generic(
+           ~~~~~~~~~~~~^
+        "POST",
+        ^^^^^^^
+    ...<6 lines>...
+        **extra,
+        ^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 671, in generic
+    return self.request(**r)
+           ~~~~~~~~~~~~^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 1090, in request
+    self.check_exception(response)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/client.py", line 805, in check_exception
+    raise exc_value
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/profile.py", line 43, in profile
+    return account_form(request, user)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/profile.py", line 26, in account_form
+    if password_form.is_valid():
+       ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 206, in is_valid
+    return self.is_bound and not self.errors
+                                 ^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 201, in errors
+    self.full_clean()
+    ~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 337, in full_clean
+    self._clean_fields()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/forms/forms.py", line 347, in _clean_fields
+    value = getattr(self, "clean_%s" % name)()
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/forms.py", line 67, in clean_new_password2
+    return validate_campus_password(super().clean_new_password2())
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'super' object has no attribute 'clean_new_password2'
+
+----------------------------------------------------------------------
+Ran 16 tests in 13.632s
+
+FAILED (errors=3)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

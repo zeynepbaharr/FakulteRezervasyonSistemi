@@ -1,0 +1,2694 @@
+{
+  "baseline": "e1f79a5",
+  "date": "2026-12-10",
+  "source": "İşveren DOCX v0.1; onaylı v1.0 bulunamadı",
+  "requirements": [
+    {
+      "id": "AC-01.1",
+      "description": "Hesap Öğrenci rolüyle açılır",
+      "related": [
+        "US-01"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-01.2",
+      "description": "Kayıt yapılmaz, e-posta uyarısı gösterilir",
+      "related": [
+        "US-01"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-01.3",
+      "description": "Kayıt yapılmaz, şifre kuralı gösterilir",
+      "related": [
+        "US-01"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-02.1",
+      "description": "Akademisyen paneli açılır",
+      "related": [
+        "US-02"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-02.2",
+      "description": "Hesap 15 dakika kilitlenir, bu sürede doğru şifre de kabul edilmez",
+      "related": [
+        "US-02"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-02.3",
+      "description": "Sayfa açılmaz, yetki uyarısı gösterilir",
+      "related": [
+        "US-02"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-02.4",
+      "description": "Giriş yapılmaz",
+      "related": [
+        "US-02"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-03.1",
+      "description": "3 oda ad ve kapasiteleriyle listelenir",
+      "related": [
+        "US-03"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-03.2",
+      "description": "10:00 ve 11:00 Dolu, diğer dilimler Müsait görünür",
+      "related": [
+        "US-03"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-03.3",
+      "description": "14:00 ve öncesi seçilemez",
+      "related": [
+        "US-03"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-04.1",
+      "description": "Rezervasyon Aktif olarak oluşur, numarası gösterilir, iki dilim Dolu olur",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-04.2",
+      "description": "Rezervasyon yapılmaz, dilimin dolu olduğu söylenir",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-04.3",
+      "description": "Rezervasyon yapılmaz, süre uyarısı gösterilir",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-04.4",
+      "description": "Rezervasyon yapılmaz, sınır uyarısı gösterilir",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-04.5",
+      "description": "Rezervasyon yapılmaz, kapasite uyarısı gösterilir",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-05.1",
+      "description": "Durum İptal Edildi olur, dilimler Müsait görünür",
+      "related": [
+        "US-05"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-05.2",
+      "description": "İptal yapılmaz, süre uyarısı gösterilir",
+      "related": [
+        "US-05"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-05.3",
+      "description": "İptal yapılmaz, yetki uyarısı gösterilir",
+      "related": [
+        "US-05"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-06.1",
+      "description": "14:00, 14:20 ve 14:40 randevu dilimleri oluşur",
+      "related": [
+        "US-06"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-06.2",
+      "description": "Blok kaydedilmez, çakışma uyarısı gösterilir",
+      "related": [
+        "US-06"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-06.3",
+      "description": "Blok kaydedilmez",
+      "related": [
+        "US-06"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-07.1",
+      "description": "Randevu Talep Edildi olarak oluşur, dilim Dolu görünür",
+      "related": [
+        "US-07"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-07.2",
+      "description": "Talep oluşmaz, uyarı gösterilir",
+      "related": [
+        "US-07"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-07.3",
+      "description": "Talep oluşmaz, konu uyarısı gösterilir",
+      "related": [
+        "US-07"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-07.4",
+      "description": "Durum İptal Edildi olur, dilim Müsait görünür",
+      "related": [
+        "US-07"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-08.1",
+      "description": "Durum Onaylandı olur ve öğrencinin listesinde görünür",
+      "related": [
+        "US-08"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-08.2",
+      "description": "Durum Reddedildi olur, dilim Müsait görünür",
+      "related": [
+        "US-08"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-08.3",
+      "description": "İşlem yapılmaz, yetki uyarısı gösterilir",
+      "related": [
+        "US-08"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-09.1",
+      "description": "Oda kaydedilir ve öğrenci listesinde görünür",
+      "related": [
+        "US-09"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-09.2",
+      "description": "Oda kaydedilmez, kapasite uyarısı gösterilir",
+      "related": [
+        "US-09"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-09.3",
+      "description": "Oda Kapalı olur, 2 rezervasyon Yönetici Tarafından İptal durumuna geçer",
+      "related": [
+        "US-09"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-09.4",
+      "description": "Rezervasyon yapılmaz",
+      "related": [
+        "US-09"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-10.1",
+      "description": "Akademisyen, öğrencinin akademisyen listesinde görünür",
+      "related": [
+        "US-10"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-10.2",
+      "description": "Hesap oluşturulmaz",
+      "related": [
+        "US-10"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-10.3",
+      "description": "Öğrenci giriş yapamaz",
+      "related": [
+        "US-10"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "AC-10.4",
+      "description": "Yalnızca filtreye uyan rezervasyonlar listelenir",
+      "related": [
+        "US-10"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BG-01",
+      "description": "Aynı oda ve dilimde çift kayıt yok",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_room_closure_and_reservation_are_serialized",
+        "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BG-02",
+      "description": "5 ilk kullanıcıdan 4'ünün yardımsız rezervasyonu en fazla 3 dakikada tamamlaması",
+      "related": [],
+      "tests": [],
+      "status": "Not Run",
+      "note": "İnsan ölçümü bekleniyor.",
+      "evidence": "06_Validation/Usability_Test_Plan.pdf"
+    },
+    {
+      "id": "BG-03",
+      "description": "BR-01–BR-08 sınır ve ret kontrolleri",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BG-04",
+      "description": "NFR-01 yanıt süresi",
+      "related": [],
+      "tests": [],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/Performance/summary.json"
+    },
+    {
+      "id": "BR-01",
+      "description": "Bir odanın bir zaman dilimi aynı anda yalnızca bir Aktif rezervasyona ait olabilir. Aynı dilime aynı anda iki istek gelse bile yalnızca biri kabul edilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_database_prevents_double_room_and_appointment_slots",
+        "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BR-02",
+      "description": "Rezervasyon ardışık en az 1, en fazla 3 dilimden oluşur ve 22:00'den sonra bitemez.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BR-03",
+      "description": "Rezervasyon bugün ile 7 gün sonrası arasında yapılabilir. Başlamış bir dilim seçilemez.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_exact_hour_has_started_and_invalid_scalar_types_rejected",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_today_seventh_and_eighth_day_inclusive"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BR-04",
+      "description": "Ekip rezervasyonunda kişi sayısı en az 2, en fazla odanın kapasitesi kadardır.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_team_one_two_six_seven_and_capacity_one"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BR-05",
+      "description": "Öğrenci rezervasyonu ya da randevuyu başlangıçtan en az 60 dakika önce iptal edebilir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_appointment_cancel_fifty_nine_sixty_sixty_one_pending_and_approved",
+        "apps.rooms.test_booking_rules.BookingRuleTests.test_cancel_at_exactly_sixty_minutes"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BR-06",
+      "description": "Bir öğrencinin aynı anda en fazla 2 Aktif rezervasyonu olabilir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_three_concurrent_room_requests_respect_two_active_limit",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_started_reservation_does_not_count_toward_future_quota",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_running_reservation_keeps_its_future_hour_occupied",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_quota_boundary_one_microsecond_before_at_and_after_start",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_end_boundary_completes_without_releasing_future_occupied_hours_early"
+      ],
+      "status": "Pass",
+      "note": "Tablo 5: henüz başlamamış active kayıtlar kotaya girer; fiziksel doluluk ve oda arşivleme devam eden kaydı korur.",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BR-07",
+      "description": "Bir öğrencinin aynı akademisyenden aynı gün için en fazla 1 bekleyen ya da onaylı randevusu olabilir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_rejection_releases_daily_quota_and_slot",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "BR-08",
+      "description": "Art arda 5 hatalı giriş denemesinde hesap 15 dakika kilitlenir. Başarılı giriş sayacı sıfırlar.",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_concurrent_fifth_login_failure_sets_one_fixed_lock"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "E-01",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_01_student_registers",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-reviewed.json; browser-firefox-reviewed.json; Screens-Reviewed/"
+    },
+    {
+      "id": "E-02",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_03_room_calendar",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-reviewed.json; browser-firefox-reviewed.json; Screens-Reviewed/"
+    },
+    {
+      "id": "E-03",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_04_room_reservation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_11_team_capacity_and_live_summary",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-reviewed.json; browser-firefox-reviewed.json; Screens-Reviewed/"
+    },
+    {
+      "id": "E-04",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_05_student_cancels_reservation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_09_cancel_confirmation_can_be_declined",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-reviewed.json; browser-firefox-reviewed.json; Screens-Reviewed/"
+    },
+    {
+      "id": "E-05",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_07_student_requests_appointment",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-reviewed.json; browser-firefox-reviewed.json; Screens-Reviewed/"
+    },
+    {
+      "id": "E-06",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_06_academic_creates_office_hours",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-reviewed.json; browser-firefox-reviewed.json; Screens-Reviewed/"
+    },
+    {
+      "id": "E-07",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_10_admin_closure_requires_counted_confirmation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-reviewed.json; browser-firefox-reviewed.json; Screens-Reviewed/"
+    },
+    {
+      "id": "FR-01",
+      "description": "Öğrenci ad, soyad, öğrenci e-postası ve şifre ile kayıt olabilmelidir. E-posta öğrenci uzantılı ve sistemde kayıtsız olmalı, şifre 8-20 karakter olmalı ve en az bir harf ile bir rakam içermelidir.",
+      "related": [
+        "AC-01.1",
+        "AC-01.2",
+        "AC-01.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-02",
+      "description": "Kullanıcı e-posta ve şifre ile giriş ve çıkış yapabilmeli, girişten sonra kendi rolünün ana sayfasına yönlendirilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-03",
+      "description": "Sistem art arda hatalı giriş denemelerinde hesabı geçici olarak kilitlemelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-04",
+      "description": "Her rol yalnızca kendi ekranlarına erişebilmelidir. Pasif hesapla giriş yapılamamalıdır.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-05",
+      "description": "Öğrenci fakülte seçebilmeli ve o fakültedeki odaları ad ve kapasiteleriyle görebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-06",
+      "description": "Öğrenci seçtiği oda ve gün için 14 zaman dilimini Müsait, Dolu ya da Kapalı olarak görebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-07",
+      "description": "Öğrenci rezervasyon türü, kişi sayısı, başlangıç saati ve süre seçerek rezervasyon yapabilmelidir. Başarılı kayıtta rezervasyon numarası, reddedilen istekte reddetme nedeni gösterilmelidir.",
+      "related": [
+        "AC-04.1",
+        "AC-04.2",
+        "AC-04.3",
+        "AC-04.4",
+        "AC-04.5"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-08",
+      "description": "Öğrenci kendi rezervasyon ve randevularını durumlarıyla birlikte listeleyebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-09",
+      "description": "Öğrenci kendi Aktif rezervasyonunu iptal edebilmelidir.",
+      "related": [
+        "AC-05.1",
+        "AC-05.2",
+        "AC-05.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-10",
+      "description": "Akademisyen ofis saati bloğu ekleyebilmeli, düzenleyebilmeli ve silebilmelidir. Blok 08:00-18:00 arasında olmalı, uzunluğu 20 dakikanın katı ve en fazla 4 saat olmalı, akademisyenin diğer bloklarıyla çakışmamalıdır. Sistem bloğu 20 dakikalık randevu dilimlerine bölmelidir. Randevusu olan blok silinirse bu randevular İptal Edildi durumuna geçmelidir.",
+      "related": [
+        "AC-06.1",
+        "AC-06.2",
+        "AC-06.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-11",
+      "description": "Öğrenci akademisyen seçip randevu dilimlerini görebilmeli ve Müsait bir dilim için 10-200 karakterlik bir konu yazarak randevu talep edebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-12",
+      "description": "Akademisyen bekleyen talepleri onaylayabilmeli ya da reddedebilmelidir.",
+      "related": [
+        "AC-08.1",
+        "AC-08.2",
+        "AC-08.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-13",
+      "description": "Öğrenci bekleyen ya da onaylı randevusunu iptal edebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-14",
+      "description": "Yönetici fakülte ve oda ekleyebilmeli, düzenleyebilmeli ve silebilmelidir. Oda kapasitesi 1-12 arasında olmalıdır. Odası olan fakülte ve Aktif rezervasyonu olan oda silinememelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-15",
+      "description": "Yönetici bir odayı kapatıp yeniden açabilmelidir. Kapalı odaya rezervasyon yapılamamalı, odanın ileri tarihli Aktif rezervasyonları Yönetici Tarafından İptal durumuna geçmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-16",
+      "description": "Yönetici akademisyen hesabı oluşturabilmeli ve herhangi bir hesabı pasifleştirip yeniden açabilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "FR-17",
+      "description": "Yönetici tüm rezervasyonları fakülte ve tarihe göre filtreleyerek görebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "NFR-01",
+      "description": "Performans",
+      "related": [],
+      "tests": [],
+      "status": "Pass",
+      "note": "20 kullanıcı; 30 oda; 1000 rezervasyon; en az 300 saniye",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/Performance/summary.json"
+    },
+    {
+      "id": "NFR-02",
+      "description": "Güvenlik",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "NFR-03",
+      "description": "Güvenlik",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_anonymous_protected_pages_redirect_to_login",
+        "apps.accounts.test_security.AccountSecurityTests.test_csrf_logout_and_session_rotation",
+        "apps.accounts.test_security.AccountSecurityTests.test_role_matrix_blocks_foreign_read_and_write_actions",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_history_is_private_and_topic_is_html_escaped"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "NFR-04",
+      "description": "Kullanılabilirlik",
+      "related": [],
+      "tests": [],
+      "status": "Not Run",
+      "note": "5 gerçek katılımcı bekleniyor; otomasyon bu ölçütün yerine geçmez.",
+      "evidence": "06_Validation/Usability_Test_Plan.pdf"
+    },
+    {
+      "id": "NFR-05",
+      "description": "Güvenilirlik",
+      "related": [],
+      "tests": [],
+      "status": "Pass",
+      "note": "İki gerçek sunucu süreci; kalıcı SQLite; HTTP 200/200",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/persistence.txt"
+    },
+    {
+      "id": "NFR-06",
+      "description": "Kullanılabilirlik",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_csrf_failure_is_turkish_without_technical_details",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_500_and_404_hide_internal_details"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "UC-01",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_success_resets_consecutive_failures",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "UC-02",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "UC-03",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "UC-04",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_pending_expires_at_start_and_approved_completes_at_end"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "UC-05",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_closing_preserves_in_progress_and_cancels_only_future",
+        "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-01",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-01.1",
+        "AC-01.2",
+        "AC-01.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-02",
+      "description": "4 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-02.1",
+        "AC-02.2",
+        "AC-02.3",
+        "AC-02.4"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-03",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-03.1",
+        "AC-03.2",
+        "AC-03.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-04",
+      "description": "5 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-04.1",
+        "AC-04.2",
+        "AC-04.3",
+        "AC-04.4",
+        "AC-04.5"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-05",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-05.1",
+        "AC-05.2",
+        "AC-05.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-06",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-06.1",
+        "AC-06.2",
+        "AC-06.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-07",
+      "description": "4 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-07.1",
+        "AC-07.2",
+        "AC-07.3",
+        "AC-07.4"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-08",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-08.1",
+        "AC-08.2",
+        "AC-08.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-09",
+      "description": "4 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-09.1",
+        "AC-09.2",
+        "AC-09.3",
+        "AC-09.4"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "id": "US-10",
+      "description": "4 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-10.1",
+        "AC-10.2",
+        "AC-10.3",
+        "AC-10.4"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    }
+  ],
+  "acceptance_specs": {
+    "AC-01.1": {
+      "given": "Sistemde kayıtlı olmayan bir öğrenci e-postası",
+      "when": "Geçerli bilgilerle kayıt olunur",
+      "expected": "Hesap Öğrenci rolüyle açılır",
+      "type": "Başarılı"
+    },
+    "AC-01.2": {
+      "given": "ali@gmail.com adresi",
+      "when": "Kayıt denenir",
+      "expected": "Kayıt yapılmaz, e-posta uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-01.3": {
+      "given": "7 karakterli bir şifre",
+      "when": "Kayıt denenir",
+      "expected": "Kayıt yapılmaz, şifre kuralı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-02.1": {
+      "given": "Etkin bir akademisyen hesabı",
+      "when": "Doğru bilgilerle giriş yapılır",
+      "expected": "Akademisyen paneli açılır",
+      "type": "Başarılı"
+    },
+    "AC-02.2": {
+      "given": "Art arda 4 hatalı deneme yapılmış hesap",
+      "when": "5. denemede de hatalı şifre girilir",
+      "expected": "Hesap 15 dakika kilitlenir, bu sürede doğru şifre de kabul edilmez",
+      "type": "Başarısız"
+    },
+    "AC-02.3": {
+      "given": "Giriş yapmış bir öğrenci",
+      "when": "Yönetici paneli adresine gidilir",
+      "expected": "Sayfa açılmaz, yetki uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-02.4": {
+      "given": "Pasifleştirilmiş bir hesap",
+      "when": "Doğru bilgilerle giriş yapılır",
+      "expected": "Giriş yapılmaz",
+      "type": "Başarısız"
+    },
+    "AC-03.1": {
+      "given": "3 odası olan bir fakülte",
+      "when": "Fakülte seçilir",
+      "expected": "3 oda ad ve kapasiteleriyle listelenir",
+      "type": "Başarılı"
+    },
+    "AC-03.2": {
+      "given": "Yarın 10:00-12:00 arası rezervasyonu olan oda",
+      "when": "Oda ve yarının tarihi seçilir",
+      "expected": "10:00 ve 11:00 Dolu, diğer dilimler Müsait görünür",
+      "type": "Başarılı"
+    },
+    "AC-03.3": {
+      "given": "Saat 14:30",
+      "when": "Bugünün dilimleri açılır",
+      "expected": "14:00 ve öncesi seçilemez",
+      "type": "Başarısız"
+    },
+    "AC-04.1": {
+      "given": "Aktif rezervasyonu olmayan öğrenci, yarın 14:00-16:00 arası Müsait oda",
+      "when": "Bireysel, 14:00 başlangıçlı, 2 saatlik rezervasyon yapılır",
+      "expected": "Rezervasyon Aktif olarak oluşur, numarası gösterilir, iki dilim Dolu olur",
+      "type": "Başarılı"
+    },
+    "AC-04.2": {
+      "given": "Yarın 14:00 dilimi başka öğrencide",
+      "when": "Aynı dilim istenir",
+      "expected": "Rezervasyon yapılmaz, dilimin dolu olduğu söylenir",
+      "type": "Başarısız"
+    },
+    "AC-04.3": {
+      "given": "Müsait oda",
+      "when": "21:00'de başlayan 2 saatlik rezervasyon istenir",
+      "expected": "Rezervasyon yapılmaz, süre uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-04.4": {
+      "given": "2 Aktif rezervasyonu olan öğrenci",
+      "when": "3. rezervasyon istenir",
+      "expected": "Rezervasyon yapılmaz, sınır uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-04.5": {
+      "given": "Kapasitesi 6 olan oda",
+      "when": "7 kişilik ekip rezervasyonu istenir",
+      "expected": "Rezervasyon yapılmaz, kapasite uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-05.1": {
+      "given": "Başlamasına 60 dakika kalmış Aktif rezervasyon",
+      "when": "İptal edilir",
+      "expected": "Durum İptal Edildi olur, dilimler Müsait görünür",
+      "type": "Başarılı"
+    },
+    "AC-05.2": {
+      "given": "Başlamasına 59 dakika kalmış Aktif rezervasyon",
+      "when": "İptal denenir",
+      "expected": "İptal yapılmaz, süre uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-05.3": {
+      "given": "Başka öğrenciye ait bir rezervasyon",
+      "when": "İptal denenir",
+      "expected": "İptal yapılmaz, yetki uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-06.1": {
+      "given": "Yarın için bloğu olmayan akademisyen",
+      "when": "Yarın 14:00-15:00 bloğu eklenir",
+      "expected": "14:00, 14:20 ve 14:40 randevu dilimleri oluşur",
+      "type": "Başarılı"
+    },
+    "AC-06.2": {
+      "given": "Yarın 14:00-15:00 bloğu olan akademisyen",
+      "when": "Yarın 14:40-15:40 bloğu eklenir",
+      "expected": "Blok kaydedilmez, çakışma uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-06.3": {
+      "given": "Akademisyen",
+      "when": "25 dakikalık ya da 17:00-19:00 arası blok eklenir",
+      "expected": "Blok kaydedilmez",
+      "type": "Başarısız"
+    },
+    "AC-07.1": {
+      "given": "Yarın 14:20 dilimi Müsait",
+      "when": "10 karakterlik konu yazılarak talep gönderilir",
+      "expected": "Randevu Talep Edildi olarak oluşur, dilim Dolu görünür",
+      "type": "Başarılı"
+    },
+    "AC-07.2": {
+      "given": "Öğrencinin aynı akademisyenden yarına bekleyen talebi var",
+      "when": "Yarın için ikinci talep gönderilir",
+      "expected": "Talep oluşmaz, uyarı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-07.3": {
+      "given": "Müsait dilim",
+      "when": "9 karakterlik konu yazılır",
+      "expected": "Talep oluşmaz, konu uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-07.4": {
+      "given": "Başlamasına 2 saat kalmış onaylı randevu",
+      "when": "Öğrenci iptal eder",
+      "expected": "Durum İptal Edildi olur, dilim Müsait görünür",
+      "type": "Başarılı"
+    },
+    "AC-08.1": {
+      "given": "Bekleyen bir talep",
+      "when": "Akademisyen onaylar",
+      "expected": "Durum Onaylandı olur ve öğrencinin listesinde görünür",
+      "type": "Başarılı"
+    },
+    "AC-08.2": {
+      "given": "Bekleyen bir talep",
+      "when": "Akademisyen reddeder",
+      "expected": "Durum Reddedildi olur, dilim Müsait görünür",
+      "type": "Başarılı"
+    },
+    "AC-08.3": {
+      "given": "Başka akademisyene gelmiş bir talep",
+      "when": "Onaylanmaya çalışılır",
+      "expected": "İşlem yapılmaz, yetki uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-09.1": {
+      "given": "Mevcut bir fakülte",
+      "when": "Kapasitesi 12 olan oda eklenir",
+      "expected": "Oda kaydedilir ve öğrenci listesinde görünür",
+      "type": "Başarılı"
+    },
+    "AC-09.2": {
+      "given": "Mevcut bir fakülte",
+      "when": "Kapasitesi 13 olan oda eklenir",
+      "expected": "Oda kaydedilmez, kapasite uyarısı gösterilir",
+      "type": "Başarısız"
+    },
+    "AC-09.3": {
+      "given": "Yarın için 2 Aktif rezervasyonu olan oda",
+      "when": "Oda kapatılır",
+      "expected": "Oda Kapalı olur, 2 rezervasyon Yönetici Tarafından İptal durumuna geçer",
+      "type": "Başarılı"
+    },
+    "AC-09.4": {
+      "given": "Kapalı bir oda",
+      "when": "Öğrenci rezervasyon dener",
+      "expected": "Rezervasyon yapılmaz",
+      "type": "Başarısız"
+    },
+    "AC-10.1": {
+      "given": "Sistemde olmayan bir akademisyen",
+      "when": "Hesabı oluşturulur",
+      "expected": "Akademisyen, öğrencinin akademisyen listesinde görünür",
+      "type": "Başarılı"
+    },
+    "AC-10.2": {
+      "given": "Sistemde kayıtlı bir e-posta",
+      "when": "Bu e-postayla akademisyen hesabı açılmak istenir",
+      "expected": "Hesap oluşturulmaz",
+      "type": "Başarısız"
+    },
+    "AC-10.3": {
+      "given": "Etkin bir öğrenci hesabı",
+      "when": "Hesap pasifleştirilir",
+      "expected": "Öğrenci giriş yapamaz",
+      "type": "Başarılı"
+    },
+    "AC-10.4": {
+      "given": "Farklı fakültelerde rezervasyonlar",
+      "when": "Fakülte ve tarih filtresi uygulanır",
+      "expected": "Yalnızca filtreye uyan rezervasyonlar listelenir",
+      "type": "Başarılı"
+    }
+  },
+  "executed_tests": [
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_delegated_admin_cannot_promote_accounts",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.4716
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_email_verification_and_reset_have_no_routes_or_links",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.1315
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_forged_admin_creation_is_rejected_even_for_superuser",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.8052
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_inactive_profile_session_cannot_write",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.6487
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_login_role_choice_does_not_grant_authority",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.3697
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_password_boundaries_and_mismatch_leave_existing_password",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 7.454
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_password_change_accepts_exact_eight_and_twenty_character_boundaries",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 5.0388
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_profile_post_cannot_edit_another_user_or_escalate_role",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.7107
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_profile_requires_csrf_and_post_action",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.6877
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_anonymous_protected_pages_redirect_to_login",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.8884
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_csrf_failure_is_turkish_without_technical_details",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.6416
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_csrf_logout_and_session_rotation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.3484
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 5.0302
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_inactive_and_unknown_accounts_cannot_login",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.7783
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.1019
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_role_home_and_student_admin_warning",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.1603
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_role_matrix_blocks_foreign_read_and_write_actions",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.8268
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_success_resets_consecutive_failures",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.381
+    },
+    {
+      "test": "apps.accounts.test_security.AccountSecurityTests.test_superuser_is_created_with_admin_role",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.6566
+    },
+    {
+      "test": "apps.accounts.test_upstream_scope.UpstreamOutOfScopeTests.test_inactive_account_password_reset_shows_same_message_without_email",
+      "status": "Skipped",
+      "detail": "İşveren Tablo 2 ve entegrasyon talebi: e-posta ile şifre sıfırlama kapsam dışı; özgün Zeynep testi korunuyor.",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.accounts.test_upstream_scope.UpstreamOutOfScopeTests.test_password_reset_requires_email_link_and_changes_password",
+      "status": "Skipped",
+      "detail": "İşveren Tablo 2 ve entegrasyon talebi: e-posta ile şifre sıfırlama kapsam dışı; özgün Zeynep testi korunuyor.",
+      "seconds": 0.0
+    },
+    {
+      "test": "apps.accounts.test_upstream_scope.UpstreamOutOfScopeTests.test_superuser_can_create_another_administrator",
+      "status": "Skipped",
+      "detail": "FR-16 yalnızca akademisyen oluşturmayı tanımlar; panelden tam yetkili yönetici açma işveren kararı bekliyor.",
+      "seconds": 0.0
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_academic_and_admin_can_open_profile",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.7925
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_new_password_must_meet_campus_rules",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.2752
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_password_change_keeps_current_session_and_expires_other_sessions",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.3835
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_profile_requires_login",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.7803
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_student_can_change_only_own_name",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.6655
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_wrong_current_password_leaves_password_unchanged",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.2048
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_admin_history_updates_completed_status",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.1324
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_calendar_contains_fourteen_rows_and_disables_past_hours",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0344
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_cancel_at_exactly_sixty_minutes",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.1035
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_end_time_cannot_exceed_closing_hour",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0521
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_room_search_filters_by_faculty",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0302
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_seven_day_boundary",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.1607
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_started_reservation_does_not_count_toward_future_quota",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.145
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_started_slot_cannot_be_booked",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0658
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_team_cannot_exceed_capacity",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0655
+    },
+    {
+      "test": "apps.rooms.test_booking_rules.BookingRuleTests.test_third_active_reservation_is_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.1246
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_admin_creates_academic_with_faculty",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.8283
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_deactivation_blocks_existing_student_session",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0377
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_faculty_create_edit_delete_and_protected_delete",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0537
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_reactivation_and_academic_existing_session",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0702
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_reservation_list_filters_by_faculty_and_date",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0344
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0682
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0347
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_room_removal_preserves_history_and_blocks_active_bookings",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.059
+    },
+    {
+      "test": "apps.rooms.test_management.ManagementTests.test_room_update_and_duplicate_name_validation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0526
+    },
+    {
+      "test": "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_end_boundary_completes_without_releasing_future_occupied_hours_early",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0198
+    },
+    {
+      "test": "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_quota_boundary_one_microsecond_before_at_and_after_start",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0295
+    },
+    {
+      "test": "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_running_reservation_keeps_its_future_hour_occupied",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0204
+    },
+    {
+      "test": "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_started_reservation_does_not_count_toward_future_quota",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0226
+    },
+    {
+      "test": "apps.rooms.test_upstream_management.UpstreamAdministratorBoundaryTests.test_student_cannot_create_administrator",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0188
+    },
+    {
+      "test": "apps.rooms.tests.ReservationFlowTests.test_academic_cannot_access_student_rooms",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0175
+    },
+    {
+      "test": "apps.rooms.tests.ReservationFlowTests.test_cancellation_is_limited_to_owner",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.1303
+    },
+    {
+      "test": "apps.rooms.tests.ReservationFlowTests.test_conflict_rolls_back_entire_booking",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0716
+    },
+    {
+      "test": "apps.rooms.tests.ReservationFlowTests.test_five_failures_lock_student_login",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 4.1094
+    },
+    {
+      "test": "apps.rooms.tests.ReservationFlowTests.test_registration_login_booking_and_cancellation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.4738
+    },
+    {
+      "test": "apps.rooms.tests.ReservationFlowTests.test_srs_student_registers_and_logs_in_without_email_service",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.6595
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.6735
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0204
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.02
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.9549
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.547
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0252
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.7654
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0171
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0221
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0313
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0373
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0363
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0362
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0707
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0382
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0379
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0403
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0326
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0708
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0372
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0457
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.088
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0455
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0274
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0621
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0417
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0462
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0441
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0667
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0634
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0474
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0283
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.7313
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0553
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.6612
+    },
+    {
+      "test": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.051
+    },
+    {
+      "test": "apps.appointments.test_booking_link.BookingLinkTests.test_past_slot_does_not_offer_the_request_form",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0272
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_500_and_404_hide_internal_details",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0186
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_appointment_cancel_fifty_nine_sixty_sixty_one_pending_and_approved",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.2331
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_archive_empty_and_historical_rooms",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.128
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_closing_preserves_in_progress_and_cancels_only_future",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0775
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_database_prevents_double_room_and_appointment_slots",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0474
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_database_rejects_case_insensitive_duplicate_email",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0061
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_database_room_capacities_zero_one_twelve_thirteen",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0055
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_edit_preserves_booked_slots_and_rejects_removal",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0372
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_exact_hour_has_started_and_invalid_scalar_types_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0308
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_history_is_private_and_topic_is_html_escaped",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0665
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_pending_expires_at_start_and_approved_completes_at_end",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0591
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_rejection_releases_daily_quota_and_slot",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0353
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_removed_block_preserves_all_terminal_history",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0261
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_reservation_completion_and_terminal_states",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0226
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_team_one_two_six_seven_and_capacity_one",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0362
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_terminal_appointment_states_cannot_transition",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0515
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_today_seventh_and_eighth_day_inclusive",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0139
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_topic_service_and_database_boundaries",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0361
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_twenty_and_two_hundred_forty_minute_blocks",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.017
+    },
+    {
+      "test": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0263
+    },
+    {
+      "test": "apps.appointments.test_service_guards.ServiceGuardTests.test_inactive_academic_cannot_modify_blocks",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0093
+    },
+    {
+      "test": "apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.012
+    },
+    {
+      "test": "apps.appointments.test_service_guards.ServiceGuardTests.test_service_rejects_topic_boundaries_without_form",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0113
+    },
+    {
+      "test": "apps.appointments.tests.AppointmentFlowTests.test_approved_appointment_can_be_cancelled_and_slot_reopens",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.1355
+    },
+    {
+      "test": "apps.appointments.tests.AppointmentFlowTests.test_available_slots_and_approval",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0893
+    },
+    {
+      "test": "apps.appointments.tests.AppointmentFlowTests.test_edit_cannot_remove_a_booked_slot",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0697
+    },
+    {
+      "test": "apps.appointments.tests.AppointmentFlowTests.test_office_block_overlap_and_topic_length",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0535
+    },
+    {
+      "test": "apps.appointments.tests.AppointmentFlowTests.test_other_academic_cannot_decide",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0565
+    },
+    {
+      "test": "apps.appointments.tests.AppointmentFlowTests.test_removing_block_cancels_appointments_and_preserves_history",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0951
+    },
+    {
+      "test": "apps.appointments.tests.AppointmentFlowTests.test_same_day_limit_and_cancellation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.1922
+    },
+    {
+      "test": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_case_duplicate_email_blocks_upgrade_without_deleting_users",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.9605
+    },
+    {
+      "test": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_common_v11_database_without_data_loss",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.2386
+    },
+    {
+      "test": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_dilara_database_without_data_loss",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.5519
+    },
+    {
+      "test": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_zeynep_database_preserves_unused_email_metadata",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.4658
+    },
+    {
+      "test": "apps.accounts.test_profile_concurrency.ProfilePasswordRaceTests.test_same_old_password_cannot_authorize_two_concurrent_changes",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.3983
+    },
+    {
+      "test": "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0286
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_block_edit_and_booking_preserve_valid_live_slots",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0316
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_block_removal_and_booking_leave_no_live_appointments",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0372
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_cancel_and_approval_cannot_restore_cancelled_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0473
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_competing_appointment_slot_accepts_only_one_student",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0464
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_concurrent_fifth_login_failure_sets_one_fixed_lock",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.069
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_overlapping_blocks_created_concurrently",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0334
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_room_closure_and_reservation_are_serialized",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0261
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0433
+    },
+    {
+      "test": "apps.appointments.test_concurrency.TransactionRaceTests.test_three_concurrent_room_requests_respect_two_active_limit",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0366
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.AppointmentRules.test_hour_block_has_three_ordered_slots",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.AppointmentRules.test_nine_character_topic_is_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.AppointmentRules.test_ten_character_topic_is_valid",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.AppointmentRules.test_two_hundred_and_one_character_topic_is_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.AppointmentRules.test_two_hundred_character_topic_is_valid",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.CalendarRules.test_date_widget_exposes_seven_day_range",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0005
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.CalendarRules.test_eighth_day_is_invalid",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0003
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.CalendarRules.test_inclusive_seventh_day_is_valid",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.CalendarRules.test_past_day_is_invalid",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0005
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.CalendarRules.test_slot_uses_istanbul_time",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0004
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.CalendarRules.test_today_is_valid",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0003
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.RegistrationRules.test_domain_lookalike_is_rejected",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0002
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.RegistrationRules.test_password_above_maximum",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.RegistrationRules.test_password_at_maximum",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.RegistrationRules.test_password_at_minimum",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.RegistrationRules.test_password_below_minimum",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.RegistrationRules.test_password_requires_digit",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    },
+    {
+      "test": "apps.appointments.test_unit_rules.RegistrationRules.test_password_requires_letter",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0001
+    }
+  ],
+  "browser_tests": [
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_calendar_selection_copies_date_and_hour",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 4.2943
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_profile_and_password_change_on_mobile",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 4.9619
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_01_student_registers",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.4531
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.1411
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_03_room_calendar",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.2497
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_04_room_reservation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.5098
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_05_student_cancels_reservation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.4996
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_06_academic_creates_office_hours",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.4422
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_07_student_requests_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.7618
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 4.7134
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_09_cancel_confirmation_can_be_declined",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 4.0536
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_10_admin_closure_requires_counted_confirmation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 4.2554
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_11_team_capacity_and_live_summary",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.421
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 13.8243
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_13_keyboard_skip_link_and_focus",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.4062
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 3.3439
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 5.8287
+    }
+  ],
+  "source_revision": "c961602",
+  "upstream": "987ea969375b6756c5d0db76a120a15e1bd46766",
+  "note": "Kontrollü entegrasyon eki; eski PDF/XLSX ve Improvement JSON geçmiş revizyonun kayıtlarıdır.",
+  "integration_checks": [
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_delegated_admin_cannot_promote_accounts",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_email_verification_and_reset_have_no_routes_or_links",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_forged_admin_creation_is_rejected_even_for_superuser",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_inactive_profile_session_cannot_write",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_login_role_choice_does_not_grant_authority",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_password_boundaries_and_mismatch_leave_existing_password",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_password_change_accepts_exact_eight_and_twenty_character_boundaries",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_profile_post_cannot_edit_another_user_or_escalate_role",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_integration.IntegratedAccountSecurityTests.test_profile_requires_csrf_and_post_action",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_upstream_scope.UpstreamOutOfScopeTests.test_inactive_account_password_reset_shows_same_message_without_email",
+      "status": "Skipped",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_upstream_scope.UpstreamOutOfScopeTests.test_password_reset_requires_email_link_and_changes_password",
+      "status": "Skipped",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_upstream_scope.UpstreamOutOfScopeTests.test_superuser_can_create_another_administrator",
+      "status": "Skipped",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_academic_and_admin_can_open_profile",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_new_password_must_meet_campus_rules",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_password_change_keeps_current_session_and_expires_other_sessions",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_profile_requires_login",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_student_can_change_only_own_name",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.tests.ProfileTests.test_wrong_current_password_leaves_password_unchanged",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_end_boundary_completes_without_releasing_future_occupied_hours_early",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_quota_boundary_one_microsecond_before_at_and_after_start",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_running_reservation_keeps_its_future_hour_occupied",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_started_reservation_does_not_count_toward_future_quota",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_case_duplicate_email_blocks_upgrade_without_deleting_users",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_common_v11_database_without_data_loss",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_dilara_database_without_data_loss",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_zeynep_database_preserves_unused_email_metadata",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    },
+    {
+      "test": "apps.accounts.test_profile_concurrency.ProfilePasswordRaceTests.test_same_old_password_cannot_authorize_two_concurrent_changes",
+      "status": "Pass",
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json"
+    }
+  ],
+  "additional_browser_runs": {
+    "chrome": {
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-admin-extended.json",
+      "results": [
+        {
+          "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+          "status": "Pass",
+          "detail": "",
+          "seconds": 16.4286
+        }
+      ]
+    },
+    "firefox": {
+      "evidence": "05_Dynamic_Testing/Evidence/Integration/browser-firefox-admin-extended.json",
+      "results": [
+        {
+          "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+          "status": "Pass",
+          "detail": "",
+          "seconds": 16.5917
+        }
+      ]
+    }
+  }
+}

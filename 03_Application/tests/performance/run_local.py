@@ -8,7 +8,9 @@ from pathlib import Path
 from urllib.request import urlopen
 
 root = Path(__file__).resolve().parents[3]
-output = root / "05_Dynamic_Testing/Evidence/Improvement/Performance"
+output = Path(os.environ.get("PERFORMANCE_EVIDENCE_DIR", str(root / "05_Dynamic_Testing/Evidence/Improvement/Performance")))
+if output.exists() and any(output.iterdir()):
+    raise SystemExit("Evidence directory is not empty; choose a new PERFORMANCE_EVIDENCE_DIR to preserve earlier measurements.")
 output.mkdir(parents=True, exist_ok=True)
 env = dict(os.environ, DJANGO_DEBUG="1", LOAD_PASSWORD=secrets.token_urlsafe(24),
            LOAD_RESULT_PATH=str(output / "summary.json"))
