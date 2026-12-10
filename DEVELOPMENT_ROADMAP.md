@@ -1,5 +1,7 @@
 # GELİŞTİRME VE V&V YOL HARİTASI (11 AŞAMA)
 
+> **10.12.2026 güncel durum:** Aşağıdaki metin 08.12.2026 tarihli plan/analiz kaydıdır. Gerçek uygulama, test ve teslim durumu [iyileştirme değerlendirmesinde](08_Final_Assessment/IMPROVEMENT_ASSESSMENT.md) ve README içinde yer alır. Kaynakta 36 AC vardır; önceki 35 sayısı tarihli analiz hatasıdır. İşveren onayı ve bağımsız insan kabulü beklemektedir.
+
 > **Proje:** Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi  
 > **Başlangıç Tarihi:** 08.12.2026 | **Final Teslim Tarihi:** 12.12.2026 | **Sunum Tarihi:** 17.12.2026  
 > **Kritik Takvim Uyarısı:** Bugün **08.12.2026** itibarıyla final teslimine yalnızca **4 takvim günü** kalmıştır. Yönerge Bölüm 9.1'deki sıralı süreç (`SRS ve inceleme → STP/test tasarımı → v1.0 ve testler → çapraz grup UAT → v1.1 ve regresyon → final teslimi`) bozulmadan ancak yüksek disiplinli paralel çalışma ve sıkıştırılmış kilometre taşlarıyla tamamlanabilir.

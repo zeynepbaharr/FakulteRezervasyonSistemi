@@ -1,0 +1,5 @@
+12 objects imported automatically (use -v 2 for details).
+
+Observation on unchanged 5927b26 code in temporary SQLite database; invalid inputs are being observed, not accepted as correct.
+BEFORE: topic length=9; created=1; stored_length=9; status=pending; expected=reject; observed=accepted
+BEFORE: topic length=201; created=2; stored_length=201; status=pending; expected=reject; observed=accepted

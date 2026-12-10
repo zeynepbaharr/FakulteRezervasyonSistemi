@@ -111,3 +111,30 @@ Aşağıdaki Aşama 1 planlama belgeleri çalışma klasöründe oluşturulmuşt
 - Beş dakikalık PostgreSQL yük testinde 30 oda ve 1.000 başlangıç rezervasyonu, 20 kullanıcı, 9.254 istek ve sıfır hata ölçüldü. Oda takvimi p95 110 ms ve rezervasyon p95 370 ms.
 - BUG-01 GitHub Issue üzerinden kaydedildi, önce başarısız koşuyla yeniden üretildi, sonra düzeltildi ve yeniden testten geçti. Regresyon ve kalite metrikleri raporları hazır.
 - İki gerçek ekip PR incelemesi, bireysel katkı onayları, işveren değişiklik onayı, beş bağımsız UAT senaryosu ve ders sorumlusu erişimi bekliyor. UAT raporu yürütme formu olarak hazır.
+
+## 8. Güncel teslim denetimi — 10 Aralık 2026 iyileştirmesi
+
+Yukarıdaki tarihli bölümler geçmiş kayıttır. Güncel teknik kanıt `f1cec70` ve [son değerlendirme](08_Final_Assessment/IMPROVEMENT_ASSESSMENT.md) üzerinden değerlendirilir. Dosyanın var olması, insan onayı veya kabulün tamamlanması anlamına gelmez.
+
+- [x] Kaynak DOCX ve `01_Requirements/` özgün sürümleri korundu; FR/NFR/BR/US/36 AC/UC/BG/E için 93 ayrı kimlik eşlendi.
+- [ ] Onaylı SRS v1.0 ve işveren Requirements Review kararları teslim alınmadı.
+- [x] STP, risk analizi, EP/BVA/karar tablosu/durum tasarımı mevcut; yeni koşular Test_Cases/RTM'ye ayrı sayfalarda eklendi.
+- [ ] Kod geliştirmeden önceki GitHub plan kaydı kanıtlanamıyor; geçmiş değiştirilmedi.
+- [x] Django uygulaması, veri kısıtları, güvenlik, yönetim ve Türkçe ekranlar geliştirildi; 127 PostgreSQL testi geçti.
+- [x] 18 birim, 99 normal entegrasyon, 10 eş zamanlılık testi; Chrome/Firefox'ta 15'er gerçek sistem testi geçti.
+- [x] Yük testi tam süreyle yapıldı: 30 oda/1000 başlangıç rezervasyonu/20 kullanıcı; 309,82 saniye; 10.878 istek/0 hata.
+- [x] Sunucu yeniden başlatılarak kalıcılık; CSRF/rol/sahiplik/XSS/hash/negatif girdiler doğrulandı.
+- [x] %96,34 yürütülebilir satır ve %87,32 dal; HTML/JSON ham kanıtı ve kapsam sınırlamaları mevcut.
+- [x] Ruff, Radon, Bandit aynı kapsamda önce/sonra; artan CC/azalan MI ve ölçülmeyen kod tekrarı açıkça raporlandı.
+- [ ] İki öğrencinin karşılıklı gerçek Pull Request incelemeleri bekliyor.
+- [x] BUG-02–BUG-07 teknik düzeltme ve retestleri yerel hata kaydında mevcut; özgün BUG-01 kaydı korundu.
+- [ ] Yeni yerel bulgular için GitHub Issue bağlantıları oluşturulmadı; bağımsız insan kapanışı bekliyor.
+- [x] Retest ve mevcut yedi akışın regresyonu ayrı raporlandı; kapsam değiştirmeyen CR-02 kaydı mevcut.
+- [x] Kullanılabilirlik için beş katılımcılı üç görev planı ve 15 boş görev satırı hazırlandı.
+- [ ] NFR-04/BG-02 gerçek katılımcı ölçümü ve beş bağımsız UAT senaryosu yürütülmedi.
+- [x] Güncel PDF/XLSX raporlar, eski özgün arşivler, AI beyanı, README ve gerçek ortam kaydı mevcut.
+- [ ] İnsan bireysel katkı beyanları, işveren onayları ve nihai kabul kararı bekliyor.
+- [x] Yeni CI hesap/kapsam/iki tarayıcı kontrollerini içeriyor.
+- [ ] Yeni branch için uzak CI çalıştırılmadı; push/merge yapılmadı; ders sorumlusu erişimi bu oturumda doğrulanmadı.
+
+Bu oturumda teknik çalışma tamamlandı; tüm ders teslimlerinin insan bağımlılıkları nedeniyle yüzde yüz tamamlandığı iddia edilmez. Mevcut teknik v1.0/v1.1 etiketleri değiştirilmedi.

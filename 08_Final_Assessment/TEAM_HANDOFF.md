@@ -15,3 +15,7 @@ Ders sorumlusunun eşleştirdiği grubun UAT formundaki beş senaryoyu v1.0 üze
 ## Teslim ve sunum
 
 Ders sorumlusunun GitHub kullanıcı adı öğrenildiğinde özel depoya erişimini sağlayın. Teslimde depo adresi, v1.1 etiketi ve SHA bildirilir. Sunumda öğrenci rezervasyonu, akademisyen onayı, geçen CI ve BUG-01 yeniden testi gösterilir.
+
+## 10 Aralık iyileştirme teslimi
+
+`dilara/proje-iyilestirme` branch'inde `fdcc238`, `f93d0c0`, `f1cec70` kod ve test commitleri hazırdır. [Güncel değerlendirmeyi](IMPROVEMENT_ASSESSMENT.md), yeni XLSX sayfalarını ve `Usability_Test_Plan.pdf` formunu inceleyin. Kod ve belgeler AI desteklidir; commit yazarı bilgisi insan PR incelemesi sayılmaz. Push/merge ve uzak CI bu oturumda yapılmadı. Gereksinim belirsizlikleri işverenle, kullanılabilirlik beş gerçek katılımcıyla, UAT bağımsız grupla tamamlanmalıdır.
