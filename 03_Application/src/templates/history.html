@@ -1,17 +1,20 @@
 {% extends 'base.html' %}
+{% block title %}Rezervasyonlarım · Kampüs Rezervasyon{% endblock %}
 {% block content %}
 <h1>Rezervasyonlarım</h1>
+<p class="muted">Başlangıca en az 60 dakika kala aktif rezervasyonunuzu iptal edebilirsiniz.</p>
 <div class="records">
 {% for item in records %}
 <article class="panel bar">
-<div><h2>{{ item.room.name }}</h2>
+<div><p class="record-meta">Rezervasyon no: {{ item.pk }} · {{ item.room.faculty }}</p><h2>{{ item.room.name }}</h2>
 <p>{{ item.starts_at|date:"d.m.Y H:i" }}–{{ item.ends_at|time:"H:i" }} · {{ item.people }} kişi</p>
-<span class="state">{{ item.get_status_display }}</span></div>
+<span class="state status-{{ item.status }}">{{ item.get_status_display }}</span>
+{% if item.status == 'active' and item.starts_at < cutoff %}<p class="helptext">İptal süresi doldu.</p>{% endif %}</div>
 {% if item.status == 'active' and item.starts_at >= cutoff %}
 <form method="post" action="{% url 'cancel' item.pk %}" data-confirm="Rezervasyonu iptal etmek istiyor musunuz?">{% csrf_token %}<button class="quiet">İptal et</button></form>
 {% endif %}
 </article>
-{% empty %}<p class="panel">Henüz rezervasyonunuz yok.</p>{% endfor %}
+{% empty %}<div class="panel"><h2>Henüz rezervasyonunuz yok.</h2><p>Size uygun bir oda ve saat seçerek başlayın.</p><a href="{% url 'rooms' %}">Çalışma odalarını görüntüle</a></div>{% endfor %}
 </div>
 {% endblock %}
 

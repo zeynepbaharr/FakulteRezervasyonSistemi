@@ -1,0 +1,21 @@
+:root, html[data-theme="light"] {
+  --primary: #20513c;
+  --secondary: #143c2c;
+  --accent: #ffffff;
+  --header-color: #ffffff;
+  --header-branding-color: #ffffff;
+  --link-fg: #20513c;
+  --link-selected-fg: #143c2c;
+  --body-bg: #f5f4ee;
+  --body-fg: #182920;
+  --breadcrumbs-bg: #20513c;
+  --button-bg: #20513c;
+  --button-hover-bg: #143c2c;
+  --default-button-bg: #20513c;
+  --default-button-hover-bg: #143c2c;
+}
+#content h1 { line-height: 1.25; }
+#header, .breadcrumbs { font-family: "Segoe UI", system-ui, sans-serif; }
+input[type="submit"], .button, button { min-height: 40px; }
+input:focus-visible, select:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid #71967c; outline-offset: 3px; }
+.module { border-radius: 8px; overflow: hidden; }

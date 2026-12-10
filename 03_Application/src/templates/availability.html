@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% block title %}Ofis saatleri · Kampüs Rezervasyon{% endblock %}
 {% block content %}
 <p><a href="{% url 'academics' %}">Akademisyenler</a></p>
 <h1>{{ academic.get_full_name|default:academic.email }}</h1>

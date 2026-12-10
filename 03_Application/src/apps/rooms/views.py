@@ -71,7 +71,9 @@ def schedule(request, room_id):
     is_booking = request.method == "POST"
     query = request.POST if is_booking else request.GET
     today = timezone.localdate()
-    day_form = DayForm({"day": query["day"]} if "day" in query else None, initial={"day": today})
+    selected_day = query.get("calendar-day", query.get("day"))
+    day_form = DayForm({"calendar-day": selected_day} if selected_day is not None else None,
+                       initial={"day": today}, prefix="calendar")
     day = day_form.cleaned_data["day"] if day_form.is_valid() else today
     slots = daily_slots(room, day) if not day_form.errors else []
     first_open = next((hour for hour, status in slots if status == "Müsait"), None)
@@ -87,7 +89,7 @@ def schedule(request, room_id):
             messages.success(request, f"Rezervasyon oluşturuldu. Rezervasyon numarası {booking.pk}.")
             return redirect("history")
     return render(request, "schedule.html", {
-        "room": room, "slots": slots, "day_form": day_form, "form": form,
+        "room": room, "slots": slots, "day_form": day_form, "form": form, "day": day,
     })
 
 

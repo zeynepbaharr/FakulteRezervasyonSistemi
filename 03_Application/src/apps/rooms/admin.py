@@ -1,7 +1,9 @@
+from django import forms
 from django.contrib import admin, messages
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.contrib.admin.helpers import ACTION_CHECKBOX_NAME
 from django.db.models import Count, Q
+from django.db import transaction
 from django.shortcuts import redirect
 from django.template.response import TemplateResponse
 from django.utils import timezone
@@ -13,13 +15,37 @@ from .services import archive_room, set_room_open, sync_completed
 admin.site.register(Faculty)
 
 
+class RoomForm(forms.ModelForm):
+    class Meta:
+        model = Room
+        fields = ["faculty", "name", "capacity"]
+
+    def clean(self):
+        data = super().clean()
+        if data.get("faculty") and data.get("name") and not self.instance.archived:
+            duplicates = Room.objects.filter(faculty=data["faculty"], name=data["name"], archived=False).exclude(pk=self.instance.pk)
+            if duplicates.exists():
+                self.add_error("name", "Bu fakültede aynı adlı bir oda zaten var.")
+        return data
+
+
 @admin.register(Room)
 class RoomAdmin(admin.ModelAdmin):
+    form = RoomForm
     list_display = ["name", "faculty", "capacity", "is_open", "archived"]
     list_filter = ["faculty", "is_open", "archived"]
     readonly_fields = ["is_open", "archived"]
     actions = ["close_rooms", "reopen_rooms", "archive_rooms"]
     list_per_page = 25
+
+    @transaction.atomic
+    def changeform_view(self, request, object_id=None, form_url="", extra_context=None):
+        if request.method == "POST":
+            faculty_id = request.POST.get("faculty", "")
+            if faculty_id.isascii() and faculty_id.isdecimal() and len(faculty_id) <= 18:
+                # Serializes same-faculty additions before validating the conditional name constraint.
+                Faculty.objects.select_for_update().filter(pk=int(faculty_id)).first()
+        return super().changeform_view(request, object_id, form_url, extra_context)
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -93,3 +119,4 @@ admin.site.has_permission = lambda request: request.user.is_authenticated and re
 admin.site.site_header = "Kampüs Rezervasyon Yönetimi"
 admin.site.site_title = "Kampüs Yönetimi"
 admin.site.index_title = "Fakülte, oda ve hesap yönetimi"
+admin.site.site_url = None

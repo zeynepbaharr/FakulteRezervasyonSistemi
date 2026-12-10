@@ -194,3 +194,25 @@ button.quiet:hover { background: var(--wash); }
   text-underline-offset: .18em;
 }
 .slot-select:hover { background: transparent; color: var(--deep); }
+
+.skip-link { position: absolute; top: -100px; left: 1rem; z-index: 20; padding: .75rem; background: var(--paper); }
+.skip-link:focus { top: .5rem; }
+.footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .75rem; border-top: 1px solid var(--line); padding-block: 1.25rem; color: var(--muted); font-size: .8rem; }
+.helptext, .record-meta { font-size: .85rem; color: var(--muted); }
+.booking-summary { padding: 1rem; border-left: 3px solid var(--green); background: var(--wash); border-radius: 4px; margin-top: 1.25rem; }
+.booking-summary p { margin: .4rem 0 0; }
+.records .panel { overflow-wrap: anywhere; }
+.status-approved, .status-active { background: var(--wash); color: var(--deep); }
+.status-cancelled, .status-admin_cancelled, .status-rejected { background: #fcebe6; color: #812820; }
+.status-pending { background: #fff1cc; color: #65470d; }
+[aria-busy="true"] button { cursor: wait; opacity: .7; }
+button:disabled { cursor: not-allowed; opacity: .65; }
+.filter input, .filter select { min-width: 180px; }
+@media (max-width: 680px) {
+  .top .bar, .top nav { align-items: flex-start; }
+  .top nav { width: 100%; }
+  .top nav a { font-size: .85rem; }
+  h1 { font-size: 2.25rem; }
+  .filter { align-items: stretch; }
+  .filter p { flex: 1 1 180px; }
+}

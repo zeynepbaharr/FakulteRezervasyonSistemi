@@ -53,6 +53,7 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STUDENT_EMAIL_DOMAIN = os.environ.get("STUDENT_EMAIL_DOMAIN", "isparta.edu.tr").strip().lower().removeprefix("@")
 CSRF_FAILURE_VIEW = "apps.accounts.views.csrf_failure"
+TEST_RUNNER = "config.test_runner.EvidenceRunner"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_SAMESITE = "Lax"

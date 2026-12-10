@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from datetime import time, timedelta
 from unittest.mock import patch
 
@@ -11,6 +12,7 @@ from playwright.sync_api import expect, sync_playwright
 from apps.accounts.models import User
 from apps.appointments.services import save_block
 from apps.rooms.models import Faculty, Room
+from apps.rooms.services import reserve
 
 PASSWORD = "SyntheticTest42"
 
@@ -23,8 +25,10 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         cls.enterClassContext(patch.dict(os.environ, {"DJANGO_ALLOW_ASYNC_UNSAFE": "true"}))
         playwright = sync_playwright().start()
         cls.addClassCleanup(playwright.stop)
-        cls.browser = playwright.chromium.launch(executable_path=os.getenv("PLAYWRIGHT_BROWSER_PATH"))
+        cls.browser_kind = os.getenv("PLAYWRIGHT_BROWSER", "chromium")
+        cls.browser = getattr(playwright, cls.browser_kind).launch(executable_path=os.getenv("PLAYWRIGHT_BROWSER_PATH"))
         cls.addClassCleanup(cls.browser.close)
+        print(f"Browser: {cls.browser_kind} {cls.browser.version}")
 
     def setUp(self):
         self.faculty = Faculty.objects.create(name="Örnek Fakülte")
@@ -37,7 +41,8 @@ class CampusBrowserTests(StaticLiveServerTestCase):
             role=User.Role.ACADEMIC, faculty=self.faculty, first_name="Test", last_name="Akademisyeni",
         )
         self.tomorrow = timezone.localdate() + timedelta(days=1)
-        self.page = self.browser.new_page()
+        self.admin = User.objects.create_superuser("system-admin", email="system-admin@example.test", password=PASSWORD)
+        self.page = self.browser.new_page(viewport={"width": 1366, "height": 768}, locale="tr-TR", timezone_id="Europe/Istanbul")
         self.addCleanup(self.page.close)
 
     def open(self, name, *args):
@@ -97,6 +102,7 @@ class CampusBrowserTests(StaticLiveServerTestCase):
     def test_system_06_academic_creates_office_hours(self):
         self.login(self.academic)
         self.page.get_by_role("link", name="Ofis saati ekle").click()
+        expect(self.page.get_by_role("heading", name="Ofis saati ekle", exact=True)).to_be_visible()
         self.page.locator("#id_day").fill(self.tomorrow.isoformat())
         self.page.locator("#id_start").fill("14:00")
         self.page.locator("#id_end").fill("15:00")
@@ -115,4 +121,128 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.login(self.academic)
         self.page.get_by_role("button", name="Onayla").click()
         expect(self.page.get_by_text("Onaylandı", exact=True)).to_be_visible()
+
+    def capture(self, name):
+        directory = os.environ.get("BROWSER_EVIDENCE_DIR")
+        if directory:
+            Path(directory).mkdir(parents=True, exist_ok=True)
+            self.page.screenshot(path=str(Path(directory) / f"{self.browser_kind}-{name}.png"), full_page=True)
+
+    def check_layout(self):
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+        duplicates = self.page.evaluate("""() => {
+            const ids = [...document.querySelectorAll('[id]')].map(e => e.id);
+            return ids.filter((id, i) => ids.indexOf(id) !== i);
+        }""")
+        self.assertEqual(duplicates, [])
+        unlabeled = self.page.evaluate("""() => [...document.querySelectorAll('main input:not([type=hidden]), main select, main textarea')]
+            .filter(e => !e.getAttribute('aria-label') && !document.querySelector(`label[for="${e.id}"]`)).map(e => e.id)""")
+        self.assertEqual(unlabeled, [])
+
+    def test_system_09_cancel_confirmation_can_be_declined(self):
+        self.login(self.student)
+        self.book_room()
+        self.page.once("dialog", lambda dialog: dialog.dismiss())
+        self.page.get_by_role("button", name="İptal et").click()
+        expect(self.page.get_by_text("Aktif", exact=True)).to_be_visible()
+        self.assertEqual(self.page.locator('[aria-busy="true"]').count(), 0)
+
+    def test_system_10_admin_closure_requires_counted_confirmation(self):
+        reserve(self.student.pk, self.room.pk, self.tomorrow, 10, 1, "individual", None)
+        self.login(self.admin)
+        self.open("admin:rooms_room_changelist")
+        self.page.locator('input[name="_selected_action"]').check()
+        self.page.locator('select[name="action"]').select_option("close_rooms")
+        self.page.locator('button[name="index"]').click()
+        expect(self.page.get_by_text("1 aktif rezervasyon", exact=True)).to_be_visible()
+        self.room.refresh_from_db()
+        self.assertTrue(self.room.is_open)
+        self.capture("e07-close-confirmation")
+        self.page.get_by_role("button", name="Onayla ve odaları kapat").click()
+        self.room.refresh_from_db()
+        self.assertFalse(self.room.is_open)
+
+    def test_system_11_team_capacity_and_live_summary(self):
+        self.login(self.student)
+        self.open("schedule", self.room.pk)
+        self.page.locator("#id_day").fill(self.tomorrow.isoformat())
+        self.page.locator("#id_kind").select_option("team")
+        expect(self.page.locator("#id_people")).to_be_visible()
+        self.page.locator("#id_people").fill("6")
+        expect(self.page.locator("#booking-summary-text")).to_contain_text("6 kişilik ekip")
+        self.page.locator("#id_kind").select_option("individual")
+        expect(self.page.locator("#id_people")).to_be_disabled()
+        expect(self.page.locator("#booking-summary-text")).to_contain_text("Bireysel, 1 kişi")
+
+    def test_system_12_all_screens_desktop_and_mobile(self):
+        block = save_block(self.academic, self.tomorrow, time(14), time(15))
+        for width in [1366, 390]:
+            self.page.set_viewport_size({"width": width, "height": 768})
+            self.open("login")
+            self.check_layout()
+            self.capture(f"e01-login-{width}")
+            self.open("register")
+            self.check_layout()
+            self.capture(f"e01-register-{width}")
+            self.login(self.student)
+            for name, args, label in [
+                ("rooms", [], "e02-rooms"), ("schedule", [self.room.pk], "e03-schedule"),
+                ("history", [], "e04-reservations-empty"), ("appointment_history", [], "e04-appointments-empty"),
+                ("academics", [], "e05-academics"), ("availability", [self.academic.pk], "e05-availability"),
+                ("appointment_book", [block.pk, int(block.starts_at.timestamp())], "e05-request"),
+            ]:
+                self.open(name, *args)
+                self.check_layout()
+                self.capture(f"{label}-{width}")
+            self.page.get_by_role("button", name="Çıkış").click()
+            self.login(self.academic)
+            for name, args, label in [("academic_panel", [], "e06-panel"), ("block_add", [], "e06-block-add"), ("block_edit", [block.pk], "e06-block-edit")]:
+                self.open(name, *args)
+                self.check_layout()
+                self.capture(f"{label}-{width}")
+            self.page.get_by_role("button", name="Çıkış").click()
+            self.login(self.admin)
+            for name, label in [("admin:index", "e07-index"), ("admin:rooms_room_changelist", "e07-rooms"),
+                                ("admin:rooms_reservation_changelist", "e07-reservations"), ("admin:accounts_user_changelist", "e07-accounts")]:
+                self.open(name)
+                self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"))
+                self.capture(f"{label}-{width}")
+            self.page.context.clear_cookies()
+
+    def test_system_13_keyboard_skip_link_and_focus(self):
+        self.open("login")
+        self.page.keyboard.press("Tab")
+        expect(self.page.get_by_role("link", name="İçeriğe geç")).to_be_focused()
+        self.page.keyboard.press("Enter")
+        expect(self.page.locator("#main-content")).to_be_focused()
+        self.page.keyboard.press("Tab")
+        focused = self.page.locator(":focus")
+        self.assertNotEqual(focused.evaluate("e => getComputedStyle(e).outlineStyle"), "none")
+
+    def test_system_14_closed_room_has_no_booking_submit(self):
+        self.room.is_open = False
+        self.room.save()
+        self.login(self.student)
+        self.open("schedule", self.room.pk)
+        expect(self.page.get_by_text("Bu oda şu anda kapalı.")).to_be_visible()
+        expect(self.page.get_by_role("button", name="Rezervasyonu oluştur")).to_have_count(0)
+        expect(self.page.locator(".slots li .state")).to_have_text(["Kapalı"] * 14)
+
+    def test_system_15_reject_and_cancel_appointment(self):
+        self.login(self.student)
+        self.request_appointment()
+        self.page.get_by_role("button", name="Çıkış").click()
+        self.login(self.academic)
+        self.page.get_by_role("button", name="Reddet").click()
+        expect(self.page.get_by_text("Reddedildi", exact=True)).to_be_visible()
+        self.page.get_by_role("button", name="Çıkış").click()
+        self.login(self.student)
+        self.open("availability", self.academic.pk)
+        self.page.get_by_role("link", name="Talep et").first.click()
+        self.page.locator("#id_topic").fill("Yeni görüşme talebi konusu")
+        expect(self.page.locator("#topic-count")).to_contain_text("/ 200 karakter")
+        self.page.get_by_role("button", name="Talebi gönder").click()
+        self.page.once("dialog", lambda dialog: dialog.accept())
+        self.page.get_by_role("button", name="İptal et").click()
+        expect(self.page.get_by_text("İptal edildi", exact=True)).to_be_visible()
 

@@ -1,10 +1,11 @@
 {% extends 'base.html' %}
+{% block title %}{{ room.name }} · Kampüs Rezervasyon{% endblock %}
 {% block content %}
 <p><a href="{% url 'rooms' %}">Çalışma odaları</a> / {{ room.faculty }}</p>
 <h1>{{ room.name }}</h1>
 <p class="muted">{{ room.capacity }} kişilik çalışma odası</p>
 <div class="columns">
-<section class="panel"><h2>Saat tablosu</h2>
+<section class="panel"><h2>Saat tablosu</h2><p class="muted">{{ day|date:"d F Y, l" }} · Her dilim 1 saattir.</p>
 <form method="get" class="filter">{{ day_form.as_p }}<button>Göster</button></form>
 <ul class="slots">
 {% for hour, status in slots %}
@@ -18,7 +19,11 @@
 </ul></section>
 <section class="panel"><h2>Rezervasyon yap</h2>
 {% if room.is_open %}
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Rezervasyonu oluştur</button></form>
+<p class="muted">Bugün ile 7 gün sonrası arasında, ardışık 1–3 saat seçebilirsiniz. Aynı anda en fazla 2 aktif rezervasyonunuz olabilir.</p>
+<form method="post" id="booking-form" data-capacity="{{ room.capacity }}">{% csrf_token %}{{ form.as_p }}
+<div class="booking-summary" aria-live="polite"><strong>Rezervasyon özeti</strong><p id="booking-summary-text">{{ room.name }} · {{ room.capacity }} kişi kapasiteli oda</p></div>
+<p class="helptext">İptal için başlangıca en az 60 dakika kalmalıdır. Müsaitlik kaydetme sırasında tekrar kontrol edilir.</p>
+<button>Rezervasyonu oluştur</button></form>
 {% else %}<p>Bu oda şu anda kapalı.</p>{% endif %}
 </section></div>
 {% endblock %}

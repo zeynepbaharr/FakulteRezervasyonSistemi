@@ -134,7 +134,7 @@ def block_form(request, pk=None):
         else:
             messages.success(request, "Ofis saati kaydedildi.")
             return redirect("academic_panel")
-    return render(request, "block_form.html", {"form": form, "block": block})
+    return render(request, "block_form.html", {"form": form, "office_block": block})
 
 
 @login_required

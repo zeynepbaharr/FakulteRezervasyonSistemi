@@ -104,3 +104,35 @@ class ManagementTests(TestCase):
         })
         self.assertEqual(response.status_code, 200)
         self.assertEqual(list(response.context["cl"].result_list), [wanted])
+
+    def test_faculty_create_edit_delete_and_protected_delete(self):
+        self.assertEqual(self.client.post(reverse("admin:rooms_faculty_add"), {"name": "Yeni Fakülte"}).status_code, 302)
+        faculty = Faculty.objects.get(name="Yeni Fakülte")
+        self.assertEqual(self.client.post(reverse("admin:rooms_faculty_change", args=[faculty.pk]), {"name": "Düzenlenmiş Fakülte"}).status_code, 302)
+        self.assertEqual(self.client.post(reverse("admin:rooms_faculty_delete", args=[faculty.pk]), {"post": "yes"}).status_code, 302)
+        self.assertFalse(Faculty.objects.filter(pk=faculty.pk).exists())
+        response = self.client.post(reverse("admin:rooms_faculty_delete", args=[self.faculty.pk]), {"post": "yes"})
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(Faculty.objects.filter(pk=self.faculty.pk).exists())
+
+    def test_room_update_and_duplicate_name_validation(self):
+        url = reverse("admin:rooms_room_change", args=[self.room.pk])
+        self.assertEqual(self.client.post(url, {"name": "Yeni Oda Adı", "faculty": self.faculty.pk, "capacity": 12}).status_code, 302)
+        self.room.refresh_from_db()
+        self.assertEqual((self.room.name, self.room.capacity), ("Yeni Oda Adı", 12))
+        response = self.client.post(reverse("admin:rooms_room_add"), {"name": self.room.name, "faculty": self.faculty.pk, "capacity": 2})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(Room.objects.filter(name=self.room.name, faculty=self.faculty).count(), 1)
+
+    def test_reactivation_and_academic_existing_session(self):
+        academic = User.objects.create_user("passive-academic", email="passive-academic@example.test", role=User.Role.ACADEMIC)
+        self.client.force_login(academic)
+        self.assertEqual(self.client.get(reverse("academic_panel")).status_code, 200)
+        User.objects.filter(pk=academic.pk).update(is_active=False)
+        self.assertEqual(self.client.get(reverse("academic_panel")).status_code, 302)
+        self.client.force_login(self.admin)
+        self.client.post(reverse("admin:accounts_user_changelist"), {"action": "activate", "_selected_action": academic.pk})
+        academic.refresh_from_db()
+        self.assertTrue(academic.is_active)
+        self.client.force_login(academic)
+        self.assertEqual(self.client.get(reverse("academic_panel")).status_code, 200)
