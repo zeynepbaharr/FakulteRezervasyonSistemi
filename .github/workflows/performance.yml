@@ -8,18 +8,18 @@ jobs:
       postgres:
         image: postgres:16
         env:
-          POSTGRES_DB: campus
+          POSTGRES_DB: faculty_perf_ci
           POSTGRES_USER: campus
           POSTGRES_PASSWORD: ci-only-password
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U campus -d campus"
+          --health-cmd "pg_isready -U campus -d faculty_perf_ci"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
       DJANGO_DEBUG: "1"
-      POSTGRES_DB: campus
+      POSTGRES_DB: faculty_perf_ci
       POSTGRES_USER: campus
       POSTGRES_PASSWORD: ci-only-password
       POSTGRES_HOST: 127.0.0.1
@@ -40,7 +40,8 @@ jobs:
             if curl --fail --silent http://127.0.0.1:8000/giris/ > /dev/null; then break; fi
             sleep 1
           done
-          locust -f 03_Application/tests/performance/locustfile.py --headless --host http://127.0.0.1:8000 -u 20 -r 20 -t 5m --csv performance/locust --html performance/locust.html > performance/locust.log 2>&1
+          export LOAD_RESULT_PATH=performance/summary.json
+          locust -f 03_Application/tests/performance/locustfile.py --headless --host http://127.0.0.1:8000 -u 20 -r 20 -t 310s --csv performance/locust --html performance/locust.html > performance/locust.log 2>&1
       - uses: actions/upload-artifact@v4
         if: always()
         with:

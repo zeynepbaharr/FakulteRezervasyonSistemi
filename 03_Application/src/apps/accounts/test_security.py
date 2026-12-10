@@ -96,6 +96,25 @@ class AccountSecurityTests(TestCase):
         for name in ["rooms", "history", "academics", "appointment_history", "academic_panel", "block_add"]:
             self.assertEqual(self.client.get(reverse(name)).status_code, 302)
 
+    def test_role_matrix_blocks_foreign_read_and_write_actions(self):
+        from apps.rooms.models import Faculty, Room
+        faculty = Faculty.objects.create(name="Yetki Fakültesi")
+        room = Room.objects.create(faculty=faculty, name="Yetki Odası", capacity=2)
+        for role, staff, blocked in [
+            (User.Role.STUDENT, False, [("academic_panel", []), ("block_add", []), ("block_edit", [1]),
+                                       ("block_remove", [1]), ("appointment_decide", [1, "approve"]), ("admin:index", [])]),
+            (User.Role.ACADEMIC, False, [("rooms", []), ("schedule", [room.pk]), ("history", []), ("cancel", [1]),
+                                        ("academics", []), ("appointment_history", []), ("appointment_cancel", [1])]),
+            (User.Role.ADMIN, True, [("rooms", []), ("schedule", [room.pk]), ("academic_panel", []), ("block_add", [])]),
+        ]:
+            self.user.role, self.user.is_staff = role, staff
+            self.user.save()
+            self.client.force_login(self.user)
+            for name, args in blocked:
+                with self.subTest(role=role, name=name):
+                    response = self.client.post(reverse(name, args=args))
+                    self.assertEqual(response.status_code, 403)
+
     @override_settings(DEBUG=False)
     def test_csrf_failure_is_turkish_without_technical_details(self):
         response = Client(enforce_csrf_checks=True).post(reverse("logout"))
