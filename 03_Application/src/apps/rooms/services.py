@@ -5,6 +5,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from apps.accounts.models import User
+from apps.accounts.permissions import lock_role
 from .models import Reservation, ReservationSlot, Room
 
 
@@ -26,11 +27,11 @@ def validate_day(day):
 
 @transaction.atomic
 def reserve(student_id, room_id, day, hour, duration, kind, people):
-    student = User.objects.select_for_update().get(pk=student_id, role=User.Role.STUDENT, is_active=True)
+    student = lock_role(student_id, User.Role.STUDENT)
     room = Room.objects.select_for_update().get(pk=room_id)
     now = timezone.now()
     validate_day(day)
-    if not 8 <= hour < 22 or not 1 <= duration <= 3 or hour + duration > 22:
+    if type(hour) is not int or type(duration) is not int or not 8 <= hour < 22 or not 1 <= duration <= 3 or hour + duration > 22:
         raise ValidationError({"duration": "08.00–22.00 içinde ardışık 1–3 saat seçin."})
     starts_at = slot_time(day, hour)
     if starts_at <= now:
@@ -39,7 +40,7 @@ def reserve(student_id, room_id, day, hour, duration, kind, people):
         raise ValidationError("Oda kapalı.")
     if kind == "individual":
         people = 1
-    elif kind != "team" or people is None or not 2 <= people <= room.capacity:
+    elif kind != "team" or type(people) is not int or not 2 <= people <= room.capacity:
         raise ValidationError({"people": "Ekip kişi sayısı 2 ile oda kapasitesi arasında olmalıdır."})
     active_count = Reservation.objects.filter(
         student=student, status=Reservation.Status.ACTIVE, ends_at__gt=now,
@@ -63,6 +64,7 @@ def reserve(student_id, room_id, day, hour, duration, kind, people):
 
 @transaction.atomic
 def cancel(reservation_id, student):
+    lock_role(student.pk, User.Role.STUDENT)
     room_id = Reservation.objects.values_list("room_id", flat=True).get(pk=reservation_id, student=student)
     Room.objects.select_for_update().get(pk=room_id)
     reservation = Reservation.objects.select_for_update().get(pk=reservation_id, student=student)

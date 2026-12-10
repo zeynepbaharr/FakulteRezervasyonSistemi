@@ -3,6 +3,7 @@ from datetime import timedelta
 from django.contrib.auth import login, logout
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
+from django.contrib import messages
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
@@ -13,7 +14,7 @@ from .models import User
 
 @transaction.atomic
 def verify_credentials(email, password):
-    user = User.objects.select_for_update().filter(email=email.lower()).first()
+    user = User.objects.select_for_update().filter(email=email.strip().lower()).first()
     failure = "E-posta veya şifre hatalı ya da hesap pasif."
     if user is None or not user.is_active:
         make_password(password)
@@ -43,7 +44,7 @@ def sign_in(request):
         user, error = verify_credentials(**form.cleaned_data)
         if user:
             login(request, user)
-            if user.is_staff:
+            if user.can_manage:
                 return redirect("admin:index")
             return redirect("academic_panel" if user.role == User.Role.ACADEMIC else "rooms")
         form.add_error(None, error)
@@ -54,6 +55,7 @@ def sign_in(request):
 def register(request):
     form = Registration(request.POST if request.method == "POST" else None)
     if form.is_valid() and form.register():
+        messages.success(request, "Hesabınız oluşturuldu. E-posta adresiniz ve şifrenizle giriş yapabilirsiniz.")
         return redirect("login")
     return render(request, "auth.html", {"form": form, "title": "Öğrenci kaydı", "registration": True})
 
@@ -62,3 +64,7 @@ def register(request):
 def sign_out(request):
     logout(request)
     return redirect("login")
+
+
+def csrf_failure(request, reason=""):
+    return render(request, "403_csrf.html", status=403)

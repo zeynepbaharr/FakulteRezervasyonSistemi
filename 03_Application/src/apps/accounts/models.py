@@ -1,8 +1,12 @@
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from django.db.models.functions import Lower
+
+from .managers import UserManager
 
 
 class User(AbstractUser):
+    objects = UserManager()
     class Role(models.TextChoices):
         STUDENT = "student", "Öğrenci"
         ACADEMIC = "academic", "Akademisyen"
@@ -13,6 +17,15 @@ class User(AbstractUser):
     role = models.CharField(max_length=12, choices=Role.choices, default=Role.STUDENT)
     failed_attempts = models.PositiveSmallIntegerField(default=0)
     locked_until = models.DateTimeField(null=True, blank=True)
+
+    class Meta(AbstractUser.Meta):
+        verbose_name = "hesap"
+        verbose_name_plural = "Hesaplar"
+        constraints = [models.UniqueConstraint(Lower("email"), name="unique_email_case_insensitive")]
+
+    @property
+    def can_manage(self):
+        return self.is_active and self.is_staff and (self.is_superuser or self.role == self.Role.ADMIN)
 
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()

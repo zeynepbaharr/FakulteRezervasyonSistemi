@@ -18,9 +18,24 @@ class ManagementTests(TestCase):
         self.client.force_login(self.admin)
 
     def room_action(self, action):
-        return self.client.post(reverse("admin:rooms_room_changelist"), {
+        data = {
             "action": action, "_selected_action": self.room.pk,
+        }
+        response = self.client.post(reverse("admin:rooms_room_changelist"), data)
+        if action == "close_rooms":
+            self.assertEqual(response.status_code, 200)
+            response = self.client.post(reverse("admin:rooms_room_changelist"), data | {"confirm_close": "yes"})
+        return response
+
+    def test_room_closure_requires_confirmation_with_reservation_count(self):
+        self.booking()
+        response = self.client.post(reverse("admin:rooms_room_changelist"), {
+            "action": "close_rooms", "_selected_action": self.room.pk,
         })
+        self.assertContains(response, "1 aktif rezervasyon")
+        self.room.refresh_from_db()
+        self.assertTrue(self.room.is_open)
+        self.assertEqual(Reservation.objects.get().status, Reservation.Status.ACTIVE)
 
     def booking(self):
         return reserve(self.student.pk, self.room.pk, timezone.localdate() + timedelta(days=1), 10, 1, "individual", None)

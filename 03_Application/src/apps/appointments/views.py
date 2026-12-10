@@ -17,7 +17,7 @@ from .models import Appointment, OfficeBlock
 
 
 def check_academic(user):
-    if user.role != User.Role.ACADEMIC:
+    if user.role != User.Role.ACADEMIC or user.is_staff:
         raise PermissionDenied
 
 

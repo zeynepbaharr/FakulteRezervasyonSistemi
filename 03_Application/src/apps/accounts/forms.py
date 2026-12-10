@@ -9,13 +9,19 @@ from .models import User
 
 class Credentials(forms.Form):
     email = forms.EmailField(label="E-posta")
-    password = forms.CharField(label="Şifre", strip=False, widget=forms.PasswordInput)
+    password = forms.CharField(label="Şifre", strip=False, max_length=4096, widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}))
 
 
 class Registration(Credentials):
     first_name = forms.CharField(label="Ad", max_length=50)
     last_name = forms.CharField(label="Soyad", max_length=50)
     field_order = ["first_name", "last_name", "email", "password"]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].widget.attrs["autocomplete"] = "email"
+        self.fields["password"].widget.attrs.update({"autocomplete": "new-password", "minlength": 8, "maxlength": 20})
+        self.fields["password"].help_text = "8–20 karakter, en az bir harf ve bir rakam kullanın."
 
     def clean_email(self):
         email = self.cleaned_data["email"].lower()

@@ -1,0 +1,158 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 12 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: accounts, admin, appointments, auth, contenttypes, rooms, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying rooms.0001_initial... OK
+  Applying rooms.0002_remove_room_unique_faculty_room_name_room_archived_and_more... OK
+  Applying accounts.0002_user_faculty... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying appointments.0001_initial... OK
+  Applying sessions.0001_initial...test_anonymous_protected_pages_redirect_to_login (apps.accounts.test_security.AccountSecurityTests.test_anonymous_protected_pages_redirect_to_login) ... ok
+test_csrf_failure_is_turkish_without_technical_details (apps.accounts.test_security.AccountSecurityTests.test_csrf_failure_is_turkish_without_technical_details) ... FAIL
+test_csrf_logout_and_session_rotation (apps.accounts.test_security.AccountSecurityTests.test_csrf_logout_and_session_rotation) ... ok
+test_four_five_six_failures_and_exact_unlock (apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock) ... ok
+test_inactive_and_unknown_accounts_cannot_login (apps.accounts.test_security.AccountSecurityTests.test_inactive_and_unknown_accounts_cannot_login) ... ok
+test_registration_rejects_external_and_duplicate_email (apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email) ... ok
+test_role_home_and_student_admin_warning (apps.accounts.test_security.AccountSecurityTests.test_role_home_and_student_admin_warning) ... FAIL
+test_success_resets_consecutive_failures (apps.accounts.test_security.AccountSecurityTests.test_success_resets_consecutive_failures) ... ok
+test_superuser_is_created_with_admin_role (apps.accounts.test_security.AccountSecurityTests.test_superuser_is_created_with_admin_role) ... FAIL
+test_inactive_academic_cannot_modify_blocks (apps.appointments.test_service_guards.ServiceGuardTests.test_inactive_academic_cannot_modify_blocks) ... FAIL
+test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation) ... 
+  test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation) (changes={'is_active': False}) ... FAIL
+  test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation) (changes={'role': User.Role.ACADEMIC}) ... ERROR
+  test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation) (changes={'role': User.Role.ADMIN}) ... ERROR
+test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation) ... FAIL
+test_service_rejects_topic_boundaries_without_form (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rejects_topic_boundaries_without_form) ... 
+  test_service_rejects_topic_boundaries_without_form (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rejects_topic_boundaries_without_form) (length=0) ... FAIL
+test_service_rejects_topic_boundaries_without_form (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rejects_topic_boundaries_without_form) ... FAIL
+
+======================================================================
+ERROR: test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation) (changes={'role': User.Role.ACADEMIC})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_service_guards.py", line 30, in test_service_rechecks_student_role_and_activation
+    request_appointment(self.student, self.block.pk, self.block.starts_at, "Geçerli görüşme konusu")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/services.py", line 75, in request_appointment
+    raise ValidationError("Bu akademisyenden aynı gün için aktif bir randevunuz var.")
+django.core.exceptions.ValidationError: ['Bu akademisyenden aynı gün için aktif bir randevunuz var.']
+
+======================================================================
+ERROR: test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation) (changes={'role': User.Role.ADMIN})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_service_guards.py", line 30, in test_service_rechecks_student_role_and_activation
+    request_appointment(self.student, self.block.pk, self.block.starts_at, "Geçerli görüşme konusu")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/contextlib.py", line 85, in inner
+    return func(*args, **kwds)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/services.py", line 75, in request_appointment
+    raise ValidationError("Bu akademisyenden aynı gün için aktif bir randevunuz var.")
+django.core.exceptions.ValidationError: ['Bu akademisyenden aynı gün için aktif bir randevunuz var.']
+
+======================================================================
+FAIL: test_csrf_failure_is_turkish_without_technical_details (apps.accounts.test_security.AccountSecurityTests.test_csrf_failure_is_turkish_without_technical_details)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/django/test/utils.py", line 456, in inner
+    return func(*args, **kwargs)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_security.py", line 102, in test_csrf_failure_is_turkish_without_technical_details
+    self.assertContains(response, "İşlem doğrulanamadı", status_code=403)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : Couldn't find 'İşlem doğrulanamadı' in the following response
+b'<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta http-equiv="content-type" content="text/html; charset=utf-8">\n  <meta name="robots" content="NONE,NOARCHIVE">\n  <title>403 Forbidden</title>\n  <style>\n    html * { padding:0; margin:0; }\n    body * { padding:10px 20px; }\n    body * * { padding:0; }\n    body { font-family: sans-serif; background:#eee; color:#000; }\n    body>div { border-bottom:1px solid #ddd; }\n    h1 { font-weight:normal; margin-bottom:.4em; }\n    h1 span { font-size:60%; color:#666; font-weight:normal; }\n    #info { background:#f6f6f6; }\n    #info ul { margin: 0.5em 4em; }\n    #info p, #summary p { padding-top:10px; }\n    #summary { background: #ffc; }\n    #explanation { background:#eee; border-bottom: 0px none; }\n  </style>\n</head>\n<body>\n<div id="summary">\n  <h1>Yasak <span>(403)</span></h1>\n  <p>CSRF do\xc4\x9frulamas\xc4\xb1 ba\xc5\x9far\xc4\xb1s\xc4\xb1z oldu. \xc4\xb0stek iptal edildi.</p>\n\n\n  <p>Bu iletiyi g\xc3\xb6r\xc3\xbcyorsunuz \xc3\xa7\xc3\xbcnk\xc3\xbc bu site, formlar\xc4\xb1 g\xc3\xb6nderdi\xc4\x9finizde bir CSRF tan\xc4\xb1mlama bilgisini gerektirir. Bu tan\xc4\xb1mlama bilgisi g\xc3\xbcvenlik nedenleri i\xc3\xa7in gerekir, taray\xc4\xb1c\xc4\xb1n\xc4\xb1z\xc4\xb1n \xc3\xbc\xc3\xa7\xc3\xbcnc\xc3\xbc taraf uygulamalar taraf\xc4\xb1ndan ele ge\xc3\xa7irilmedi\xc4\x9finden emin olun.</p>\n  <p>E\xc4\x9fer taray\xc4\xb1c\xc4\xb1n\xc4\xb1z\xc4\xb1 tan\xc4\xb1mlama bilgilerini etkisizle\xc5\x9ftirmek i\xc3\xa7in yap\xc4\xb1land\xc4\xb1rd\xc4\xb1ysan\xc4\xb1z, l\xc3\xbctfen bunlar\xc4\xb1, en az\xc4\xb1ndan bu site ya da \xe2\x80\x9cayn\xc4\xb1-kaynakta\xe2\x80\x9d olan istekler i\xc3\xa7in yeniden etkinle\xc5\x9ftirin.</p>\n\n</div>\n\n<div id="explanation">\n  <p><small>Daha fazla bilgi DEBUG=True ayar\xc4\xb1 ile mevcut olur.</small></p>\n</div>\n\n</body>\n</html>\n'
+
+======================================================================
+FAIL: test_role_home_and_student_admin_warning (apps.accounts.test_security.AccountSecurityTests.test_role_home_and_student_admin_warning)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_security.py", line 76, in test_role_home_and_student_admin_warning
+    self.assertEqual(self.client.get(reverse("admin:index")).status_code, 403)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 302 != 403
+
+======================================================================
+FAIL: test_superuser_is_created_with_admin_role (apps.accounts.test_security.AccountSecurityTests.test_superuser_is_created_with_admin_role)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_security.py", line 80, in test_superuser_is_created_with_admin_role
+    self.assertEqual(admin.role, User.Role.ADMIN)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: User.Role.STUDENT != User.Role.ADMIN
+
+======================================================================
+FAIL: test_inactive_academic_cannot_modify_blocks (apps.appointments.test_service_guards.ServiceGuardTests.test_inactive_academic_cannot_modify_blocks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_service_guards.py", line 35, in test_inactive_academic_cannot_modify_blocks
+    with self.assertRaises(PermissionDenied):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: PermissionDenied not raised
+
+======================================================================
+FAIL: test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation) (changes={'is_active': False})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_service_guards.py", line 29, in test_service_rechecks_student_role_and_activation
+    with self.subTest(changes=changes), self.assertRaises(PermissionDenied):
+                                        ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: PermissionDenied not raised
+
+======================================================================
+FAIL: test_service_rechecks_student_role_and_activation (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rechecks_student_role_and_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_service_guards.py", line 31, in test_service_rechecks_student_role_and_activation
+    self.assertFalse(Appointment.objects.exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_service_rejects_topic_boundaries_without_form (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rejects_topic_boundaries_without_form) (length=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_service_guards.py", line 21, in test_service_rejects_topic_boundaries_without_form
+    with self.subTest(length=length), self.assertRaises(ValidationError):
+                                      ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: ValidationError not raised
+
+======================================================================
+FAIL: test_service_rejects_topic_boundaries_without_form (apps.appointments.test_service_guards.ServiceGuardTests.test_service_rejects_topic_boundaries_without_form)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_service_guards.py", line 23, in test_service_rejects_topic_boundaries_without_form
+    self.assertFalse(Appointment.objects.exists())
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 12 tests in 10.166s
+
+FAILED (failures=8, errors=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
