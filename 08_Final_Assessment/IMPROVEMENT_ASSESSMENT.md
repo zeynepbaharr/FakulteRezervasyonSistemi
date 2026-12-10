@@ -58,3 +58,7 @@ Son dokümantasyon commit'i `git log --oneline 5927b26..HEAD` ile görülebilir.
 - **Ortam:** Yerel Python 3.12 `libexpat`/pip sorunu nedeniyle kullanılmadı; gerçek ölçüm Python 3.14.0/PostgreSQL 18.6 ile yapıldı. CI mevcut Python 3.12/PostgreSQL 16 ayarını koruyor. Üretim veritabanına, gerçek hesaplara veya ücretli servise dokunulmadı.
 
 Teknik uygulama ve kanıt paketi incelemeye hazırdır; bağımsız kabul kararı verilmemiştir. Kurulum, çalıştırma ve tekrar test komutları [README](../README.md) içindedir. Yüksek test kapsamı hatasızlık garantisi değildir.
+
+## 10.12.2026 — PR #3 CI F401 düzeltmesi
+
+Django doğrulama #13 (push) ve #14 (PR) Ruff F401 nedeniyle test/kapsam adımına ulaşamadan durdu. Kullanılmayan tek import kaldırıldı; CI kuralları ve testler korundu. Yerel Ruff/migration başarılı; PostgreSQL 190 başarılı/3 atlanan; Chromium ve Firefox 20'şer başarılı; satır kapsamı %95,01, dal kapsamı %83,72. Ortam farkları, gerçek başarısız GitHub bağlantıları ve ham kanıtlar [CI hata kaydında](../07_Defect_Management/CI_F401_FIX.md) ayrıntılıdır. Bu ek tarihli bir düzeltme kaydıdır; önceki PDF/XLSX teslim kanıtlarını veya insan onaylarını değiştirmez.

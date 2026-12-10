@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 from apps.accounts.models import User
-from apps.rooms.models import Faculty, Room, Reservation
+from apps.rooms.models import Faculty, Room
 from apps.rooms.services import reserve
 from django.utils import timezone
 from datetime import timedelta

@@ -1,0 +1,316 @@
+[
+  {
+    "id": 48637593299,
+    "run_number": 14,
+    "name": "Django doğrulama",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "2910f0d471737d0ab7a417b8bc635dd2ebaa9b7d",
+    "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48637593299",
+    "jobs": [
+      {
+        "name": "test",
+        "id": 149478080128,
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Initialize containers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python 03_Application/src/manage.py makemigrations --check --dry-run",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m ruff check 03_Application/src --select E4,E7,E9,F",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Unit, integration and coverage",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Stop containers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "browsers (firefox)",
+        "id": 149478080541,
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m playwright install --with-deps firefox",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python 03_Application/src/manage.py test apps.appointments.browser_tests --verbosity 2",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "browsers (chromium)",
+        "id": 149478081044,
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m playwright install --with-deps chromium",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python 03_Application/src/manage.py test apps.appointments.browser_tests --verbosity 2",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 48636932210,
+    "run_number": 13,
+    "name": "Django doğrulama",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "2910f0d471737d0ab7a417b8bc635dd2ebaa9b7d",
+    "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48636932210",
+    "jobs": [
+      {
+        "name": "browsers (firefox)",
+        "id": 149475727485,
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m playwright install --with-deps firefox",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python 03_Application/src/manage.py test apps.appointments.browser_tests --verbosity 2",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "browsers (chromium)",
+        "id": 149475727945,
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m playwright install --with-deps chromium",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python 03_Application/src/manage.py test apps.appointments.browser_tests --verbosity 2",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "name": "test",
+        "id": 149475728094,
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Initialize containers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python 03_Application/src/manage.py makemigrations --check --dry-run",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run python -m ruff check 03_Application/src --select E4,E7,E9,F",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Unit, integration and coverage",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success"
+          },
+          {
+            "name": "Stop containers",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ]
+      }
+    ]
+  }
+]

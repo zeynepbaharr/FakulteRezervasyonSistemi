@@ -1,0 +1,5 @@
+2026-12-10T20:15:06.4893688Z ##[group]Run python -m ruff check 03_Application/src --select E4,E7,E9,F
+2026-12-10T20:15:06.4894314Z [36;1mpython -m ruff check 03_Application/src --select E4,E7,E9,F[0m
+2026-12-10T20:15:06.6566531Z F401 [*] `apps.rooms.models.Reservation` imported but unused
+2026-12-10T20:15:06.6567136Z  --> 03_Application/src/apps/appointments/test_ui_sections.py:4:46
+2026-12-10T20:15:06.6585981Z ##[error]Process completed with exit code 1.
