@@ -1,0 +1,34 @@
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	﻿2026-12-10T10:03:44.5405727Z ##[group]Run python 03_Application/src/manage.py test apps.rooms apps.appointments
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5406816Z ^[[36;1mpython 03_Application/src/manage.py test apps.rooms apps.appointments^[[0m
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5463278Z shell: /usr/bin/bash -e {0}
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5463716Z env:
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5464034Z   DJANGO_DEBUG: 1
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5464398Z   POSTGRES_DB: campus
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5464791Z   POSTGRES_USER: campus
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5465229Z   POSTGRES_PASSWORD: ci-only-password
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5465730Z   POSTGRES_HOST: 127.0.0.1
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5466256Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5467014Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5467780Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5468478Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5469179Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5469821Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:44.5470175Z ##[endgroup]
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:45.0584286Z Creating test database for alias 'default'...
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5678283Z ..................F.......
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5679381Z ======================================================================
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5680938Z FAIL: test_past_slot_does_not_offer_the_request_form (apps.appointments.test_booking_link.BookingLinkTests.test_past_slot_does_not_offer_the_request_form)
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5682614Z ----------------------------------------------------------------------
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5683570Z Traceback (most recent call last):
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5706772Z   File "/home/runner/work/FakulteRezervasyonSistemi/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_booking_link.py", line 25, in test_past_slot_does_not_offer_the_request_form
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5708643Z     self.assertRedirects(response, reverse("availability", args=[academic.pk]))
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5709780Z AssertionError: 200 != 302 : Response didn't redirect as expected: Response code was 200 (expected 302)
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5710453Z 
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5710732Z ----------------------------------------------------------------------
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5711349Z Ran 26 tests in 3.115s
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5711608Z 
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5711760Z FAILED (failures=1)
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.5712188Z Destroying test database for alias 'default'...
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.6099193Z Found 26 test(s).
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.6108668Z System check identified no issues (0 silenced).
+test	Run python 03_Application/src/manage.py test apps.rooms apps.appointments	2026-12-10T10:03:48.6849105Z ##[error]Process completed with exit code 1.

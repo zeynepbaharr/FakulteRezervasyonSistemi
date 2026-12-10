@@ -102,3 +102,12 @@ Aşağıdaki Aşama 1 planlama belgeleri çalışma klasöründe oluşturulmuşt
 
 - Oda listesinde fakülte filtresi, takvimde müsait saat seçimi ve rezervasyon formunda alan bazlı iş kuralı mesajları eklendi. Yönetim listesi, bitmiş rezervasyonların durumunu Tamamlandı olarak günceller.
 - SQLite koşusunda 24 test geçti. PostgreSQL gerektiren 1 eş zamanlılık testi atlandı. PostgreSQL 16 servisini kullanan GitHub Actions iş akışı hazır. GitHub çalıştırma kanıtı bekliyor.
+
+## 7. Teknik teslim kanıtları (10.12.2026)
+
+- İşveren v0.1 belgesinden vizyon, SRS, kullanıcı hikâyeleri, kullanım senaryoları ve inceleme bölümleri ayrı PDF olarak arşivlendi. Onaylı SRS v1.0 ve konu onay kaydı bekliyor.
+- 18 birim ve 8 tarayıcı testi geçti. Son yerel koşuda 44 test geçti, 1 PostgreSQL testi atlandı. Ayrı PostgreSQL CI koşusunda eş zamanlılık doğrulandı.
+- v1.1 ile 22/23 gereksinim için en az bir yürütme kanıtı var. NFR-04 için beş katılımcı ve üç görev bekliyor.
+- Beş dakikalık PostgreSQL yük testinde 30 oda ve 1.000 başlangıç rezervasyonu, 20 kullanıcı, 9.254 istek ve sıfır hata ölçüldü. Oda takvimi p95 110 ms ve rezervasyon p95 370 ms.
+- BUG-01 GitHub Issue üzerinden kaydedildi, önce başarısız koşuyla yeniden üretildi, sonra düzeltildi ve yeniden testten geçti. Regresyon ve kalite metrikleri raporları hazır.
+- İki gerçek ekip PR incelemesi, bireysel katkı onayları, işveren değişiklik onayı, beş bağımsız UAT senaryosu ve ders sorumlusu erişimi bekliyor. UAT raporu yürütme formu olarak hazır.

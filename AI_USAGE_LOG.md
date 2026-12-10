@@ -32,3 +32,5 @@ Aşama 2'den Aşama 11'e kadar her yapay zekâ desteğinde yukarıdaki tabloya y
 - AI çıktısında tespit edilen hatalar veya eksikler,
 - Ekibin yaptığı manuel doğrulama ve düzeltmeler
 açıkça belirtilecektir.
+
+- **AI-04 (10.12.2026, OpenAI Codex)** — Final yönergesine göre kanıt paketini oluşturdu. Birim, entegrasyon, tarayıcı, kalıcılık, statik analiz ve yük çıktıları gerçek araçlardan alındı. BUG-01 önce başarısız sonra başarılı testle doğrulandı. İşveren onayı, bireysel katkı ve bağımsız kabul kayıtları henüz ekip tarafından tamamlanmadı.

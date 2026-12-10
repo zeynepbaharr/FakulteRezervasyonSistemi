@@ -1,0 +1,22 @@
+Name                                         Stmts   Miss Branch BrPart  Cover   Missing
+----------------------------------------------------------------------------------------
+apps\__init__.py                                 0      0      0      0   100%
+apps\accounts\__init__.py                        0      0      0      0   100%
+apps\accounts\admin.py                          37      3      4      1    90%   25, 46, 50
+apps\accounts\forms.py                          31      6      6      3    76%   23, 25, 33, 40-42
+apps\accounts\models.py                         15      0      0      0   100%
+apps\accounts\views.py                          54      8     18      4    83%   19-20, 25-26, 47, 58, 63-64
+apps\appointments\__init__.py                    0      0      0      0   100%
+apps\appointments\forms.py                       7      0      0      0   100%
+apps\appointments\models.py                     27      0      0      0   100%
+apps\appointments\services.py                   76      8     22      8    84%   36, 38, 42, 58, 71, 77, 86, 95
+apps\appointments\views.py                     128     16     20      6    85%   21, 30, 48->47, 60, 66, 93-96, 124->134, 128, 143-146, 157, 162-163
+apps\rooms\__init__.py                           0      0      0      0   100%
+apps\rooms\admin.py                             54      1      8      1    97%   54->56, 70
+apps\rooms\management\__init__.py                0      0      0      0   100%
+apps\rooms\management\commands\__init__.py       0      0      0      0   100%
+apps\rooms\models.py                            38      0      0      0   100%
+apps\rooms\services.py                          91      5     32      4    93%   39, 89, 102, 121-122
+apps\rooms\views.py                             83      0      6      0   100%
+----------------------------------------------------------------------------------------
+TOTAL                                          641     47    116     27    90%

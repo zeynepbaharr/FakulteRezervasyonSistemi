@@ -1,0 +1,12 @@
+{
+  "timezone": "Europe/Istanbul",
+  "students": [
+    {"alias": "student-a", "email_local_part": "test-student-a", "email_domain_source": "STUDENT_EMAIL_DOMAIN"},
+    {"alias": "student-b", "email_local_part": "test-student-b", "email_domain_source": "STUDENT_EMAIL_DOMAIN"}
+  ],
+  "faculty": "Sentetik Fakülte",
+  "room": {"name": "Sentetik Oda", "capacity": 6},
+  "reservation": {"days_ahead": 1, "start_hour": 14, "duration_hours": 2},
+  "office_block": {"days_ahead": 1, "start_time": "14:00", "end_time": "15:00"},
+  "performance": {"rooms": 30, "historical_reservations": 1000, "virtual_users": 20, "duration_minutes": 5}
+}

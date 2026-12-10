@@ -1,0 +1,86 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+Found 45 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: accounts, admin, appointments, auth, contenttypes, rooms, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying rooms.0001_initial... OK
+  Applying rooms.0002_remove_room_unique_faculty_room_name_room_archived_and_more... OK
+  Applying accounts.0002_user_faculty... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying appointments.0001_initial... OK
+test_admin_history_updates_completed_status (apps.rooms.test_booking_rules.BookingRuleTests.test_admin_history_updates_completed_status) ... ok
+test_calendar_contains_fourteen_rows_and_disables_past_hours (apps.rooms.test_booking_rules.BookingRuleTests.test_calendar_contains_fourteen_rows_and_disables_past_hours) ... ok
+test_cancel_at_exactly_sixty_minutes (apps.rooms.test_booking_rules.BookingRuleTests.test_cancel_at_exactly_sixty_minutes) ... ok
+test_end_time_cannot_exceed_closing_hour (apps.rooms.test_booking_rules.BookingRuleTests.test_end_time_cannot_exceed_closing_hour) ... ok
+test_room_search_filters_by_faculty (apps.rooms.test_booking_rules.BookingRuleTests.test_room_search_filters_by_faculty) ... ok
+test_seven_day_boundary (apps.rooms.test_booking_rules.BookingRuleTests.test_seven_day_boundary) ... ok
+test_started_slot_cannot_be_booked (apps.rooms.test_booking_rules.BookingRuleTests.test_started_slot_cannot_be_booked) ... ok
+test_team_cannot_exceed_capacity (apps.rooms.test_booking_rules.BookingRuleTests.test_team_cannot_exceed_capacity) ... ok
+test_third_active_reservation_is_rejected (apps.rooms.test_booking_rules.BookingRuleTests.test_third_active_reservation_is_rejected) ... ok
+test_admin_creates_academic_with_faculty (apps.rooms.test_management.ManagementTests.test_admin_creates_academic_with_faculty) ... ok
+test_deactivation_blocks_existing_student_session (apps.rooms.test_management.ManagementTests.test_deactivation_blocks_existing_student_session) ... ok
+test_reservation_list_filters_by_faculty_and_date (apps.rooms.test_management.ManagementTests.test_reservation_list_filters_by_faculty_and_date) ... ok
+test_room_close_cancels_booking_and_reopening_does_not_restore_it (apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it) ... ok
+test_room_removal_preserves_history_and_blocks_active_bookings (apps.rooms.test_management.ManagementTests.test_room_removal_preserves_history_and_blocks_active_bookings) ... ok
+test_academic_cannot_access_student_rooms (apps.rooms.tests.ReservationFlowTests.test_academic_cannot_access_student_rooms) ... ok
+test_cancellation_is_limited_to_owner (apps.rooms.tests.ReservationFlowTests.test_cancellation_is_limited_to_owner) ... ok
+test_conflict_rolls_back_entire_booking (apps.rooms.tests.ReservationFlowTests.test_conflict_rolls_back_entire_booking) ... ok
+test_five_failures_lock_student_login (apps.rooms.tests.ReservationFlowTests.test_five_failures_lock_student_login) ... ok
+test_registration_login_booking_and_cancellation (apps.rooms.tests.ReservationFlowTests.test_registration_login_booking_and_cancellation) ... ok
+test_past_slot_does_not_offer_the_request_form (apps.appointments.test_booking_link.BookingLinkTests.test_past_slot_does_not_offer_the_request_form) ... ok
+test_available_slots_and_approval (apps.appointments.tests.AppointmentFlowTests.test_available_slots_and_approval) ... ok
+test_edit_cannot_remove_a_booked_slot (apps.appointments.tests.AppointmentFlowTests.test_edit_cannot_remove_a_booked_slot) ... ok
+test_office_block_overlap_and_topic_length (apps.appointments.tests.AppointmentFlowTests.test_office_block_overlap_and_topic_length) ... ok
+test_other_academic_cannot_decide (apps.appointments.tests.AppointmentFlowTests.test_other_academic_cannot_decide) ... ok
+test_removing_block_cancels_appointments_and_preserves_history (apps.appointments.tests.AppointmentFlowTests.test_removing_block_cancels_appointments_and_preserves_history) ... ok
+test_same_day_limit_and_cancellation (apps.appointments.tests.AppointmentFlowTests.test_same_day_limit_and_cancellation) ... ok
+test_two_students_competing_for_same_slot (apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot) ... skipped 'Satır kilitleme testi PostgreSQL gerektirir.'
+test_hour_block_has_three_ordered_slots (apps.appointments.test_unit_rules.AppointmentRules.test_hour_block_has_three_ordered_slots) ... ok
+test_nine_character_topic_is_rejected (apps.appointments.test_unit_rules.AppointmentRules.test_nine_character_topic_is_rejected) ... ok
+test_ten_character_topic_is_valid (apps.appointments.test_unit_rules.AppointmentRules.test_ten_character_topic_is_valid) ... ok
+test_two_hundred_and_one_character_topic_is_rejected (apps.appointments.test_unit_rules.AppointmentRules.test_two_hundred_and_one_character_topic_is_rejected) ... ok
+test_two_hundred_character_topic_is_valid (apps.appointments.test_unit_rules.AppointmentRules.test_two_hundred_character_topic_is_valid) ... ok
+test_date_widget_exposes_seven_day_range (apps.appointments.test_unit_rules.CalendarRules.test_date_widget_exposes_seven_day_range) ... ok
+test_eighth_day_is_invalid (apps.appointments.test_unit_rules.CalendarRules.test_eighth_day_is_invalid) ... ok
+test_inclusive_seventh_day_is_valid (apps.appointments.test_unit_rules.CalendarRules.test_inclusive_seventh_day_is_valid) ... ok
+test_past_day_is_invalid (apps.appointments.test_unit_rules.CalendarRules.test_past_day_is_invalid) ... ok
+test_slot_uses_istanbul_time (apps.appointments.test_unit_rules.CalendarRules.test_slot_uses_istanbul_time) ... ok
+test_today_is_valid (apps.appointments.test_unit_rules.CalendarRules.test_today_is_valid) ... ok
+test_domain_lookalike_is_rejected (apps.appointments.test_unit_rules.RegistrationRules.test_domain_lookalike_is_rejected) ... ok
+test_password_above_maximum (apps.appointments.test_unit_rules.RegistrationRules.test_password_above_maximum) ... ok
+test_password_at_maximum (apps.appointments.test_unit_rules.RegistrationRules.test_password_at_maximum) ... ok
+test_password_at_minimum (apps.appointments.test_unit_rules.RegistrationRules.test_password_at_minimum) ... ok
+test_password_below_minimum (apps.appointments.test_unit_rules.RegistrationRules.test_password_below_minimum) ... ok
+test_password_requires_digit (apps.appointments.test_unit_rules.RegistrationRules.test_password_requires_digit) ... ok
+test_password_requires_letter (apps.appointments.test_unit_rules.RegistrationRules.test_password_requires_letter) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 4.175s
+
+OK (skipped=1)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).

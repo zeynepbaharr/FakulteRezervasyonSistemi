@@ -45,3 +45,27 @@ PostgreSQL eş zamanlılık, performans, tarayıcı testleri ve bağımsız kabu
 
 
 
+
+## Teslim kanıtları ve sürümler
+
+- [Özel proje deposu](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi)
+- [v1.0 teknik başlangıç sürümü](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/tree/v1.0)
+- Teknik düzeltme ve doğrulama otomasyonu commit’i `64e87425330241745bbe37dd2ed06e2aae912c07`
+- [Başarılı PostgreSQL CI](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48521504744)
+- [BUG-01 düzeltme öncesi başarısız CI](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48520947773)
+- [Gereksinimler](01_Requirements/), [statik analiz](04_Static_Verification/), [dinamik testler](05_Dynamic_Testing/), [bağımsız kabul formu](06_Validation/), [hata ve regresyon](07_Defect_Management/), [final değerlendirme](08_Final_Assessment/)
+- [Ekip ve bağımsız değerlendirici adımları](08_Final_Assessment/TEAM_HANDOFF.md)
+
+Araçlar Python 3.12, Django 5.2.20, PostgreSQL 16, SQLite, Coverage.py 7.18.0, Playwright 1.65.3, Ruff 0.17.6, Radon 6.0.1, Bandit 1.9.4 ve Locust 2.48.0. Django BSD-3-Clause, Psycopg LGPL-3.0, Playwright ve Locust Apache-2.0, Ruff MIT, Radon MIT, Bandit Apache-2.0 ve Coverage.py Apache-2.0 lisanslarıyla dağıtılır. Giriş görseli ImageGen ile proje için oluşturuldu.
+
+Tarayıcı testini tekrar çalıştırmak için geliştirme bağımlılıklarını yükleyin ve Chromium kurun.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r 03_Application/requirements-dev.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe 03_Application/src/manage.py test apps.appointments.browser_tests
+```
+
+- [v1.1 teknik teslim etiketi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/tree/v1.1)
+- [FR-17 dahil 45 testin geçtiği PostgreSQL CI](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48522682304)
+- [Beş dakikalık PostgreSQL yük testi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48521504872)

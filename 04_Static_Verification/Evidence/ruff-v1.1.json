@@ -1,0 +1,919 @@
+[
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 77,
+      "row": 11
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\accounts\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 11
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 11,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 41,
+      "row": 39
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\accounts\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 15,
+      "row": 39
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 39,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 67,
+      "row": 18
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\accounts\\forms.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 18
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 18,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 15
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\accounts\\migrations\\0001_initial.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 13
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 47
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\accounts\\migrations\\0001_initial.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 17
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 17,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 12
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\accounts\\migrations\\0002_user_faculty.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 9
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 20
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\accounts\\migrations\\0002_user_faculty.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 14
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 14
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\migrations\\0001_initial.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 12
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 52
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\migrations\\0001_initial.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 16
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 16,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 33,
+      "row": 13
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\models.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 13
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 67,
+      "row": 14
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\models.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 14
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 14,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 33,
+      "row": 33
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\models.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 33
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 33,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 11,
+      "row": 38
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\models.py",
+    "fix": null,
+    "location": {
+      "column": 23,
+      "row": 34
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 34,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 45,
+      "row": 8
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\services.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, time, timedelta\n\nfrom django.core.exceptions import ValidationError\nfrom django.db import transaction\nfrom django.utils import timezone\n\nfrom apps.accounts.models import User\n\nfrom .models import Appointment, OfficeBlock\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 10
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 32,
+      "row": 9
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\test_booking_link.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import timedelta\r\nfrom unittest.mock import patch\r\n\r\nfrom django.test import TestCase\r\nfrom django.urls import reverse\r\nfrom django.utils import timezone\r\n\r\nfrom apps.accounts.models import User\r\n\r\nfrom .models import OfficeBlock\r\n\r\n\r\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 45,
+      "row": 9
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\tests.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import timedelta\n\nfrom django.test import TestCase\nfrom django.urls import reverse\nfrom django.utils import timezone\n\nfrom apps.accounts.models import User\nfrom apps.rooms.models import Faculty\n\nfrom .models import Appointment, OfficeBlock\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 45,
+      "row": 16
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\appointments\\views.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import timedelta\n\nfrom django.contrib import messages\nfrom django.contrib.auth.decorators import login_required\nfrom django.core.exceptions import PermissionDenied, ValidationError\nfrom django.http import Http404\nfrom django.shortcuts import get_object_or_404, redirect, render\nfrom django.utils import timezone\nfrom django.views.decorators.http import require_POST\n\nfrom apps.accounts.models import User\nfrom apps.rooms.models import Faculty\nfrom apps.rooms.views import check_student\n\nfrom . import services\nfrom .forms import AppointmentForm, OfficeBlockForm\nfrom .models import Appointment, OfficeBlock\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 19
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 66,
+      "row": 7
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from django.contrib import admin, messages\nfrom django.core.exceptions import ValidationError\nfrom django.shortcuts import redirect\nfrom django.utils import timezone\n\nfrom .models import Faculty, Reservation, Room\nfrom .services import archive_room, set_room_open, sync_completed\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 10
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 74,
+      "row": 15
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 15
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 15,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 53,
+      "row": 16
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 16
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 16,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 46,
+      "row": 17
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 23,
+      "row": 17
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 17,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 63,
+      "row": 18
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 15,
+      "row": 18
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 18,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 79,
+      "row": 47
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 47
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 47,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 59,
+      "row": 48
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 48
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 48,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 46,
+      "row": 49
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 27,
+      "row": 49
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 49,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 86,
+      "row": 50
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\admin.py",
+    "fix": null,
+    "location": {
+      "column": 23,
+      "row": 50
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 50,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 15
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\migrations\\0001_initial.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 13
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 80
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\migrations\\0001_initial.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 17
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 17,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 10
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\migrations\\0002_remove_room_unique_faculty_room_name_room_archived_and_more.py",
+    "fix": null,
+    "location": {
+      "column": 20,
+      "row": 8
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 8,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 6,
+      "row": 26
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\migrations\\0002_remove_room_unique_faculty_room_name_room_archived_and_more.py",
+    "fix": null,
+    "location": {
+      "column": 18,
+      "row": 12
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 10,
+      "row": 25
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\models.py",
+    "fix": null,
+    "location": {
+      "column": 23,
+      "row": 22
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 107,
+      "row": 46
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\models.py",
+    "fix": null,
+    "location": {
+      "column": 19,
+      "row": 46
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 46,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "RUF012",
+    "end_location": {
+      "column": 112,
+      "row": 55
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\models.py",
+    "fix": null,
+    "location": {
+      "column": 23,
+      "row": 55
+    },
+    "message": "Mutable default value for class attribute",
+    "name": "mutable-class-default",
+    "noqa_row": 55,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/mutable-class-default"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 55,
+      "row": 8
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\services.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, time, timedelta\n\nfrom django.core.exceptions import ValidationError\nfrom django.db import IntegrityError, transaction\nfrom django.utils import timezone\n\nfrom apps.accounts.models import User\n\nfrom .models import Reservation, ReservationSlot, Room\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 47,
+      "row": 9
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\test_booking_rules.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import datetime, timedelta\nfrom unittest.mock import patch\n\nfrom django.test import TestCase\nfrom django.urls import reverse\nfrom django.utils import timezone\n\nfrom apps.accounts.models import User\n\nfrom .models import Faculty, Reservation, Room\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 30,
+      "row": 13
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\test_concurrency.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from concurrent.futures import ThreadPoolExecutor\nfrom datetime import timedelta\nfrom threading import Barrier\nfrom unittest import skipUnless\n\nfrom django.core.exceptions import ValidationError\nfrom django.db import close_old_connections, connection, connections\nfrom django.test import TransactionTestCase\nfrom django.utils import timezone\n\nfrom apps.accounts.models import User\n\nfrom .models import Faculty, Reservation, ReservationSlot, Room\nfrom .services import reserve\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 16
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 30,
+      "row": 9
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\test_management.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import timedelta\n\nfrom django.test import TestCase\nfrom django.urls import reverse\nfrom django.utils import timezone\n\nfrom apps.accounts.models import User\n\nfrom .models import Faculty, Reservation, Room\nfrom .services import reserve\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 81,
+      "row": 15
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\apps\\rooms\\views.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from datetime import timedelta\n\nfrom django import forms\nfrom django.contrib import messages\nfrom django.contrib.auth.decorators import login_required\nfrom django.core.exceptions import PermissionDenied, ValidationError\nfrom django.db.models import Prefetch\nfrom django.http import Http404\nfrom django.shortcuts import get_object_or_404, redirect, render\nfrom django.utils import timezone\nfrom django.views.decorators.http import require_http_methods, require_POST\n\nfrom apps.accounts.models import User\n\nfrom .models import Faculty, Reservation, Room\nfrom .services import cancel, daily_slots, reserve, sync_completed, validate_day\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 18
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 52,
+      "row": 6
+    },
+    "filename": "D:\\FakulteRezervasyonSistemi\\03_Application\\src\\config\\urls.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from django.contrib import admin\nfrom django.urls import path\n\nfrom apps.accounts import views as accounts\nfrom apps.appointments import views as appointments\nfrom apps.rooms import views as rooms\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 8
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  }
+]

@@ -1,0 +1,7 @@
+12 objects imported automatically (use -v 2 for details).
+
+created reservation: Sentetik Oda active
+12 objects imported automatically (use -v 2 for details).
+
+fresh Django process after previous process exited: HTTP 200
+PASS: reservation visible after Django process restart using the same SQLite database.
