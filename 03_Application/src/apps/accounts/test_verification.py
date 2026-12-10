@@ -140,3 +140,18 @@ class EmailVerificationTests(TestCase):
             files=list(Path(directory).iterdir())
             self.assertEqual(len(files),1)
             self.assertEqual(stat.S_IMODE(files[0].stat().st_mode),0o600)
+
+    def test_verification_expires_preproof_session_and_does_not_bypass_login_lock(self):
+        self.client.force_login(self.user)
+        token=self.send()
+        locked=timezone.now()+timedelta(minutes=15)
+        User.objects.filter(pk=self.user.pk).update(failed_attempts=5,locked_until=locked)
+        consume(token)
+        response=self.client.get(reverse('rooms'))
+        self.assertEqual(response.status_code,302)
+        self.assertIn(reverse('login'),response.url)
+        response=self.client.post(reverse('login'),{'email':self.user.email,'password':'SyntheticPass42'})
+        self.assertEqual(response.status_code,200)
+        self.assertNotIn('_auth_user_id',self.client.session)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.locked_until,locked)

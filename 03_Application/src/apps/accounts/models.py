@@ -32,6 +32,13 @@ class User(AbstractUser):
     def can_manage(self):
         return self.is_active and self.is_staff and (self.is_superuser or self.role == self.Role.ADMIN)
 
+    def _get_session_auth_hash(self, secret=None):
+        base_hash = super()._get_session_auth_hash(secret=secret)
+        if self.role != self.Role.STUDENT:
+            return base_hash
+        from django.utils.crypto import salted_hmac
+        return salted_hmac("campus.student-verification-session", base_hash + str(self.email_verified), secret=secret, algorithm="sha256").hexdigest()
+
     def save(self, *args, **kwargs):
         self.email = self.email.strip().lower()
         if self.pk and self.role == self.Role.STUDENT and (kwargs.get("update_fields") is None or "email" in kwargs["update_fields"]):
