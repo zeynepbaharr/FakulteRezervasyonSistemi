@@ -109,7 +109,8 @@ def panel(request):
     now = timezone.now()
     services.sync_status(records, now)
     return render(request, "academic_panel.html", {
-        "records": records.select_related("student"),
+        "pending": records.filter(status=Appointment.Status.PENDING).select_related("student"),
+        "history": records.exclude(status=Appointment.Status.PENDING).select_related("student").order_by("-starts_at"),
         "blocks": OfficeBlock.objects.filter(academic=request.user, removed=False),
         "now": now,
     })

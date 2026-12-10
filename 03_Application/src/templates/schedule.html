@@ -1,24 +1,33 @@
 {% extends 'base.html' %}
+{% block title %}{{ room.name }} · Kampüs Rezervasyon{% endblock %}
 {% block content %}
-<p><a href="{% url 'rooms' %}">Çalışma odaları</a> / {{ room.faculty }}</p>
-<h1>{{ room.name }}</h1>
-<p class="muted">{{ room.capacity }} kişilik çalışma odası</p>
-<div class="columns">
-<section class="panel"><h2>Saat tablosu</h2>
-<form method="get" class="filter">{{ day_form.as_p }}<button>Göster</button></form>
-<ul class="slots">
-{% for hour, status in slots %}
-<li>
-{% if status == 'Müsait' %}
-<button type="button" class="slot-select" data-booking-hour="{{ hour }}" aria-label="{{ hour|stringformat:'02d' }}:00 saatini seç">{{ hour|stringformat:"02d" }}:00</button>
-{% else %}<strong>{{ hour|stringformat:"02d" }}:00</strong>{% endif %}
-<span class="state {% if status == 'Müsait' %}available{% endif %}">{{ status }}</span>
-</li>
-{% endfor %}
-</ul></section>
-<section class="panel"><h2>Rezervasyon yap</h2>
-{% if room.is_open %}
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Rezervasyonu oluştur</button></form>
-{% else %}<p>Bu oda şu anda kapalı.</p>{% endif %}
-</section></div>
+<header class="screen-heading">
+  <p class="breadcrumb"><a href="{% url 'rooms' %}">Çalışma odaları</a><span aria-hidden="true">/</span>{{ room.faculty }}</p>
+  <h1>{{ room.name }}</h1>
+  <p>{{ room.capacity }} kişilik çalışma odası</p>
+</header>
+<div class="booking-layout">
+  <section class="panel work-panel" aria-labelledby="room-calendar">
+    <div class="calendar-heading">
+      <div><h2 id="room-calendar">Saat tablosu</h2><p class="muted">{{ displayed_day|date:"d F Y, l" }}</p></div>
+      <form method="get" class="filter">{{ day_form.as_p }}<button class="quiet">Göster</button></form>
+    </div>
+    <ul class="slots room-slots">
+    {% for hour, status in slots %}
+      <li class="{% if status == 'Müsait' %}slot-open{% elif status == 'Dolu' %}slot-busy{% endif %}">
+      {% if status == 'Müsait' %}
+        <button type="button" class="slot-select" data-booking-hour="{{ hour }}" data-booking-day="{{ displayed_day|date:'Y-m-d' }}" aria-label="{{ hour|stringformat:'02d' }}:00 saatini seç">{{ hour|stringformat:"02d" }}:00</button>
+      {% else %}<strong>{{ hour|stringformat:"02d" }}:00</strong>{% endif %}
+        <span class="state {% if status == 'Müsait' %}available{% elif status == 'Dolu' %}state-busy{% endif %}">{{ status }}</span>
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
+  <section class="panel work-panel booking-form" aria-labelledby="booking-form">
+    <h2 id="booking-form">Rezervasyon yap</h2>
+    {% if room.is_open %}
+    <form method="post">{% csrf_token %}{{ form.as_p }}<button>Rezervasyonu oluştur</button></form>
+    {% else %}<p class="empty-state">Bu oda şu anda kapalı.</p>{% endif %}
+  </section>
+</div>
 {% endblock %}

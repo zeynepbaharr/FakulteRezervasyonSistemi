@@ -34,3 +34,5 @@ Aşama 2'den Aşama 11'e kadar her yapay zekâ desteğinde yukarıdaki tabloya y
 açıkça belirtilecektir.
 
 - **AI-04 (10.12.2026, OpenAI Codex)** — Final yönergesine göre kanıt paketini oluşturdu. Birim, entegrasyon, tarayıcı, kalıcılık, statik analiz ve yük çıktıları gerçek araçlardan alındı. BUG-01 önce başarısız sonra başarılı testle doğrulandı. İşveren onayı, bireysel katkı ve bağımsız kabul kayıtları henüz ekip tarafından tamamlanmadı.
+
+- **AI-05 (10.12.2026, OpenAI Codex)** — Rol seçimi, SRS uyumlu kayıt, yönetici oda kapatma onayı, Hesabım ve şifre yönetimi ile öğrenci, akademisyen ve yönetici arayüzlerini geliştirdi. Yerel Django ve Playwright testleri çalıştırıldı, 390 ve 1440 piksel yerleşimler kontrol edildi. Ekip PR incelemesi bekliyor.

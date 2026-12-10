@@ -9,13 +9,27 @@
         <a href="{% url 'login' %}"{% if not registration %} aria-current="page"{% endif %}>Giriş yap</a>
         <a href="{% url 'register' %}"{% if registration %} aria-current="page"{% endif %}>Öğrenci kaydı</a>
       </div>
-      <h1>{% if registration %}Öğrenci hesabı oluştur{% else %}Hoş geldiniz{% endif %}</h1>
-      <p class="muted">{% if registration %}Kayıt olmak için okul e-posta adresinizi kullanın.{% else %}Kampüs hesabınıza e-posta adresinizle giriş yapın.{% endif %}</p>
+      <h1>{% if registration %}Öğrenci hesabı oluştur{% elif role_details %}{{ role_details.0 }} girişi{% else %}Hoş geldiniz{% endif %}</h1>
+      {% if registration %}
+      <p class="muted">{% if email_flows %}Okul e-posta adresinizi girin. Gelen bağlantıyı açtıktan sonra şifrenizi belirleyin.{% else %}Okul e-postanızla öğrenci hesabı oluşturun.{% endif %}</p>
+      {% else %}
+      <nav class="role-options" aria-label="Giriş türü">
+        {% for role, details in login_roles.items %}
+        <a href="{% url 'login' %}?rol={{ role }}"{% if selected_role == role %} aria-current="page"{% endif %}>{{ details.0 }}</a>
+        {% endfor %}
+      </nav>
+      <p class="muted">{% if role_details %}{{ role_details.1 }}{% else %}Hesap türünüzü seçebilir veya doğrudan e-posta adresinizle giriş yapabilirsiniz.{% endif %}</p>
+      {% endif %}
       <form method="post">
         {% csrf_token %}
         {{ form.as_p }}
         <button class="primary-action">{{ title }} <span aria-hidden="true">→</span></button>
       </form>
+      {% if not registration and email_flows %}
+      <div class="account-links">
+        <a href="{% url 'password_reset' %}">Şifremi unuttum</a>
+      </div>
+      {% endif %}
     </div>
   </div>
   <aside class="access-visual">

@@ -1,0 +1,21 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<p>Bu işlem seçili odaları kapatacak. Gelecekteki {{ total }} aktif rezervasyon iptal edilecek.</p>
+<table>
+  <thead><tr><th scope="col">Oda</th><th scope="col">Fakülte</th><th scope="col">İptal edilecek rezervasyon</th></tr></thead>
+  <tbody>
+  {% for room in rooms %}
+    <tr><td>{{ room.name }}</td><td>{{ room.faculty }}</td><td>{{ room.future_count }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<form method="post">{% csrf_token %}
+  <input type="hidden" name="action" value="close_rooms">
+  <input type="hidden" name="confirm_close" value="yes">
+  {% for room in rooms %}<input type="hidden" name="_selected_action" value="{{ room.pk }}">{% endfor %}
+  <div class="submit-row">
+    <input type="submit" value="Odaları kapat ve rezervasyonları iptal et">
+    <a href="{% url 'admin:rooms_room_changelist' %}">Vazgeç</a>
+  </div>
+</form>
+{% endblock %}

@@ -1,35 +1,37 @@
 {% extends 'base.html' %}
+{% block title %}Akademisyen paneli · Kampüs Rezervasyon{% endblock %}
 {% block content %}
-<h1>Akademisyen paneli</h1>
-<div class="columns">
-<section class="panel">
-<div class="bar"><h2>Ofis saatleri</h2><a href="{% url 'block_add' %}">Ofis saati ekle</a></div>
-{% for block in blocks %}
-<article class="entry">
-<h3>{{ block.starts_at|date:"d.m.Y" }} · {{ block.starts_at|time:"H:i" }}–{{ block.ends_at|time:"H:i" }}</h3>
-{% if block.starts_at > now %}
-<div class="actions">
-<a href="{% url 'block_edit' block.pk %}">Düzenle</a>
-<form method="post" action="{% url 'block_remove' block.pk %}" data-confirm="Ofis saati kaldırılacak ve ilgili aktif randevular iptal edilecek. Devam edilsin mi?">{% csrf_token %}<button class="quiet">Kaldır</button></form>
-</div>
-{% endif %}
-</article>
-{% empty %}<p>Henüz ofis saatiniz yok.</p>{% endfor %}
-</section>
-<section class="panel"><h2>Randevu talepleri</h2>
-{% for item in records %}
-<article class="entry">
-<h3>{{ item.student.get_full_name|default:item.student.email }}</h3>
-<p>{{ item.starts_at|date:"d.m.Y H:i" }} · <span class="state">{{ item.get_status_display }}</span></p>
-<p>{{ item.topic }}</p>
-{% if item.status == 'pending' %}
-<div class="actions">
-<form method="post" action="{% url 'appointment_decide' item.pk 'approve' %}">{% csrf_token %}<button>Onayla</button></form>
-<form method="post" action="{% url 'appointment_decide' item.pk 'reject' %}">{% csrf_token %}<button class="quiet">Reddet</button></form>
-</div>
-{% endif %}
-</article>
-{% empty %}<p>Henüz randevu talebi yok.</p>{% endfor %}
-</section>
+<header class="screen-heading heading-with-action">
+  <div><h1>Akademisyen paneli</h1><p>Ofis saatlerinizi ve öğrenci taleplerini yönetin.</p></div>
+  <a class="primary-link" href="{% url 'block_add' %}"><span aria-hidden="true">+</span> Ofis saati ekle</a>
+</header>
+<div class="academic-layout">
+  <section class="panel work-panel" aria-labelledby="office-hours">
+    <h2 id="office-hours">Ofis saatleri</h2>
+    {% for block in blocks %}
+    <article class="entry">
+      <h3>{{ block.starts_at|date:"d F Y, l" }}</h3>
+      <p class="muted">{{ block.starts_at|time:"H:i" }}–{{ block.ends_at|time:"H:i" }}</p>
+      {% if block.starts_at > now %}
+      <div class="actions">
+        <a href="{% url 'block_edit' block.pk %}">Düzenle</a>
+        <form method="post" action="{% url 'block_remove' block.pk %}" data-confirm="Ofis saati kaldırılacak ve ilgili aktif randevular iptal edilecek. Devam edilsin mi?">{% csrf_token %}<button class="quiet">Kaldır</button></form>
+      </div>
+      {% endif %}
+    </article>
+    {% empty %}<p class="empty-state">Henüz ofis saatiniz yok.</p>{% endfor %}
+  </section>
+  <div class="work-stack">
+    <section class="panel work-panel pending-panel" aria-labelledby="pending-appointments">
+      <h2 id="pending-appointments">Bekleyen talepler</h2>
+      {% for item in pending %}{% include 'appointment_entry.html' %}
+      {% empty %}<p class="empty-state">Yanıt bekleyen randevu talebi yok.</p>{% endfor %}
+    </section>
+    <section class="panel work-panel" aria-labelledby="appointment-history">
+      <h2 id="appointment-history">Randevu geçmişi</h2>
+      {% for item in history %}{% include 'appointment_entry.html' %}
+      {% empty %}<p class="empty-state">Henüz sonuçlanmış randevu yok.</p>{% endfor %}
+    </section>
+  </div>
 </div>
 {% endblock %}

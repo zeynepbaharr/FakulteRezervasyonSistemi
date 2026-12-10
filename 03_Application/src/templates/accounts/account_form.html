@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · Kampüs Rezervasyon{% endblock %}
+{% block content %}
+<section class="panel auth">
+<h1>{{ title }}</h1>
+{% if description %}<p class="muted">{{ description }}</p>{% endif %}
+{% if validlink == False %}
+<p>Bağlantı geçersiz, kullanılmış veya süresi dolmuş.</p>
+<a href="{% url 'password_reset' %}">Yeni bağlantı isteyin</a>
+{% else %}
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Devam et</button></form>
+{% endif %}
+<p><a href="{% url 'login' %}">Girişe dön</a></p>
+</section>
+{% endblock %}

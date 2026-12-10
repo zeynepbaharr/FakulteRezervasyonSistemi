@@ -19,7 +19,7 @@ class ManagementTests(TestCase):
 
     def room_action(self, action):
         return self.client.post(reverse("admin:rooms_room_changelist"), {
-            "action": action, "_selected_action": self.room.pk,
+            "action": action, "_selected_action": self.room.pk, "confirm_close": "yes",
         })
 
     def booking(self):
@@ -27,6 +27,14 @@ class ManagementTests(TestCase):
 
     def test_room_close_cancels_booking_and_reopening_does_not_restore_it(self):
         item = self.booking()
+        preview = self.client.post(reverse("admin:rooms_room_changelist"), {
+            "action": "close_rooms", "_selected_action": self.room.pk,
+        })
+        self.assertContains(preview, "Gelecekteki 1 aktif rezervasyon iptal edilecek.")
+        self.room.refresh_from_db()
+        item.refresh_from_db()
+        self.assertTrue(self.room.is_open)
+        self.assertEqual(item.status, Reservation.Status.ACTIVE)
         self.assertEqual(self.room_action("close_rooms").status_code, 302)
         self.room.refresh_from_db()
         item.refresh_from_db()
@@ -89,3 +97,22 @@ class ManagementTests(TestCase):
         })
         self.assertEqual(response.status_code, 200)
         self.assertEqual(list(response.context["cl"].result_list), [wanted])
+
+    def test_superuser_can_create_another_administrator(self):
+        response = self.client.post(reverse("admin:accounts_user_add"), {
+            "username": "second-admin", "email": "second-admin@example.test",
+            "first_name": "Örnek", "last_name": "Yönetici", "account_role": User.Role.ADMIN,
+            "password1": "ExamplePass42!", "password2": "ExamplePass42!", "_save": "Kaydet",
+        })
+        self.assertEqual(response.status_code, 302)
+        account = User.objects.get(username="second-admin")
+        self.assertEqual(account.role, User.Role.ADMIN)
+        self.assertTrue(account.is_staff and account.is_superuser)
+
+    def test_student_cannot_create_administrator(self):
+        self.client.force_login(self.student)
+        response = self.client.post(reverse("admin:accounts_user_add"), {
+            "username": "blocked-admin", "account_role": User.Role.ADMIN,
+        })
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(User.objects.filter(username="blocked-admin").exists())

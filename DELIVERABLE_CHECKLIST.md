@@ -111,3 +111,11 @@ Aşağıdaki Aşama 1 planlama belgeleri çalışma klasöründe oluşturulmuşt
 - Beş dakikalık PostgreSQL yük testinde 30 oda ve 1.000 başlangıç rezervasyonu, 20 kullanıcı, 9.254 istek ve sıfır hata ölçüldü. Oda takvimi p95 110 ms ve rezervasyon p95 370 ms.
 - BUG-01 GitHub Issue üzerinden kaydedildi, önce başarısız koşuyla yeniden üretildi, sonra düzeltildi ve yeniden testten geçti. Regresyon ve kalite metrikleri raporları hazır.
 - İki gerçek ekip PR incelemesi, bireysel katkı onayları, işveren değişiklik onayı, beş bağımsız UAT senaryosu ve ders sorumlusu erişimi bekliyor. UAT raporu yürütme formu olarak hazır.
+
+## 8. İşveren SRS v0.1 ile yeniden karşılaştırma
+
+- Tablo 2 kapsamına uymak için e-posta doğrulama ve şifre sıfırlama varsayılan akışta kapatıldı. Bu iki özellik yerel ortam değişkeniyle ayrıca açılabilir.
+- E-01 ortak giriş ekranı korunur, rol kısayolları kullanıcıyı doğru hesap türüne yönlendirir. FR-16 gereği akademisyen hesabı yönetici tarafından açılır.
+- UC-05 gereği oda kapatılmadan önce iptal edilecek ileri tarihli aktif rezervasyonlar sayılır ve onay istenir.
+- Tablo 5 uyarınca BR-06 kotasında henüz başlamamış aktif rezervasyonlar sayılır. Oda kaldırma sırasında devam eden rezervasyon da arşivlemeyi engeller. Bu koruma, devam eden rezervasyonun kesintiye uğramaması için uygulanır.
+- Yeni değişiklikler yereldir. Önceki v1.1 yük ve PostgreSQL kanıtları bu yerel değişiklikleri kapsamaz. Kullanılabilirlik ve bağımsız kabul ölçümleri bekliyor.

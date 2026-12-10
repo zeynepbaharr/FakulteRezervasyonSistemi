@@ -10,7 +10,7 @@ Gereksinim incelemesindeki bulguları işveren ekibiyle görüşün. Kabul edile
 
 ## Bağımsız kabul ve kullanılabilirliği tamamlayın
 
-Ders sorumlusunun eşleştirdiği grubun UAT formundaki beş senaryoyu v1.0 üzerinde çalıştırmasını isteyin. Değerlendirici gerçek sonucu, kanıtı ve kararını kendi adına kaydeder. Beş ilk kullanıcıyla ayrı kullanılabilirlik çalışmasında rezervasyon, iptal ve randevu görevlerini yardımsız verin. Katılımcı kodu, her görevin süresi, hata sayısı ve geri bildirim kaydedilir.
+Ders sorumlusunun eşleştirdiği grubun UAT formundaki beş senaryoyu v1.0 üzerinde çalıştırmasını isteyin. Değerlendirici gerçek sonucu, kanıtı ve kararını kendi adına kaydeder. Beş ilk kullanıcıyla ayrı kullanılabilirlik çalışmasında rezervasyon, iptal ve randevu görevlerini yardımsız verin. Katılımcı kodunu, her görevin süresini, hata sayısını ve geri bildirimi [değerlendirme kaydına](../06_Validation/DEGERLENDIRME_KAYDI.md) yazın.
 
 ## Teslim ve sunum
 

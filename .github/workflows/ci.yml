@@ -36,7 +36,7 @@ jobs:
       - name: Unit, integration and coverage
         working-directory: 03_Application/src
         run: |
-          python -m coverage run --rcfile=../.coveragerc manage.py test apps.rooms apps.appointments --verbosity 2
+          python -m coverage run --rcfile=../.coveragerc manage.py test apps.accounts apps.rooms apps.appointments --verbosity 2
           python -m coverage json --rcfile=../.coveragerc -o coverage.json
           python -m coverage html --rcfile=../.coveragerc -d coverage-html
       - uses: actions/upload-artifact@v4

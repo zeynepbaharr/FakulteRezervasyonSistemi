@@ -42,7 +42,7 @@ def reserve(student_id, room_id, day, hour, duration, kind, people):
     elif kind != "team" or people is None or not 2 <= people <= room.capacity:
         raise ValidationError({"people": "Ekip kişi sayısı 2 ile oda kapasitesi arasında olmalıdır."})
     active_count = Reservation.objects.filter(
-        student=student, status=Reservation.Status.ACTIVE, ends_at__gt=now,
+        student=student, status=Reservation.Status.ACTIVE, starts_at__gt=now,
     ).count()
     if active_count >= 2:
         raise ValidationError("En fazla iki aktif rezervasyonunuz olabilir.")

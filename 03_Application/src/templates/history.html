@@ -1,17 +1,27 @@
 {% extends 'base.html' %}
+{% block title %}Rezervasyonlarım · Kampüs Rezervasyon{% endblock %}
 {% block content %}
-<h1>Rezervasyonlarım</h1>
+<header class="screen-heading"><h1>Rezervasyonlarım</h1></header>
 <div class="records">
 {% for item in records %}
-<article class="panel bar">
-<div><h2>{{ item.room.name }}</h2>
-<p>{{ item.starts_at|date:"d.m.Y H:i" }}–{{ item.ends_at|time:"H:i" }} · {{ item.people }} kişi</p>
-<span class="state">{{ item.get_status_display }}</span></div>
-{% if item.status == 'active' and item.starts_at >= cutoff %}
-<form method="post" action="{% url 'cancel' item.pk %}" data-confirm="Rezervasyonu iptal etmek istiyor musunuz?">{% csrf_token %}<button class="quiet">İptal et</button></form>
-{% endif %}
+<article class="panel record-card">
+  <div class="record-main">
+    <span class="record-date" aria-hidden="true"><strong>{{ item.starts_at|date:"d" }}</strong>{{ item.starts_at|date:"M" }}</span>
+    <div>
+      <h2>{{ item.room.name }}</h2>
+      <p>{{ item.starts_at|date:"d.m.Y H:i" }}–{{ item.ends_at|time:"H:i" }} · {{ item.people }} kişi</p>
+      <p class="record-reference">Rezervasyon no {{ item.pk }}</p>
+    </div>
+  </div>
+  <div class="record-actions">
+    <span class="state state-{{ item.status }}">{{ item.get_status_display }}</span>
+    {% if item.status == 'active' and item.starts_at >= cutoff %}
+    <form method="post" action="{% url 'cancel' item.pk %}" data-confirm="Rezervasyonu iptal etmek istiyor musunuz?">{% csrf_token %}<button class="quiet">İptal et</button></form>
+    {% endif %}
+  </div>
 </article>
-{% empty %}<p class="panel">Henüz rezervasyonunuz yok.</p>{% endfor %}
+{% empty %}
+<div class="empty-state"><h2>Henüz rezervasyonunuz yok.</h2><a href="{% url 'rooms' %}">Çalışma odalarına bakın <span aria-hidden="true">→</span></a></div>
+{% endfor %}
 </div>
 {% endblock %}
-

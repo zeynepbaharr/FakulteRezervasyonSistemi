@@ -1,0 +1,29 @@
+.management-shortcuts { margin-bottom: 1.5rem; }
+.management-shortcuts h2 { margin-bottom: 1rem; }
+.management-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: .75rem;
+}
+.management-grid a {
+  display: grid;
+  gap: .35rem;
+  align-content: start;
+  padding: .9rem 1rem;
+  border: 1px solid var(--hairline-color);
+  border-radius: 10px;
+  background: var(--body-bg);
+}
+.management-grid a:hover { background: var(--darkened-bg); }
+.management-grid a strong { color: var(--link-fg); }
+.management-grid a span { color: var(--body-quiet-color); line-height: 1.45; }
+
+
+body.dashboard #content { max-width: 1180px; margin-inline: auto; }
+body.dashboard #content > h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 500; }
+.management-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); }
+.management-grid a { min-height: 65px; border-radius: 14px; }
+html[data-theme="light"] { --header-bg: #143c2c; --header-branding-color: #fff; --link-fg: #20513c; }
+@media (prefers-color-scheme: light) {
+  html[data-theme="auto"] { --header-bg: #143c2c; --header-branding-color: #fff; --link-fg: #20513c; }
+}

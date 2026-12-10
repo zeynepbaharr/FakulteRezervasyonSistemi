@@ -6,7 +6,7 @@ from django.core.exceptions import ValidationError
 from django.test import SimpleTestCase
 from django.utils import timezone
 
-from apps.accounts.forms import Registration
+from apps.accounts.forms import Registration, StudentProfileForm
 from apps.appointments.forms import AppointmentForm
 from apps.appointments.models import OfficeBlock
 from apps.appointments.services import slots
@@ -16,7 +16,7 @@ from apps.rooms.views import DayForm
 
 class RegistrationRules(SimpleTestCase):
     def form(self, password):
-        form = Registration()
+        form = StudentProfileForm()
         form.cleaned_data = {"password": password}
         return form
 

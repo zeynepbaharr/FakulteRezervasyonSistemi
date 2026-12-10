@@ -24,7 +24,7 @@ Yerel çalışma varsayılan olarak SQLite kullanır. PostgreSQL için `POSTGRES
 
 ```powershell
 $env:DJANGO_DEBUG = '1'
-.\.venv\Scripts\python.exe 03_Application/src/manage.py test apps.rooms apps.appointments
+.\.venv\Scripts\python.exe 03_Application/src/manage.py test apps.accounts apps.rooms apps.appointments
 ```
 
 Eş zamanlı rezervasyon testi yalnızca PostgreSQL üzerinde çalışır. Aynı test komutunu PostgreSQL ayarlarıyla çalıştırabilirsiniz. GitHub Actions iş akışı da testleri PostgreSQL 16 ile çalıştıracak şekilde yapılandırılmıştır.
@@ -69,3 +69,13 @@ Tarayıcı testini tekrar çalıştırmak için geliştirme bağımlılıkların
 - [v1.1 teknik teslim etiketi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/tree/v1.1)
 - [FR-17 dahil 45 testin geçtiği PostgreSQL CI](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48522682304)
 - [Beş dakikalık PostgreSQL yük testi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48521504872)
+
+## E-posta ve yetkili hesaplar
+
+İşveren SRS v0.1 belgesinin Tablo 2 kapsamına göre öğrenci, okul e-postası ve şifreyle doğrudan kayıt olur. E-posta doğrulama ve şifre sıfırlama varsayılan olarak kapalıdır. Bu ek akışları denemek için uygulamayı başlatmadan önce `EMAIL_ACCOUNT_FLOWS=1` ayarlayın. Açıkken öğrenci 24 saatlik doğrulama bağlantısını kullanarak kaydını tamamlar ve giriş ekranı bir saatlik şifre sıfırlama bağlantısı sunar.
+
+İlk yönetici hesabını kurulum sırasında `createsuperuser` ile açın. Ardından yönetim panelinde **Akademisyen ekle** kısayolunu kullanın. Aynı formdaki Hesap türü alanından akademisyen veya yönetici hesabı seçilebilir. Yönetici türünü yalnızca süper kullanıcı oluşturabilir. Akademisyen hesabı için bağlı fakülte seçilir.
+
+Yerel hata ayıklama ortamında e-posta çıktısı Django sunucu konsoluna yazılır. Gerçek gönderim için uygulamayı başlatmadan önce `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS` ve `DEFAULT_FROM_EMAIL` ayarlarını kurumun SMTP bilgileriyle belirleyin. E-posta bağlantıları için kullanıcının erişebildiği ve `DJANGO_ALLOWED_HOSTS` içinde tanımlı sunucu adresini kullanın.
+
+Tüm roller **Hesabım** ekranından ad ve soyadını güncelleyebilir. Şifre değiştirmek için mevcut şifre gerekir. E-posta ve rol bilgileri hesap sayfasında görüntülenir.

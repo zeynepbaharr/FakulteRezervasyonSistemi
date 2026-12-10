@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from django.conf import settings
 from django.contrib.auth import login, logout
 from django.contrib.auth.hashers import make_password
 from django.db import transaction
@@ -7,8 +8,15 @@ from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from .forms import Credentials, Registration
+from .forms import Credentials
 from .models import User
+
+
+LOGIN_ROLES = {
+    User.Role.STUDENT: ("Öğrenci", "Çalışma odası ayırmak veya randevu almak için giriş yapın."),
+    User.Role.ACADEMIC: ("Akademisyen", "Yöneticinizin açtığı hesapla ofis saatlerini ve randevuları yönetin."),
+    User.Role.ADMIN: ("Yönetici", "Yönetici hesabınızla odaları, fakülteleri ve kullanıcıları yönetin."),
+}
 
 
 @transaction.atomic
@@ -27,6 +35,8 @@ def verify_credentials(email, password):
     if user.check_password(password):
         user.failed_attempts = 0
         user.save(update_fields=["failed_attempts", "locked_until"])
+        if not user.email_verified:
+            return None, "Giriş yapmadan önce e-posta adresinizi doğrulayın."
         return user, None
     user.failed_attempts += 1
     if user.failed_attempts >= 5:
@@ -47,15 +57,16 @@ def sign_in(request):
                 return redirect("admin:index")
             return redirect("academic_panel" if user.role == User.Role.ACADEMIC else "rooms")
         form.add_error(None, error)
-    return render(request, "auth.html", {"form": form, "title": "Giriş yap", "registration": False})
-
-
-@require_http_methods(["GET", "POST"])
-def register(request):
-    form = Registration(request.POST if request.method == "POST" else None)
-    if form.is_valid() and form.register():
-        return redirect("login")
-    return render(request, "auth.html", {"form": form, "title": "Öğrenci kaydı", "registration": True})
+    selected_role = request.GET.get("rol", "")
+    return render(request, "auth.html", {
+        "form": form,
+        "title": "Giriş yap",
+        "registration": False,
+        "email_flows": settings.EMAIL_ACCOUNT_FLOWS,
+        "login_roles": LOGIN_ROLES,
+        "selected_role": selected_role,
+        "role_details": LOGIN_ROLES.get(selected_role),
+    })
 
 
 @require_POST

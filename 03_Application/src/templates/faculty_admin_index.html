@@ -1,0 +1,31 @@
+{% extends "admin/index.html" %}
+{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'faculty-admin.css' %}">{% endblock %}
+{% block coltype %}colM{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block content %}
+<section class="management-shortcuts" aria-labelledby="management-start">
+  <h2 id="management-start">Yönetim işlemleri</h2>
+  <div class="management-grid">
+    {% if perms.accounts.add_user %}
+    <a href="{% url 'admin:accounts_user_add' %}"><strong>Akademisyen ekle</strong><span>Fakülte, e-posta ve ilk giriş şifresini belirleyin.</span></a>
+    {% endif %}
+    {% if perms.accounts.change_user %}
+    <a href="{% url 'admin:accounts_user_changelist' %}"><strong>Kullanıcı hesapları</strong><span>Öğrenci ve akademisyen hesaplarını düzenleyin.</span></a>
+    {% endif %}
+    {% if perms.rooms.change_faculty %}
+    <a href="{% url 'admin:rooms_faculty_changelist' %}"><strong>Fakülteler</strong><span>Fakülte kayıtlarını ekleyin veya düzenleyin.</span></a>
+    {% endif %}
+    {% if perms.rooms.change_room %}
+    <a href="{% url 'admin:rooms_room_changelist' %}"><strong>Çalışma odaları</strong><span>Oda kapasitesini düzenleyin, odaları kapatın veya yeniden açın.</span></a>
+    {% endif %}
+    {% if perms.rooms.view_reservation %}
+    <a href="{% url 'admin:rooms_reservation_changelist' %}"><strong>Rezervasyonlar</strong><span>Kayıtları fakülte ve tarihe göre görüntüleyin.</span></a>
+    {% endif %}
+    {% if perms.auth.change_group %}
+    <a href="{% url 'admin:auth_group_changelist' %}"><strong>Yetki grupları</strong><span>Yönetim paneli izin gruplarını düzenleyin.</span></a>
+    {% endif %}
+    <a href="{% url 'profile' %}"><strong>Hesabım</strong><span>Profil bilgilerinizi ve şifrenizi güncelleyin.</span></a>
+  </div>
+</section>
+{% endblock %}

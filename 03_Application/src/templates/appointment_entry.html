@@ -1,0 +1,11 @@
+<article class="entry">
+<h3>{{ item.student.get_full_name|default:item.student.email }}</h3>
+<p>{{ item.starts_at|date:"d.m.Y H:i" }} · <span class="state state-{{ item.status }}">{{ item.get_status_display }}</span></p>
+<p>{{ item.topic }}</p>
+{% if item.status == 'pending' %}
+<div class="actions">
+<form method="post" action="{% url 'appointment_decide' item.pk 'approve' %}">{% csrf_token %}<button>Onayla</button></form>
+<form method="post" action="{% url 'appointment_decide' item.pk 'reject' %}">{% csrf_token %}<button class="quiet">Reddet</button></form>
+</div>
+{% endif %}
+</article>

@@ -3,6 +3,8 @@ from datetime import time, timedelta
 from unittest.mock import patch
 
 from django.conf import settings
+from django.core import mail
+from django.test import override_settings
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -62,13 +64,20 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.page.locator("#id_topic").fill("Ders projesi hakkında görüşme")
         self.page.get_by_role("button", name="Talebi gönder").click()
 
+    @override_settings(EMAIL_ACCOUNT_FLOWS=True)
     def test_system_01_student_registers(self):
         self.open("register")
+        self.page.locator("#id_email").fill(f"new-browser@{settings.STUDENT_EMAIL_DOMAIN}")
+        expect(self.page.locator("#id_password")).to_have_count(0)
+        self.page.get_by_role("button", name="Doğrulama e-postası gönder").click()
+        expect(self.page.get_by_role("heading", name="E-posta adresinizi kontrol edin")).to_be_visible()
+        link = next(line for line in mail.outbox[-1].body.splitlines() if line.startswith("http"))
+        self.page.goto(link)
         self.page.locator("#id_first_name").fill("Örnek")
         self.page.locator("#id_last_name").fill("Öğrenci")
-        self.page.locator("#id_email").fill(f"new-browser@{settings.STUDENT_EMAIL_DOMAIN}")
         self.page.locator("#id_password").fill(PASSWORD)
-        self.page.get_by_role("button", name="Öğrenci kaydı").click()
+        self.page.locator("#id_confirm_password").fill(PASSWORD)
+        self.page.get_by_role("button", name="Devam et").click()
         expect(self.page.get_by_role("heading", name="Hoş geldiniz")).to_be_visible()
 
     def test_system_02_student_login_and_logout(self):
@@ -116,3 +125,31 @@ class CampusBrowserTests(StaticLiveServerTestCase):
         self.page.get_by_role("button", name="Onayla").click()
         expect(self.page.get_by_text("Onaylandı", exact=True)).to_be_visible()
 
+
+    def test_calendar_selection_copies_date_and_hour(self):
+        self.login(self.student)
+        self.open("schedule", self.room.pk)
+        self.page.locator("#calendar_day").fill(self.tomorrow.isoformat())
+        self.page.get_by_role("button", name="Göster", exact=True).click()
+        self.page.locator("#id_day").fill(timezone.localdate().isoformat())
+        self.page.get_by_role("button", name="10:00 saatini seç").click()
+        expect(self.page.locator("#id_day")).to_have_value(self.tomorrow.isoformat())
+        expect(self.page.locator("#id_hour")).to_have_value("10")
+
+
+    def test_profile_and_password_change_on_mobile(self):
+        self.page.set_viewport_size({"width": 390, "height": 844})
+        self.login(self.student)
+        self.page.get_by_role("button", name="Menü", exact=True).click()
+        self.page.get_by_role("link", name="Hesabım").click()
+        expect(self.page.get_by_role("heading", name="Hesabım")).to_be_visible()
+        self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        self.page.locator("#id_first_name").fill("Deneme")
+        self.page.get_by_role("button", name="Bilgileri kaydet").click()
+        expect(self.page.get_by_text("Profil bilgileriniz güncellendi.")).to_be_visible()
+        self.page.locator("#id_old_password").fill(PASSWORD)
+        self.page.locator("#id_new_password1").fill("NewSynthetic42")
+        self.page.locator("#id_new_password2").fill("NewSynthetic42")
+        self.page.get_by_role("button", name="Şifreyi güncelle").click()
+        expect(self.page.get_by_text("Şifreniz güncellendi.")).to_be_visible()
+        expect(self.page.get_by_role("heading", name="Hesabım")).to_be_visible()

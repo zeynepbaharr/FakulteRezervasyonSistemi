@@ -1,17 +1,28 @@
 {% extends 'base.html' %}
+{% block title %}Randevularım · Kampüs Rezervasyon{% endblock %}
 {% block content %}
-<h1>Randevularım</h1>
+<header class="screen-heading"><h1>Randevularım</h1></header>
 <div class="records">
 {% for item in records %}
-<article class="panel bar">
-<div><h2>{{ item.block.academic.get_full_name|default:item.block.academic.email }}</h2>
-<p>{{ item.starts_at|date:"d.m.Y H:i" }}</p>
-<p>{{ item.topic }}</p><span class="state">{{ item.get_status_display }}</span></div>
-{% if item.starts_at >= cutoff %}
-{% if item.status == 'pending' or item.status == 'approved' %}
-<form method="post" action="{% url 'appointment_cancel' item.pk %}" data-confirm="Randevuyu iptal etmek istiyor musunuz?">{% csrf_token %}<button class="quiet">İptal et</button></form>
-{% endif %}{% endif %}
+<article class="panel record-card">
+  <div class="record-main">
+    <span class="record-date" aria-hidden="true"><strong>{{ item.starts_at|date:"d" }}</strong>{{ item.starts_at|date:"M" }}</span>
+    <div>
+      <h2>{{ item.block.academic.get_full_name|default:item.block.academic.email }}</h2>
+      <p>{{ item.starts_at|date:"d.m.Y H:i" }}</p>
+      <p class="record-topic">{{ item.topic }}</p>
+    </div>
+  </div>
+  <div class="record-actions">
+    <span class="state state-{{ item.status }}">{{ item.get_status_display }}</span>
+    {% if item.starts_at >= cutoff %}
+    {% if item.status == 'pending' or item.status == 'approved' %}
+    <form method="post" action="{% url 'appointment_cancel' item.pk %}" data-confirm="Randevuyu iptal etmek istiyor musunuz?">{% csrf_token %}<button class="quiet">İptal et</button></form>
+    {% endif %}{% endif %}
+  </div>
 </article>
-{% empty %}<p class="panel">Henüz randevunuz yok.</p>{% endfor %}
+{% empty %}
+<div class="empty-state"><h2>Henüz randevunuz yok.</h2><a href="{% url 'academics' %}">Akademisyenleri görüntüleyin <span aria-hidden="true">→</span></a></div>
+{% endfor %}
 </div>
 {% endblock %}
