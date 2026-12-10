@@ -138,3 +138,17 @@ Yukarıdaki tarihli bölümler geçmiş kayıttır. Güncel teknik kanıt `f1cec
 - [ ] Yeni branch için uzak CI çalıştırılmadı; push/merge yapılmadı; ders sorumlusu erişimi bu oturumda doğrulanmadı.
 
 Bu oturumda teknik çalışma tamamlandı; tüm ders teslimlerinin insan bağımlılıkları nedeniyle yüzde yüz tamamlandığı iddia edilmez. Mevcut teknik v1.0/v1.1 etiketleri değiştirilmedi.
+
+## 9. Kontrollü entegrasyon eki — 10 Aralık 2026
+
+Önceki bölüm sonuçları kendi revizyonlarının tarihli kayıtlarıdır. Entegrasyonun güncel teslim karşılıkları [inceleme](08_Final_Assessment/INTEGRATION_REVIEW.md), [test raporu](05_Dynamic_Testing/INTEGRATION_TEST_REPORT.md), [RTM eki](02_Test_Planning/Integration_Traceability.json) ve [yeni kanıtlardır](05_Dynamic_Testing/Evidence/Integration/).
+
+- [x] Yerel yedek; dört commit, main, güvenlik/servis/veri kısıtları, CI ve 142 mevcut test adı korundu.
+- [x] Ortak değişen 26 dosyanın ayrı karar kaydı; kaynak arayüz, üç rolün Hesabım/profil/şifre değiştirmesi entegre edildi.
+- [x] Temiz kurulum ve üç eski şema geçişi, veri koruma ve geçersiz eski e-posta çakışması SQLite/PostgreSQL'de doğrulandı.
+- [x] Kota/doluluk ayrımı ve tam başlangıç/bitiş sınırları; 11 PostgreSQL yarışı, yetki ve güvenlik regresyonu geçti.
+- [x] 158 senaryo: PostgreSQL 155 Pass/3 kapsam Skip, SQLite 144 Pass/14 Skip. Chrome/Firefox 17'şer Pass.
+- [x] 30 oda/1000 başlangıç rezervasyonu/20 kullanıcı, 309,81 saniye, 9.963 istek/0 hata; p95 sınırları sağlandı. Kalıcılık, kapsam eşiği ve statik kontroller geçti.
+- [x] E-posta doğrulama/reset alınmadı; panelden süper kullanıcı açma kapalı, bu özelliklerin 3 testi gerekçeli Skip olarak korundu.
+- [ ] Onaylı v1.0, işveren kararları, panelden ek yönetici kapsam kararı, gerçek NFR-04/BG-02, bağımsız UAT ve insan PR incelemeleri bekler.
+- [ ] Push/uzak CI yapılmadı. Boş [insan yürütme formu](06_Validation/DEGERLENDIRME_KAYDI.md) kaynak daldan alındı; sonuç doldurulmadı.

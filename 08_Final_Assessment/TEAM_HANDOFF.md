@@ -19,3 +19,9 @@ Ders sorumlusunun GitHub kullanıcı adı öğrenildiğinde özel depoya erişim
 ## 10 Aralık iyileştirme teslimi
 
 `dilara/proje-iyilestirme` branch'inde `fdcc238`, `f93d0c0`, `f1cec70` kod ve test commitleri hazırdır. [Güncel değerlendirmeyi](IMPROVEMENT_ASSESSMENT.md), yeni XLSX sayfalarını ve `Usability_Test_Plan.pdf` formunu inceleyin. Kod ve belgeler AI desteklidir; commit yazarı bilgisi insan PR incelemesi sayılmaz. Push/merge ve uzak CI bu oturumda yapılmadı. Gereksinim belirsizlikleri işverenle, kullanılabilirlik beş gerçek katılımcıyla, UAT bağımsız grupla tamamlanmalıdır.
+
+## Kontrollü entegrasyon — 10 Aralık 2026
+
+Dört Dilara commiti korunarak `987ea96` kaynağından uygun geliştirmeler entegre edildi; çalışma `dilara/proje-iyilestirme` üzerindedir. Kaynak dalın tamamı merge edilmedi. [26 dosya/karar incelemesini](INTEGRATION_REVIEW.md), [güncel test raporunu](../05_Dynamic_Testing/INTEGRATION_TEST_REPORT.md) ve [RTM ekini](../02_Test_Planning/Integration_Traceability.json) kullanın. Önceki PDF/XLSX ve önceki bölümdeki test sayıları önceki revizyonun kayıtlarıdır.
+
+Zeynep dalındaki [bağımsız kabul ve kullanılabilirlik kayıt formu](../06_Validation/DEGERLENDIRME_KAYDI.md) boş olarak korundu. İnsan yürütmesinde eski v1.0 yerine gerçekten test edilen entegrasyon commitini/sürümünü forma yazın. NFR-04/BG-02, işveren v1.0, karşılıklı PR incelemeleri ve insan katkı beyanları hâlâ bekler. Panelden tam yetkili yönetici açılması kapsam onayı olmadan etkinleştirilmedi. Kota/doluluk ayrımı Tablo 5/BR-06 yorumu olarak açıklandı. Push/merge onayı verilmedi; main değiştirilmedi.

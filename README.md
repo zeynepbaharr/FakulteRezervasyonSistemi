@@ -2,7 +2,22 @@
 
 Django tabanlı Türkçe web uygulaması. Öğrenciler oda rezervasyonu ve akademisyen randevusu oluşturur; akademisyenler ofis saatlerini ve talepleri yönetir; yöneticiler fakülteleri, odaları, hesapları ve rezervasyonları yönetir. Mevcut Django Templates, Django Admin ve SQLite/PostgreSQL mimarisi korunmuştur.
 
-## Güncel doğrulama
+## Güncel kontrollü entegrasyon — 10 Aralık 2026
+
+`dilara/proje-iyilestirme` üzerinde Zeynep'in `987ea96` commitinden uygun arayüz ve Hesabım geliştirmeleri seçilerek alındı. Uygulama kodu `c961602`; önceki dört Dilara commiti, servis güvenliği, veritabanı kısıtları ve CI korundu. Kaynak dalın tamamı Git merge ile alınmadı.
+
+- PostgreSQL: **158 senaryo, 155 Pass / 3 kapsam Skip / 0 Fail**. SQLite: **144 Pass / 14 Skip** (11 PostgreSQL yarışı ve aynı 3 kapsam senaryosu).
+- Chrome ve Firefox: **17'şer Pass**, üç rol, E-01–E-07 ve Hesabım; 1366×768 / 390×768.
+- Kapsam: **808/839 satır (%96,31)**, **140/160 dal (%87,50)**. Ruff ve üretim Bandit bulgusu yok. Temiz kurulum ve ortak/Dilara/Zeynep şemalarından veri koruyan geçiş testleri geçti.
+- NFR-01: 30 oda / 1.000 başlangıç rezervasyonu / 20 kullanıcı, hazır kullanıcılar sonrası **309,81 saniye**, **9.963 istek / 0 hata**; takvim p95 **190 ms**, rezervasyon p95 **560 ms**, toplam p95 **470 ms**.
+- Hesabım: yalnızca kendi ad/soyadı ve mevcut şifreyle parola değiştirme. Mevcut oturum korunur, diğer oturumlar geçersizleşir. Girişte rol seçimi yetki vermez.
+- E-posta doğrulama, şifre sıfırlama ve panelden tam yetkili yönetici oluşturma etkin değil. Üç Skip bu kapsam kararlarını açıkça kaydeder; başarı sayılmaz. NFR-04 ve bağımsız insan kabulü bekler.
+
+[26 dosyanın incelemesi ve migration kararları](08_Final_Assessment/INTEGRATION_REVIEW.md), [gerçek sonuç raporu](05_Dynamic_Testing/INTEGRATION_TEST_REPORT.md), [güncel RTM eki](02_Test_Planning/Integration_Traceability.json), [ham kanıtlar](05_Dynamic_Testing/Evidence/Integration/) ve [kapsam HTML](05_Dynamic_Testing/Coverage_Report/integration-html/index.html).
+
+Yerel yedek: `backup/dilara-proje-iyilestirme-pre-entegrasyon-20261210-e1f79a5`. Main ve uzak dallar değiştirilmedi; push yapılmadı. Mevcut veritabanına geçmeden önce ayrı veri yedeği alın ve `migrate --plan` inceleyin. Yeni Accounts merge migration'ı iki geçmişi bağlar; kullanılmayan `email_verified` sütunu yalnızca tarihsel veriyi korur, doğrulama akışı sağlamaz. Hatalı eski verilerde kısıt hatası otomatik kayıt silerek aşılmaz.
+
+## Önceki iyileştirme doğrulaması — tarihli kayıt
 
 10 Aralık 2026, `dilara/proje-iyilestirme`, kod ve test kanıtı `f1cec70`:
 
@@ -59,7 +74,7 @@ export DJANGO_DEBUG=1
 .venv/bin/python 03_Application/src/manage.py makemigrations --check --dry-run
 ```
 
-Aynı testler PostgreSQL bağlantı değişkenleriyle çalıştırıldığında 10 yarış testi de yürütülür. Django yalnızca `test_` önekli geçici test veritabanını oluşturup kaldırır; geliştirme verisi değişmez.
+Aynı testler PostgreSQL bağlantı değişkenleriyle çalıştırıldığında 11 yarış testi de yürütülür. Üç kapsam dışı senaryo gerekçeleriyle Skip kalır. Django yalnızca `test_` önekli geçici test veritabanını oluşturup kaldırır; geliştirme verisi değişmez.
 
 Tarayıcılar:
 
@@ -85,22 +100,22 @@ Yük testi için ayrıca `requirements-performance.txt` yükleyin ve **boş, ayr
 
 ```bash
 .venv/bin/python -m pip install -r 03_Application/requirements-performance.txt
-.venv/bin/python 03_Application/tests/performance/run_local.py
+PERFORMANCE_EVIDENCE_DIR="$PWD/05_Dynamic_Testing/Evidence/Integration/Performance-New" .venv/bin/python 03_Application/tests/performance/run_local.py
 ```
 
-Araç 30 oda ve 1.000 geçmiş rezervasyon ekler; 20 sentetik kullanıcıyla 310 saniyelik ölçüm yapar, yerel test sunucusunu sonlandırır. Boş olmayan veya uygun önekli olmayan veritabanına yazmayı reddeder. Kanıtları yeniden çalıştırmadan önce arşivleyin; varsayılan çıktı `05_Dynamic_Testing/Evidence/Improvement/Performance/` dizinidir. Hazır kullanıcılar sonrası en az 300 saniye ve p95 ≤ 2000 ms otomatik denetlenir. Bu oturumdaki eksik süreli ilk koşu `Performance-Incomplete/` altında korunmuştur.
+Araç 30 oda ve 1.000 geçmiş rezervasyon ekler; 20 sentetik kullanıcıyla 310 saniyelik ölçüm yapar, yerel test sunucusunu sonlandırır. Boş olmayan veya uygun önekli olmayan veritabanına yazmayı reddeder. Araç dolu kanıt dizinine yazmayı reddeder. Her yeni koşuda boş bir `PERFORMANCE_EVIDENCE_DIR` seçin; varsayılan çıktı `05_Dynamic_Testing/Evidence/Improvement/Performance/` dizinidir. Hazır kullanıcılar sonrası en az 300 saniye ve p95 ≤ 2000 ms otomatik denetlenir. Bu oturumdaki eksik süreli ilk koşu `Performance-Incomplete/` altında korunmuştur.
 
 ## Gereksinim sürümü ve açık kararlar
 
 Onaylı SRS v1.0 bulunamadı; [özgün DOCX](Fakülte%20Çalışma%20Odası%20ve%20Akademisyen%20Randevu%20Sistem%20Gereksinimleri.docx) ve [SRS v0.1](01_Requirements/SRS_v0.1.pdf) esas alındı. Eski gereksinim dosyaları değiştirilmedi. [Belirsizlik analizi](REQUIREMENTS_GAP_ANALYSIS.md) ve [teknik inceleme](04_Static_Verification/Improvement_Review.pdf) işveren onayı bekleyen kararları içerir.
 
-Mevcut davranışlar: başlamış ama bitmemiş oda rezervasyonu iki aktif rezervasyon kotasına dahildir; oda kapatılırken yalnızca gelecekte başlayacak aktif rezervasyonlar iptal edilir. Randevulu dilimi kaldıran blok düzenlemesi reddedilir; başlamış blok değiştirilemez. Gelecekteki blok kaldırıldığında bekleyen/onaylı randevular iptal edilir. Geçmiş rezervasyonlu oda arşivlenir. Pasif hesapların kayıtları korunur, yeni işlem ve mevcut oturum erişimi engellenir. Başlangıç/bitiş sınırlarında sunucunun Türkiye saati kullanılır. Durumlar listeler okunurken ve ilgili servislerde ihtiyaç oldukça senkronize edilir; arka plan zamanlayıcı çalıştırıldığı iddia edilmez.
+Mevcut davranışlar: iki rezervasyonluk kota yalnızca henüz başlamamış Aktif kayıtları sayar (`starts_at > now`); başlamış ama bitmemiş kayıt kotadan çıkar, bitene kadar odayı dolu tutar ve arşivlemeyi engeller; oda kapatılırken yalnızca gelecekte başlayacak aktif rezervasyonlar iptal edilir. Randevulu dilimi kaldıran blok düzenlemesi reddedilir; başlamış blok değiştirilemez. Gelecekteki blok kaldırıldığında bekleyen/onaylı randevular iptal edilir. Geçmiş rezervasyonlu oda arşivlenir. Pasif hesapların kayıtları korunur, yeni işlem ve mevcut oturum erişimi engellenir. Başlangıç/bitiş sınırlarında sunucunun Türkiye saati kullanılır. Durumlar listeler okunurken ve ilgili servislerde ihtiyaç oldukça senkronize edilir; arka plan zamanlayıcı çalıştırıldığı iddia edilmez.
 
 NFR-04/BG-02 için [beş katılımcılı plan ve boş kayıt formu](06_Validation/Usability_Test_Plan.pdf) hazırdır. Bağımsız UAT, işveren onayı, karşılıklı insan PR incelemeleri ve bireysel katkı beyanları bekler. [Ekip görev dağılımı](TEAM_TASK_DISTRIBUTION.md) korunmuştur; AI katkısı [AI_USAGE_LOG.md](AI_USAGE_LOG.md) içinde açıklanır.
 
 ## Teslim ve geçmiş
 
-Önceki raporların ve XLSX tabloların özgün kopyaları ilgili klasörün `Archive/v1.1/` dizinindedir. Güncel teslim kararı [V&V özeti](08_Final_Assessment/VV_Summary_Report.pdf), [kalite metrikleri](08_Final_Assessment/Quality_Metrics_Report.pdf) ve [teslim kontrol listesi](DELIVERABLE_CHECKLIST.md) üzerinden değerlendirilmelidir. Kök analiz/yol haritasının tarihli bölümleri geçmiş kayıttır.
+Önceki raporların ve XLSX tabloların özgün kopyaları ilgili klasörün `Archive/v1.1/` dizinindedir. Bu entegrasyonun güncel teknik kararı yukarıdaki inceleme/test/RTM eklerindedir. Aşağıdaki PDF/XLSX dosyaları önceki revizyonun tarihli kanıtlarıdır ve korunmuştur. Önceki teslim kararı [V&V özeti](08_Final_Assessment/VV_Summary_Report.pdf), [kalite metrikleri](08_Final_Assessment/Quality_Metrics_Report.pdf) ve [teslim kontrol listesi](DELIVERABLE_CHECKLIST.md) üzerinden değerlendirilmelidir. Kök analiz/yol haritasının tarihli bölümleri geçmiş kayıttır.
 
 - [Proje deposu](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi)
 - [v1.0 teknik başlangıç etiketi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/tree/v1.0) (`61ced3e`)

@@ -69,3 +69,9 @@ Onaylı v1.0 hâlâ bulunmadı; yukarıdaki bulgular işveren onayı anlamına g
 **GAP-16 — Geçmiş randevusu olan blok düzenleme:** Canlı randevunun dilimini kaldıran değişiklik engellenir. Terminal geçmiş kayıtlar kendi başlangıç zamanı ve durumunu korur; geçmişi olan gelecekteki bir bloğun yeniden düzenlenmesi için ayrı ürün kararı tanımlı değildir. Tarihçe silinmedi; blok politikası işveren incelemesine bırakıldı.
 
 **GAP-17 — Ortak barındırma güvenliği:** NFR-03 uygulama rol/sahiplik sınırlarını tanımlar. Yerel HTTP çalışması doğrulandı; gerçek HTTPS alanı, sunucu barındırması ve dağıtım onayı bu teslimde verilmemiştir. Ortama bağlı güvenli çerez seçeneği eklenmiştir; üretim dağıtımı veya üretim verisine müdahale yapılmadı.
+
+## 6. Kontrollü entegrasyon eki — 10 Aralık 2026
+
+**GAP-01 uygulama yorumu güncellendi:** Önceki tablodaki “devam eden kaydı kotaya dahil etme” önerisi tarihsel öneridir. Kullanıcının kontrollü entegrasyon talebi doğrultusunda Tablo 5'teki “henüz başlamamış” tanımı BR-06 kotasına uygulanır: `status=active AND starts_at > server_now`. Tam başlangıç anında kota düşer; oda bitene kadar doludur, devam eden kayıt arşivlemeyi engeller. Kapatma gelecekteki kayıtları iptal eder, başlamış kayıtları korur. Başlangıç ±1 mikrosaniye, bitiş sınırı, oda çakışması ve üçüncü gelecek rezervasyon testleri gerçek sonuçlarıyla [entegrasyon raporundadır](05_Dynamic_Testing/INTEGRATION_TEST_REPORT.md). Bu teknik yorum işveren v1.0 onayı sayılmaz; özgün DOCX ve eski kayıtlar değişmedi.
+
+**GAP-18 — Panelden tam yetkili yönetici oluşturma:** Zeynep dalındaki özellik FR-16'nın akademisyen hesabı kapsamını aşar. Rol seçimiyle süper kullanıcı yaratma panelde etkinleştirilmedi; sahte POST reddedilir. İlk yönetici mevcut CLI yoluyla oluşturulur. Ek panel özelliği için işveren kapsam/rol kararı bekler. E-posta doğrulama ve şifre sıfırlama işverenin açık kapsam dışı maddeleridir; etkinleştirilmedi.
