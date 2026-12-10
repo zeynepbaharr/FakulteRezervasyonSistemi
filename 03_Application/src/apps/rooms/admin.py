@@ -124,3 +124,21 @@ admin.site.site_title = "Kampüs Yönetimi"
 admin.site.index_title = "Fakülte, oda ve hesap yönetimi"
 admin.site.site_url = None
 admin.site.index_template = "faculty_admin_index.html"
+
+# Index-only aggregates; application ownership and Django permission checks remain in place.
+_original_index = admin.site.index
+
+def management_index(request, extra_context=None):
+    from django.db.models import Count
+    from apps.accounts.models import User
+    context = dict(extra_context or {})
+    if request.user.can_manage and request.user.has_perm('accounts.view_user') and request.user.has_perm('rooms.view_room'):
+        context['dashboard'] = {
+            'faculty': Faculty.objects.count(),
+            'rooms': Room.objects.filter(archived=False).aggregate(total=Count('id'), opened=Count('id',filter=Q(is_open=True)), closed=Count('id',filter=Q(is_open=False))),
+            'users': User.objects.aggregate(students=Count('id',filter=Q(role='student')), academics=Count('id',filter=Q(role='academic')), active=Count('id',filter=Q(is_active=True)), inactive=Count('id',filter=Q(is_active=False)), verified=Count('id',filter=Q(role='student',email_verified=True)), waiting=Count('id',filter=Q(role='student',email_verified=False))),
+            'today': Reservation.objects.filter(starts_at__date=timezone.localdate()).count(),
+        }
+    return _original_index(request, context)
+
+admin.site.index = management_index

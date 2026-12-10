@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% block title %}Akademisyen paneli · Kampüs Rezervasyon{% endblock %}
+{% block title %}Akademisyen paneli · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block content %}
 <header class="screen-heading heading-with-action">
   <div><h1>Akademisyen paneli</h1><p>Ofis saatlerinizi ve öğrenci taleplerini yönetin.</p></div>
   <a class="primary-link" href="{% url 'block_add' %}"><span aria-hidden="true">+</span> Ofis saati ekle</a>
 </header>
-<div class="academic-layout">
+<section class="quick-summary"><details><summary>Bugünkü onaylı görüşmeler</summary>{% for item in today_records %}<p>{{ item.starts_at|time:"H:i" }} · {{ item.student.get_full_name|default:item.student.email }}</p>{% empty %}<p>Bugün onaylı görüşme yok.</p>{% endfor %}</details><details><summary>Yaklaşan onaylı görüşmeler</summary>{% for item in upcoming_records %}<p>{{ item.starts_at|date:"d.m.Y H:i" }} · {{ item.student.get_full_name|default:item.student.email }}</p>{% empty %}<p>Yaklaşan onaylı görüşme yok.</p>{% endfor %}</details></section><div class="academic-layout">
   <section class="panel work-panel" aria-labelledby="office-hours">
     <h2 id="office-hours">Ofis saatleri</h2>
     {% for block in blocks %}

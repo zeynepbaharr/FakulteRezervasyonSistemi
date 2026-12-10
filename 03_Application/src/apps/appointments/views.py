@@ -3,6 +3,7 @@ from datetime import timedelta
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db.models import Q
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -25,11 +26,26 @@ def check_academic(user):
 def academics(request):
     check_student(request.user)
     people = User.objects.filter(role=User.Role.ACADEMIC, is_active=True).select_related("faculty")
+    people=people.filter(Q(first_name__icontains=request.GET.get("q", "")[:100]) | Q(last_name__icontains=request.GET.get("q", "")[:100]))
     faculty = request.GET.get("faculty", "")
     if faculty.isdecimal() and len(faculty) <= 18:
         people = people.filter(faculty_id=int(faculty))
+    now=timezone.now()
+    people=list(people.order_by("last_name","first_name"))
+    identifiers=[person.pk for person in people]
+    blocks=OfficeBlock.objects.filter(academic_id__in=identifiers,removed=False,ends_at__gt=now)
+    busy=set(Appointment.objects.filter(block__in=blocks,status__in=services.LIVE).values_list("block_id","starts_at"))
+    nearest={}
+    for block in blocks:
+        for start in services.slots(block):
+            if start>now and (block.pk,start) not in busy:
+                nearest[block.academic_id]=min(nearest.get(block.academic_id,start),start)
+    for person in people:
+        person.next_available=nearest.get(person.pk)
+    if request.GET.get("available")=="1":
+        people=[person for person in people if person.next_available]
     return render(request, "academics.html", {
-        "people": people.order_by("last_name", "first_name"),
+        "people": people,
         "faculties": Faculty.objects.order_by("name"), "selected": faculty,
     })
 
@@ -81,9 +97,15 @@ def history(request):
     records = Appointment.objects.filter(student=request.user)
     now = timezone.now()
     services.sync_status(records, now)
+    if request.GET.get("status") in Appointment.Status.values:
+        records=records.filter(status=request.GET["status"])
+    if request.GET.get("period")=="upcoming":
+        records=records.filter(starts_at__gt=now)
+    elif request.GET.get("period")=="past":
+        records=records.filter(starts_at__lte=now)
     return render(request, "appointment_history.html", {
         "records": records.select_related("block__academic").order_by("-starts_at"),
-        "cutoff": now + timedelta(hours=1),
+        "cutoff": now + timedelta(hours=1), "status_choices":Appointment.Status.choices,
     })
 
 
@@ -110,6 +132,8 @@ def panel(request):
     services.sync_status(records, now)
     return render(request, "academic_panel.html", {
         "records": records.select_related("student"),
+        "today_records":records.filter(status="approved",starts_at__date=timezone.localdate()).select_related("student").order_by("starts_at"),
+        "upcoming_records":records.filter(status="approved",starts_at__gt=now).select_related("student").order_by("starts_at")[:10],
         "pending": records.filter(status=Appointment.Status.PENDING).select_related("student"),
         "history": records.exclude(status=Appointment.Status.PENDING).select_related("student").order_by("-starts_at"),
         "blocks": OfficeBlock.objects.filter(academic=request.user, removed=False),

@@ -5,5 +5,7 @@
     <option value="{{ faculty.pk }}"{% if selected == faculty.pk|stringformat:"s" %} selected{% endif %}>{{ faculty.name }}</option>
     {% endfor %}
   </select></p>
+  <p><label for="academic-search">Ad veya soyad</label><input id="academic-search" name="q" value="{{ request.GET.q }}" maxlength="100"></p>
+  <p><label for="academic-available"><input id="academic-available" type="checkbox" name="available" value="1" {% if request.GET.available %}checked{% endif %}> Yalnızca müsait akademisyenler</label></p>
   <button>Göster</button>
 </form>

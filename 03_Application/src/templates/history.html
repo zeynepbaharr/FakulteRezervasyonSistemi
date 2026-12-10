@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
-{% block title %}Rezervasyonlarım · Kampüs Rezervasyon{% endblock %}
+{% block title %}Rezervasyonlarım · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block content %}
 <header class="screen-heading"><h1>Rezervasyonlarım</h1><p>Başlangıca en az 60 dakika kala aktif rezervasyonunuzu iptal edebilirsiniz.</p></header>
-<div class="records">
+{% include 'record_filter.html' %}<div class="records">
 {% for item in records %}
 <article class="panel record-card">
   <div class="record-main">
@@ -17,7 +17,7 @@
     <span class="state state-{{ item.status }}">{{ item.get_status_display }}</span>
     {% if item.status == 'active' and item.starts_at < cutoff %}<span class="helptext">İptal süresi doldu.</span>{% endif %}
     {% if item.status == 'active' and item.starts_at >= cutoff %}
-    <form method="post" action="{% url 'cancel' item.pk %}" data-confirm="Rezervasyonu iptal etmek istiyor musunuz?">{% csrf_token %}<button class="quiet">İptal et</button></form>
+    <form method="post" action="{% url 'cancel' item.pk %}" data-confirm="{{ item.room.name }} · {{ item.starts_at|date:'d.m.Y H:i' }} rezervasyonunu iptal etmek istiyor musunuz?">{% csrf_token %}<button class="quiet">İptal et</button></form>
     {% endif %}
   </div>
 </article>

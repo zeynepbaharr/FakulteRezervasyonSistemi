@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{% if office_block %}Ofis saatini düzenle{% else %}Ofis saati ekle{% endif %} · Kampüs Rezervasyon{% endblock %}
+{% block title %}{% if office_block %}Ofis saatini düzenle{% else %}Ofis saati ekle{% endif %} · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block content %}
 <div class="task-page">
   <header class="screen-heading">
@@ -8,7 +8,7 @@
     <p>08.00–18.00 arasında en fazla dört saat seçin. Öğrencilere 20 dakikalık dilimler açılır.</p>
   </header>
   <section class="panel work-panel booking-form">
-    <form method="post">{% csrf_token %}{{ form.as_p }}<button>Kaydet</button></form>
+    <p>Mevcut randevu dilimlerini kaldıran düzenlemeler reddedilir. Blok kaldırıldığında ilgili bekleyen ve onaylı randevular iptal edilir.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Kaydet</button></form>
   </section>
 </div>
 {% endblock %}

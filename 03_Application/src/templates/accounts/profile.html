@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}Hesabım · Kampüs Rezervasyon{% endblock %}
+{% block title %}Hesabım · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block page_styles %}<link rel="stylesheet" href="{% static 'profile.css' %}">{% endblock %}
 {% block content %}
 <div class="account-page">
@@ -21,7 +21,7 @@
           <dd>{% if user.can_manage %}Yönetici{% else %}{{ user.get_role_display }}{% endif %}</dd>
         </dl>
       </div>
-      <dl class="account-meta">
+      <dl class="account-meta">{% if user.role == "student" %}<div><dt>E-posta durumu</dt><dd>{% if user.email_verified %}Doğrulandı{% else %}Doğrulama bekliyor{% endif %}</dd></div>{% endif %}
         <div><dt>E-posta</dt><dd>{{ user.email }}</dd></div>
         {% if user.faculty %}<div><dt>Fakülte</dt><dd>{{ user.faculty }}</dd></div>{% endif %}
       </dl>

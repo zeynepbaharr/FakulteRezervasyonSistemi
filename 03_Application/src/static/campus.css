@@ -242,3 +242,32 @@ button:disabled { cursor: not-allowed; opacity: .65; }
   .role-options { grid-template-columns: 1fr 1.3fr 1fr; gap: .25rem; }
   .role-options a { padding-inline: .2rem; font-size: .8rem; }
 }
+
+/* Source: official institutional JPG sampled colors, evidence/Stage3/official-colors.json.
+   Text shades below are accessibility adaptations, not official logo specifications. */
+:root { --green:#2655a5; --deep:#1c407d; --wash:#edf2fb; --canvas:#f6f8fb; --paper:#fff; --ink:#172638; --muted:#4b5f75; --line:#d3deeb; }
+button:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid #2655a5; outline-offset:3px; }
+.password-toggle { margin-top:.4rem; background:transparent; color:var(--deep); border:1px solid var(--line); padding:.4rem .7rem; }
+.quick-summary { display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0; }
+.quick-summary > * { flex:1 1 200px; padding:1rem; border:1px solid var(--line); border-radius:12px; background:var(--paper); }
+@media(min-width:1100px) { body:has(#main-navigation) .top { position:fixed; inset:0 auto 0 0; width:245px; z-index:5; }
+body:has(#main-navigation) .top .bar { flex-direction:column; align-items:stretch; }
+body:has(#main-navigation) .top .wrap { width:calc(100% - 2rem); }
+body:has(#main-navigation) nav { flex-direction:column; align-items:stretch; margin-top:2rem; }
+body:has(#main-navigation) main.wrap, body:has(#main-navigation) footer.wrap { margin-left:275px; width:calc(100% - 305px); }
+body:has(#main-navigation) .brand { font-size:1rem; }
+}
+
+.selected-slot { outline:3px solid var(--green); outline-offset:2px; }
+.selected-slot::after { content:"Seçildi"; font-size:.8rem; font-weight:700; }
+
+.finder-form { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+.finder-form h2,.finder-form .errorlist { grid-column:1/-1; margin:0; }
+.finder-form p { margin:0; }
+.finder-form button { align-self:end; justify-self:start; }
+input[type="checkbox"] { display:inline-block; width:1.2rem; height:1.2rem; min-height:1.2rem; vertical-align:middle; margin:.5rem; }
+.booking-summary>span { display:block; margin-bottom:.4rem; }
+.directory-hero { min-height:160px; padding:1.5rem 2rem; }
+.directory-hero h1 { font-size:clamp(2rem,3vw,3rem); }
+@media(max-width:900px) { .finder-form { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:550px) { .finder-form { grid-template-columns:1fr; } }

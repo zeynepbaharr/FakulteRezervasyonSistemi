@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-{% block title %}Çalışma odaları · Kampüs Rezervasyon{% endblock %}
+{% block title %}Çalışma odaları · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block content %}
 <header class="directory-hero">
   <div>
@@ -9,7 +9,8 @@
   </div>
   <img src="{% static 'campus-library.webp' %}" alt="">
 </header>
-{% include 'faculty_filter.html' %}
+<section class="quick-summary" aria-label="Öğrenci özeti"><div><strong>Merhaba {{ user.first_name|default:"öğrenci" }}</strong><p>Kalan gelecek rezervasyon hakkı: {{ remaining }} / 2</p><a href="{% url 'academics' %}">Akademisyen randevusu al</a></div><div><strong>Yaklaşan rezervasyon</strong><p>{% if next_room %}{{ next_room.room.name }} · {{ next_room.starts_at|date:"d.m.Y H:i" }}{% else %}Yaklaşan rezervasyonunuz yok.{% endif %}</p><a href="{% url 'history' %}">Rezervasyonlarım</a></div><div><strong>Yaklaşan randevu</strong><p>{% if next_appointment %}{{ next_appointment.starts_at|date:"d.m.Y H:i" }} · {{ next_appointment.get_status_display }}{% else %}Yaklaşan randevunuz yok.{% endif %}</p><a href="{% url 'appointment_history' %}">Randevularım</a></div></section>
+<form method="get" class="panel finder-form"><h2>Uygun oda bulun</h2><p><label for="faculty">Fakülte</label><select id="faculty" name="faculty"><option value="">Tüm fakülteler</option>{% for f in faculties %}<option value="{{ f.pk }}"{% if selected == f.pk|stringformat:"s" %} selected{% endif %}>{{ f.name }}</option>{% endfor %}</select></p>{{ search_form.as_p }}<button>Odaları ara</button></form>
 {% for faculty in displayed_faculties %}
 <section class="directory-group">
   <h2>{{ faculty.name }}</h2>
@@ -20,9 +21,9 @@
         <span class="room-symbol" aria-hidden="true"></span>
         <span class="state {% if room.is_open %}available{% else %}state-closed{% endif %}">{% if room.is_open %}Açık{% else %}Kapalı{% endif %}</span>
       </div>
-      <h3>{{ room.name }}</h3>
+      <h3>{{ room.name }}</h3>{% if available_ids != None %}<p>{% if room.pk in available_ids %}Seçilen aralıkta müsait{% else %}Seçilen aralıkta uygun değil{% endif %}</p>{% endif %}
       <p class="muted">{{ room.capacity }} kişilik</p>
-      <a class="directory-link" href="{% url 'schedule' room.pk %}" aria-label="{{ room.name }} saat tablosu">Saat tablosu <span aria-hidden="true">→</span></a>
+      <a class="directory-link" href="{% url 'schedule' room.pk %}{% if search_form.is_valid %}?day={{ search_form.day.value }}&amp;hour={{ search_form.hour.value }}&amp;duration={{ search_form.duration.value }}{% endif %}" aria-label="{{ room.name }} saat tablosu">Saat tablosu <span aria-hidden="true">→</span></a>
     </article>
   {% empty %}
     <p class="empty-state">Bu fakültede oda bulunmuyor.</p>

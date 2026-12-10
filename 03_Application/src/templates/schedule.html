@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ room.name }} · Kampüs Rezervasyon{% endblock %}
+{% block title %}{{ room.name }} · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block content %}
 <header class="screen-heading">
   <p class="breadcrumb"><a href="{% url 'rooms' %}">Çalışma odaları</a><span aria-hidden="true">/</span>{{ room.faculty }}</p>
@@ -14,7 +14,7 @@
     </div>
     <ul class="slots room-slots">
     {% for hour, status in slots %}
-      <li class="{% if status == 'Müsait' %}slot-open{% elif status == 'Dolu' %}slot-busy{% endif %}">
+      <li data-slot-hour="{{ hour }}" class="{% if status == 'Müsait' %}slot-open{% elif status == 'Dolu' %}slot-busy{% endif %}">
       {% if status == 'Müsait' %}
         <button type="button" class="slot-select" data-booking-hour="{{ hour }}" data-booking-day="{{ day|date:'Y-m-d' }}" aria-label="{{ hour|stringformat:'02d' }}:00 saatini seç">{{ hour|stringformat:"02d" }}:00</button>
       {% else %}<strong>{{ hour|stringformat:"02d" }}:00</strong>{% endif %}
@@ -28,10 +28,11 @@
     {% if room.is_open %}
     <p class="muted">Bugün ile 7 gün sonrası arasında ardışık 1–3 saat seçin. En fazla 2 henüz başlamamış aktif rezervasyonunuz olabilir. Başlamış rezervasyonlar bitene kadar odayı dolu tutar.</p>
     <form method="post" id="booking-form" data-capacity="{{ room.capacity }}">{% csrf_token %}{{ form.as_p }}
-    <div class="booking-summary" aria-live="polite"><strong>Rezervasyon özeti</strong><p id="booking-summary-text">{{ room.name }} · {{ room.capacity }} kişi kapasiteli oda</p></div>
+    <div class="booking-summary" aria-live="polite"><span>{{ room.faculty }} · {{ room.name }}</span><strong>Rezervasyon özeti</strong><p id="booking-summary-text">{{ room.name }} · {{ room.capacity }} kişi kapasiteli oda</p></div>
     <p class="helptext">İptal için başlangıca en az 60 dakika kalmalıdır. Müsaitlik kaydetme sırasında tekrar kontrol edilir.</p>
     <button>Rezervasyonu oluştur</button></form>
     {% else %}<p class="empty-state">Bu oda şu anda kapalı.</p>{% endif %}
   </section>
 </div>
+{% if alternatives != None %}<section class="panel"><h2>Aynı fakültede alternatif odalar</h2>{% for alternative in alternatives %}<p><a href="{% url 'schedule' alternative.pk %}?day={{ form.day.value }}">{{ alternative.name }}</a> · {{ alternative.capacity }} kişilik</p>{% empty %}<p>Bu zaman ve kapasite için alternatif bulunamadı. Başka tarih veya saat seçin.</p>{% endfor %}</section>{% endif %}
 {% endblock %}

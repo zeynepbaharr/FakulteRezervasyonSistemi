@@ -1,18 +1,18 @@
 :root, html[data-theme="light"] {
-  --primary: #20513c;
-  --secondary: #143c2c;
+  --primary: #2655a5;
+  --secondary: #1c407d;
   --accent: #ffffff;
   --header-color: #ffffff;
   --header-branding-color: #ffffff;
-  --link-fg: #20513c;
-  --link-selected-fg: #143c2c;
+  --link-fg: #2655a5;
+  --link-selected-fg: #1c407d;
   --body-bg: #f5f4ee;
   --body-fg: #182920;
-  --breadcrumbs-bg: #20513c;
-  --button-bg: #20513c;
-  --button-hover-bg: #143c2c;
-  --default-button-bg: #20513c;
-  --default-button-hover-bg: #143c2c;
+  --breadcrumbs-bg: #2655a5;
+  --button-bg: #2655a5;
+  --button-hover-bg: #1c407d;
+  --default-button-bg: #2655a5;
+  --default-button-hover-bg: #1c407d;
 }
 #content h1 { line-height: 1.25; }
 #header, .breadcrumbs { font-family: "Segoe UI", system-ui, sans-serif; }

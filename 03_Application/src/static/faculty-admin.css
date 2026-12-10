@@ -23,7 +23,7 @@ body.dashboard #content { max-width: 1180px; margin-inline: auto; }
 body.dashboard #content > h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); font-weight: 500; }
 .management-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr)); }
 .management-grid a { min-height: 65px; border-radius: 14px; }
-html[data-theme="light"] { --header-bg: #143c2c; --header-branding-color: #fff; --link-fg: #20513c; }
+html[data-theme="light"] { --header-bg: #1c407d; --header-branding-color: #fff; --link-fg: #2655a5; }
 @media (prefers-color-scheme: light) {
-  html[data-theme="auto"] { --header-bg: #143c2c; --header-branding-color: #fff; --link-fg: #20513c; }
+  html[data-theme="auto"] { --header-bg: #1c407d; --header-branding-color: #fff; --link-fg: #2655a5; }
 }

@@ -4,7 +4,7 @@
 {% block coltype %}colM{% endblock %}
 {% block sidebar %}{% endblock %}
 {% block content %}
-<section class="management-shortcuts" aria-labelledby="management-start">
+{% if dashboard %}<section aria-label="Yönetim özeti"><h2>Güncel sistem özeti</h2><div class="management-grid"><p>Fakülte: {{ dashboard.faculty }}</p><p>Oda: {{ dashboard.rooms.total }} · Açık: {{ dashboard.rooms.opened }} · Kapalı: {{ dashboard.rooms.closed }}</p><p>Bugün başlayan rezervasyon: {{ dashboard.today }} (tüm durumlar)</p><p>Öğrenci: {{ dashboard.users.students }} · Akademisyen: {{ dashboard.users.academics }}</p><p>Aktif hesap: {{ dashboard.users.active }} · Pasif hesap: {{ dashboard.users.inactive }}</p><p>Doğrulanmış öğrenci: {{ dashboard.users.verified }} · Doğrulama bekleyen: {{ dashboard.users.waiting }}</p></div></section>{% endif %}<section class="management-shortcuts" aria-labelledby="management-start">
   <h2 id="management-start">Yönetim işlemleri</h2>
   <div class="management-grid">
     {% if perms.accounts.add_user %}

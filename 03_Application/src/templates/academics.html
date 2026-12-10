@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}Akademisyenler · Kampüs Rezervasyon{% endblock %}
+{% block title %}Akademisyenler · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block content %}
 <header class="screen-heading">
   <h1>Akademisyenler</h1>
@@ -12,6 +12,7 @@
     <span class="person-initial" aria-hidden="true">{% if academic.first_name %}{{ academic.first_name|slice:":1"|upper }}{{ academic.last_name|slice:":1"|upper }}{% else %}{{ academic.email|slice:":1"|upper }}{% endif %}</span>
     <h2>{{ academic.get_full_name|default:academic.email }}</h2>
     {% if academic.faculty %}<p class="muted">{{ academic.faculty }}</p>{% endif %}
+    <p>{% if academic.next_available %}En yakın müsait dilim: {{ academic.next_available|date:"d.m.Y H:i" }}{% else %}Gelecek müsait dilim yok.{% endif %}</p>
     <a class="directory-link" href="{% url 'availability' academic.pk %}" aria-label="{{ academic.get_full_name|default:academic.email }} ofis saatleri">Ofis saatlerini gör <span aria-hidden="true">→</span></a>
   </article>
   {% empty %}<p class="empty-state">Bu seçim için akademisyen bulunamadı.</p>{% endfor %}
