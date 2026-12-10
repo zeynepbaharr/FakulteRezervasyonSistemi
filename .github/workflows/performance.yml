@@ -1,0 +1,49 @@
+name: PostgreSQL performans ölçümü
+on: workflow_dispatch
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: campus
+          POSTGRES_USER: campus
+          POSTGRES_PASSWORD: ci-only-password
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U campus -d campus"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DJANGO_DEBUG: "1"
+      POSTGRES_DB: campus
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: ci-only-password
+      POSTGRES_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r 03_Application/requirements.txt locust==2.48.0
+      - name: Veri hazırlığı ve yük koşusu
+        run: |
+          mkdir -p performance
+          export LOAD_PASSWORD="$(python -c 'import secrets; print(secrets.token_hex(16))')"
+          python 03_Application/src/manage.py migrate --noinput
+          python 03_Application/src/manage.py shell < 03_Application/tests/performance/seed.py | tee performance/data.txt
+          python 03_Application/src/manage.py runserver 127.0.0.1:8000 --noreload > performance/server.log 2>&1 &
+          for attempt in {1..20}; do
+            if curl --fail --silent http://127.0.0.1:8000/giris/ > /dev/null; then break; fi
+            sleep 1
+          done
+          locust -f 03_Application/tests/performance/locustfile.py --headless --host http://127.0.0.1:8000 -u 20 -r 20 -t 5m --csv performance/locust --html performance/locust.html > performance/locust.log 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: performance-evidence
+          path: performance/
+

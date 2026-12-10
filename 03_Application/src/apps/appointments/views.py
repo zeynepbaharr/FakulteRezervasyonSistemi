@@ -58,6 +58,9 @@ def book(request, block_id, stamp):
     starts = next((slot for slot in services.slots(block) if int(slot.timestamp()) == stamp), None)
     if starts is None:
         raise Http404
+    if starts <= timezone.now():
+        messages.error(request, "Bu randevu dilimi artık geçmişte kaldı.")
+        return redirect("availability", pk=block.academic_id)
     form = AppointmentForm(request.POST if request.method == "POST" else None)
     if form.is_valid():
         try:

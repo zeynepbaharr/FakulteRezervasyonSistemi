@@ -1,0 +1,5 @@
+coverage==7.18.0
+ruff==0.17.6
+radon==6.0.1
+bandit==1.9.4
+playwright==1.65.3

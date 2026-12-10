@@ -1,0 +1,12 @@
+[run]
+branch = True
+source = apps
+omit =
+    */migrations/*
+    */tests.py
+    */test_*.py
+    */browser_tests.py
+    */management/commands/seed_demo.py
+
+[report]
+show_missing = True
