@@ -35,18 +35,20 @@ class EmailVerificationTests(TestCase):
         token=self.send()
         self.user.refresh_from_db()
         self.assertEqual(len(self.user.verification_digest),64)
-        self.assertIn('doğrulandı',consume(token))
-        self.assertIn('daha önce',consume(token))
+        self.assertIn('doğrulandı',consume(token, 'OwnerChosen42'))
+        self.assertIn('daha önce',consume(token, 'OwnerChosen42'))
         self.user.refresh_from_db()
         self.assertTrue(self.user.email_verified)
+        self.assertTrue(self.user.check_password('OwnerChosen42'))
+        self.assertFalse(self.user.check_password('SyntheticPass42'))
         self.assertEqual(self.user.verification_digest,'')
 
     def test_invalid_tampered_and_expired_tokens(self):
         token=self.send()
         for bad in ['', 'invalid', token+'x']:
-            self.assertIn('geçersiz',consume(bad))
+            self.assertIn('geçersiz',consume(bad, 'OwnerChosen42'))
         with patch('django.core.signing.time.time',return_value=time.time()+86401):
-            self.assertIn('süresi doldu',consume(token))
+            self.assertIn('süresi doldu',consume(token, 'OwnerChosen42'))
         self.user.refresh_from_db()
         self.assertFalse(self.user.email_verified)
 
@@ -55,17 +57,17 @@ class EmailVerificationTests(TestCase):
         self.assertFalse(send_verification(self.user.pk,'other-ip'))
         with patch('django.utils.timezone.now',return_value=timezone.now()+timedelta(seconds=60)):
             new=self.send()
-        self.assertIn('geçersiz',consume(old))
-        self.assertIn('doğrulandı',consume(new))
+        self.assertIn('geçersiz',consume(old, 'OwnerChosen42'))
+        self.assertIn('doğrulandı',consume(new, 'OwnerChosen42'))
 
     def test_email_change_invalidates_link(self):
         token=self.send()
         User.objects.filter(pk=self.user.pk).update(email='changed@example.test')
-        self.assertIn('geçersiz',consume(token))
+        self.assertIn('geçersiz',consume(token, 'OwnerChosen42'))
 
     def test_other_account_is_not_verified(self):
         other=User.objects.create_user('other-verify',email='other@example.test')
-        consume(self.send())
+        consume(self.send(), 'OwnerChosen42')
         other.refresh_from_db()
         self.assertFalse(other.email_verified)
 
@@ -73,7 +75,7 @@ class EmailVerificationTests(TestCase):
         token=self.send()
         locked=timezone.now()+timedelta(minutes=15)
         User.objects.filter(pk=self.user.pk).update(is_active=False,failed_attempts=5,locked_until=locked)
-        consume(token)
+        consume(token, 'OwnerChosen42')
         self.user.refresh_from_db()
         self.assertFalse(self.user.is_active)
         self.assertEqual(self.user.failed_attempts,5)
@@ -139,19 +141,43 @@ class EmailVerificationTests(TestCase):
             self.assertTrue(send_verification(self.user.pk,'private-local-ip'))
             files=list(Path(directory).iterdir())
             self.assertEqual(len(files),1)
-            self.assertEqual(stat.S_IMODE(files[0].stat().st_mode),0o600)
+            import os
+            import subprocess
+            if os.name == "nt":
+                result = subprocess.check_output(
+                    ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+                     '$acl = [System.IO.Directory]::GetAccessControl($env:CAMPUS_MAIL_ACL_PATH); '
+                     '$sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value; '
+                     '$rules = $acl.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier]); '
+                     '$acl.AreAccessRulesProtected -and @($rules).Count -eq 1 -and $rules[0].IdentityReference.Value -eq $sid'],
+                    env={**os.environ, "CAMPUS_MAIL_ACL_PATH": directory},
+                    text=True,
+                )
+                self.assertEqual(result.strip(), "True")
+            else:
+                self.assertEqual(stat.S_IMODE(files[0].stat().st_mode), 0o600)
 
     def test_verification_expires_preproof_session_and_does_not_bypass_login_lock(self):
         self.client.force_login(self.user)
         token=self.send()
         locked=timezone.now()+timedelta(minutes=15)
         User.objects.filter(pk=self.user.pk).update(failed_attempts=5,locked_until=locked)
-        consume(token)
+        consume(token, 'OwnerChosen42')
         response=self.client.get(reverse('rooms'))
         self.assertEqual(response.status_code,302)
         self.assertIn(reverse('login'),response.url)
-        response=self.client.post(reverse('login'),{'email':self.user.email,'password':'SyntheticPass42'})
+        response=self.client.post(reverse('login'),{'email':self.user.email,'password':'OwnerChosen42'})
         self.assertEqual(response.status_code,200)
         self.assertNotIn('_auth_user_id',self.client.session)
         self.user.refresh_from_db()
         self.assertEqual(self.user.locked_until,locked)
+
+    def test_verification_requires_a_password_different_from_registration(self):
+        token = self.send()
+        response = self.client.post(reverse("verify_email"), {
+            "token": token, "password": "SyntheticPass42", "password_confirm": "SyntheticPass42",
+        })
+        self.assertContains(response, "farklı bir şifre seçin")
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.email_verified)
+        self.assertTrue(self.user.verification_digest)

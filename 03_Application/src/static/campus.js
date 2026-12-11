@@ -89,7 +89,7 @@ if (menuToggle) {
 }
 
 const verificationToken = document.querySelector('#verification-token');
-if (verificationToken) { verificationToken.value = location.hash.slice(1); history.replaceState(null, '', location.pathname); }
+if (verificationToken && location.hash) { verificationToken.value = location.hash.slice(1); history.replaceState(null, '', location.pathname); }
 
 for (const input of document.querySelectorAll('input[type="password"]')) {
  const button=document.createElement('button'); button.type='button'; button.className='password-toggle'; button.textContent='Şifreyi göster'; button.setAttribute('aria-controls',input.id); button.setAttribute('aria-pressed','false');

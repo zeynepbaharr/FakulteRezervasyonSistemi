@@ -52,7 +52,7 @@ class VerificationRaceTests(TransactionTestCase):
                 close_old_connections()
                 try:
                     barrier.wait(timeout=10)
-                    return 'adresiniz doğrulandı' in consume(token)
+                    return 'adresiniz doğrulandı' in consume(token, f"OwnerChosen{index}42")
                 finally:
                     connections.close_all()
             with ThreadPoolExecutor(max_workers=2) as executor:

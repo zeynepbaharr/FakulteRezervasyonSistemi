@@ -19,6 +19,7 @@ from django.utils.crypto import constant_time_compare, salted_hmac
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.cache import never_cache
 
+from .forms import validate_campus_password
 from .models import User, VerificationLimit
 
 SALT = "campus-email-verification-v1"
@@ -77,7 +78,7 @@ def send_verification(user_id, remote_addr):
 
 
 @transaction.atomic
-def consume(token):
+def consume(token, password):
     if not isinstance(token,str) or len(token)>2048:
         return "Doğrulama bağlantısı geçersiz."
     try:
@@ -96,8 +97,12 @@ def consume(token):
     digest = hashlib.sha256(data["nonce"].encode()).hexdigest()
     if not user.verification_digest or not constant_time_compare(user.verification_digest, digest):
         return "Bağlantı geçersiz veya yenisiyle değiştirilmiş."
+    validate_campus_password(password)
+    if user.check_password(password):
+        raise forms.ValidationError("Kayıt sırasında kullanılan şifreden farklı bir şifre seçin.")
+    user.set_password(password)
     user.email_verified, user.verified_at, user.verification_digest = True, timezone.now(), ""
-    user.save(update_fields=["email_verified", "verified_at", "verification_digest"])
+    user.save(update_fields=["password", "email_verified", "verified_at", "verification_digest"])
     return "E-posta adresiniz doğrulandı. Hesabınız aktifse giriş yapabilirsiniz."
 
 
@@ -124,10 +129,37 @@ def waiting(request):
     return render(request, "verification.html", {"form": form, "notice": notice, "retry_after": retry_after, "local_mail": settings.EMAIL_BACKEND == "apps.accounts.mailbox.EmailBackend"})
 
 
+class VerificationForm(forms.Form):
+    password = forms.CharField(
+        label="Yeni şifre", strip=False, min_length=8, max_length=20,
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+    )
+    password_confirm = forms.CharField(
+        label="Yeni şifre tekrar", strip=False, min_length=8, max_length=20,
+        widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+    )
+
+    def clean_password(self):
+        return validate_campus_password(self.cleaned_data["password"])
+
+    def clean(self):
+        data = super().clean()
+        if data.get("password") and data.get("password_confirm") and data["password"] != data["password_confirm"]:
+            self.add_error("password_confirm", "Şifreler eşleşmiyor.")
+        return data
+
+
 @never_cache
 @require_http_methods(["GET", "POST"])
 def verify(request):
-    notice = consume(request.POST.get("token", "")) if request.method == "POST" else None
-    response = render(request, "verification.html", {"confirm": True, "notice": notice, "local_mail": settings.EMAIL_BACKEND == "apps.accounts.mailbox.EmailBackend"})
+    form = VerificationForm(request.POST if request.method == "POST" else None)
+    token = request.POST.get("token", "")
+    notice = None
+    if form.is_valid():
+        try:
+            notice = consume(token, form.cleaned_data["password"])
+        except forms.ValidationError as exc:
+            form.add_error("password", exc)
+    response = render(request, "verification.html", {"confirm": True, "notice": notice, "form": form, "token": token, "local_mail": settings.EMAIL_BACKEND == "apps.accounts.mailbox.EmailBackend"})
     response["Referrer-Policy"] = "same-origin"
     return response

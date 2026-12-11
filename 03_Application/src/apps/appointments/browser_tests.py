@@ -48,10 +48,10 @@ class CampusBrowserTests(StaticLiveServerTestCase):
     def open(self, name, *args):
         self.page.goto(self.live_server_url + reverse(name, args=args))
 
-    def login(self, user):
+    def login(self, user, password=PASSWORD):
         self.open("login")
         self.page.locator("#id_email").fill(user.email)
-        self.page.locator("#id_password").fill(PASSWORD)
+        self.page.locator("#id_password").fill(password)
         self.page.get_by_role("button", name="Giriş yap").click()
 
     def book_room(self):
@@ -330,13 +330,17 @@ class CampusBrowserTests(StaticLiveServerTestCase):
             self.page.goto(link)
             self.assertNotIn("#",self.page.url)
             self.capture_sizes("verification-confirm")
+            self.page.locator("#id_password").fill("OwnerChosen42")
+            self.page.locator("#id_password_confirm").fill("OwnerChosen42")
             self.page.get_by_role("button",name="E-posta adresimi doğrula").click()
             expect(self.page.get_by_role("status")).to_contain_text("doğrulandı")
             self.capture_sizes("verification-success")
-            self.login(User.objects.get(email=email))
+            self.login(User.objects.get(email=email), "OwnerChosen42")
             expect(self.page.get_by_role("heading",name="Çalışma odaları")).to_be_visible()
             self.page.context.clear_cookies()
             self.page.goto(self.live_server_url + reverse("verify_email") + "#invalid-synthetic-token")
+            self.page.locator("#id_password").fill("OwnerChosen42")
+            self.page.locator("#id_password_confirm").fill("OwnerChosen42")
             self.page.get_by_role("button", name="E-posta adresimi doğrula").click()
             self.capture_sizes("verification-invalid")
 

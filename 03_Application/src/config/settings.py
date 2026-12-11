@@ -1,4 +1,5 @@
 import os
+import tempfile
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -78,6 +79,6 @@ EMAIL_USE_TLS = os.environ.get("EMAIL_USE_TLS", "1") == "1"
 EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "Kampüs Prototip <noreply@example.test>")
 
-EMAIL_FILE_PATH = os.environ.get("EMAIL_FILE_PATH", "/private/tmp/faculty-stage3-mail")
+EMAIL_FILE_PATH = os.environ.get("EMAIL_FILE_PATH", str(Path(tempfile.gettempdir()) / "faculty-stage3-mail"))
 
 PRODUCT_NAME = os.environ.get("PRODUCT_NAME", "ISUBÜ Kampüs Rezervasyon Sistemi")
