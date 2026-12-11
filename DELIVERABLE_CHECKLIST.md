@@ -207,3 +207,11 @@ Denetim, yönergenin 9. bölümündeki **100 puanlık** dağılımı kullanır. 
 3. İşveren, v1.0 ve CR-03 kararını tarihli mesaj veya imzayla onaylar. Gerçek e-posta teslimi için yetkili SMTP ortamı gerekir.
 4. Ders sorumlusunun GitHub hesabı öğrenilir ve özel depoya erişimi doğrulanır. Mevcut sürüm etiketi ve gönderilecek SHA aynı commit’i göstermelidir. [v1.1 teknik etiketi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/tree/v1.1) eski sürümü işaret eder. Classroom’da gönderim yapılmadı.
 
+
+### Ölçüm ekleri
+
+[cc23887 yük koşusu](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48754742569) 20 kullanıcı, 309,87 saniye, 30 oda ve 1.000 tarihsel rezervasyonla 7.358 istek işledi. Hata sayısı sıfır. Oda takvimi p95 240 ms, rezervasyon oluşturma p95 1.200 ms. Her ikisi için 2 saniyelik hedef karşılandı.
+
+Aynı main commit’inde yürütülebilir satır kapsamı 1.112/1.175 (%94,64), dal kapsamı 222/266 (%83,46). Yürütülebilir satır oranı Coverage.py sayımıdır. [Ham sonuçlar](05_Dynamic_Testing/Evidence/Final-main-cc23887/).
+
+PR #4 düzeltmelerinde 29 hedefli yerel test ve [PostgreSQL, Chromium ve Firefox kontrolleri](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48755356955) geçti. PR yeniden incelemeye açık.
