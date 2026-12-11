@@ -1,0 +1,99 @@
+# Nihai teslim denetimi
+
+12.12.2026 — **Teknik teslim adayı hazır; eksiksiz akademik kabul henüz tamamlanmadı.** Bu rapor Serap Ergün yönergesinin gerçek ölçümleri ve işveren v0.1/CR-03 kaydı üzerinden hazırlanmıştır. Tahmini puan öğretim üyesi notu değildir.
+
+## Sürüm ve çalışma güvenliği
+
+Çalışma dalı `dilara/proje-iyilestirme`. Test edilen HEAD: `c326d68d5108258ec09d97744393ddfc558eff0d`; uygulama ağacı `00549448bb0f72c89696b6ca0f052e50084b43ed`. Bu son hazırlık uygulama kaynaklarını değiştirmez. Mevcut yerel raporlar ve henüz pushlanmamış commitler korundu. İşveren DOCX ve hocanın PDF kaynakları değiştirilmedi. Önceki yerel PDF/XLSX içerikleri `08_Final_Assessment/Archive/pre-final-c326d68.zip` içinde saklandı; güncel PDF'lerin eski sayfaları açıkça tarihsel ek olarak işaretlidir. Eski XLSX hücre değer/formülleri korunarak `Final 12 Aralık` sayfaları eklendi.
+
+Main ve Zeynep dalları değiştirilmedi. Main'e merge yapılmaz. Kullanıcının son talebi kendi dalına push ve yeni PR açmayı yetkilendirir. Git kimliği değişmez, başka kişi adına commit yoktur.
+
+## Güncel GitHub ve kapanış kanıtı
+
+- [PR #2](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2): açık, `987ea96`, değişiklik talebi mevcut. Dört bulgu eski kaynak dalında kapanmış değildir.
+- [PR #3](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3): Zeynep'in ilk değişiklik talebi ve `cc48002` onayı gerçek kayıttır; `cc23887` ile daha önce birleştirilmiş. Parola sahipliği ve Windows posta koruması düzeltmesi Zeynep katkısıdır.
+- [PR #4](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4): açık, `99b8d55`. Dilara'nın [gerçek APPROVED incelemesi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4#pullrequestreview-6306909030) mevcut. Birleştirilmiş değildir. R1/R2 düzeltmeleri `a5a1f35`; kendi dalında `6278a59` ve ek regresyonlarla karşılığı var. Aynı düzeltmeler tekrar yazılmadı.
+- R1 ayrıcalıklı hesap değişimi ve R2 akademisyen fakültesi kendi dalında retest Pass. R3 doğrulama sırasında kilit korunması ve R4 kapsam kapısı güncel altyapıda mevcut. Ayrıntı `ASAMA4_FINAL_DURUM_RAPORU.md` ve `CODE_REVIEW_PR2.md` içindedir.
+- Entegrasyon riski: PR4 ve bu dal `accounts/admin.py` ve testlerde aynı düzeltmeyi içerir. İki PR sırayla alınırsa ortak değişiklikleri tekrar uygulamayın; belge değişikliklerini tek tek karşılaştırın. PR2'nin eski hesap/doğrulama/migration dosyalarını komple geri almak güvenlik regresyonu yaratır. Bu denetimde merge yapılmadı.
+- [Issue #1](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/issues/1) kapalı. R1/R2 ve CI-F401 ayrı PR/XLSX kayıtlarına bağlı; var olmayan Issue bağlantısı üretilmedi. Severity ve priority birbirinden ayrı. Eski XLSX hata kayıtları silinmedi.
+- CI [#13](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48636932210)/[#14](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48637593299) Ruff F401 nedeniyle fail; test adımı koşmamıştır. `43ca87a` yalnız kullanılmayan importu kaldırdı. [#17](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48739588041)/[#18](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48739598100) ve [#24](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48755859306)/[#25](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48755870502) success. Ham son durum: `Evidence/Final/github-snapshot.json`, `github-reviews.json`.
+
+## Gerçek final testleri
+
+- PostgreSQL: 197 keşfedilmiş; **194 Pass / 0 Fail / 3 Skip**. Süre 108,389 saniye.
+- SQLite: 197 keşfedilmiş; **181 Pass / 0 Fail / 16 Skip**. Süre 97,180 saniye. PostgreSQL'e özgü yarışlar ve kapsam dışı senaryolar başarı sayılmaz.
+- Test seviyeleri: **18 Unit**, **176 Integration**, **20 farklı System**. System senaryoları Chrome ve Firefox'ta ayrı ayrı **20/20 Pass**. Toplam 40 motor yürütmesi 40 farklı senaryo değildir.
+- Son tam koşu en az beş mevcut regresyonu tekrar çalıştırır. R1/R2 retestleri ve önce başarısız kanıtlar ayrı gösterilir: `Regression_Test_Report.pdf`, `Evidence/Asama4/`.
+- Ruff E4/E7/E9/F Pass; migration dry-run temiz. Testler silinmedi, kapılar/eşikler düşürülmedi.
+- Yürütülebilir satır: **1131/1188 = %95,20**; dal: **227/270 = %84,07**. `.coveragerc` dışlamaları kayıttadır. **Satır kapsamı statement coverage değildir**; ayrı deyim ölçümü yoktur. CI ayrı %80/%70 kapıları geçti. HTML ve JSON `Coverage_Report/final-html/`, `final.json`.
+- NFR-01: izole PostgreSQL, 30 oda / 1000 başlangıç rezervasyonu / 20 kullanıcı; kullanıcılar hazır olduktan sonra **309,6 sn**, **10.711 istek / 0 hata / p95 200 ms**. Oda takvimi 91 ms; rezervasyon 240 ms. Yük ortamı üretim SLA'sı değildir.
+- NFR-05: ayrı süreçlerde yazılan/okunan kayıt korunur; `persistence.json` Pass. Temiz/tarihsel migration ve transaction testleri tam pakette geçer.
+- Güvenlik/rol/CSRF/oturum/hesap kilidi/tek kullanımlı token ve sınır kontrolleri aynı uygulama testleri içinde Pass. Gerçek SMTP ortamı sağlanmadı; gerçek posta teslimi yapılmadı. Dosya simülasyonu ve teslim hatası kontrolleri bunun yerine gerçek teslim sayılmaz.
+
+## NFR-04 ve bağımsız UAT
+
+Kullanıcının ilettiği ölçümler anonim K01–K05 olarak işlendi. Rezervasyon süreleri 42/35/58/47/81 sn; iptal 18/14/23/19/32 sn; randevu 56/48/72/63/95 sn. Ortalamalar 52,6 / 21,2 / 66,8 sn. Her görevde süre koşuluna uyan **5/5 (%100)**; eşik ≥4/5 ve ≤180 sn.
+
+İlk kullanım, yardımsız başarı, test tarihi/sürümü ve gerçek geri bildirimler doğrulanmadı. 12.12.2026 yalnız veri kayıt tarihidir. Bu bilgiler uydurulmadığı için **NFR-04/BG-02 kesin kabul bekler**. İsimler veya özel katılımcı formu depoya/pakete alınmaz. Önceki 15 otomatik UI ölçümü ayrı kanıttır; insan başarısı sayılmaz. Ayrıntı `06_Validation/NFR04_Kullanilabilirlik_Raporu.md`, anonim kayıt aracı `NFR04_Kayit_Formu.html`.
+
+Bağımsız UAT: **5 Not Run / 0 Pass / 0 Fail / 0 Blocked**. İşverenin AC-04.1, 05.1, 07.1, 08.1, 09.3 kriterlerinden beş Given–When–Then hazırlandı. Teknik karşılıkları gerçek tarayıcı testlerinde Pass; bağımsız insan kararı yerine kullanılamaz. `UAT_Report.pdf` gerçek sonuç/geri bildirim/kanıt/karar/onay alanları boş, `UAT_PAKETI.md` kurulum ve gönderim metni hazırdır.
+
+## Gereksinimler ve kapsam
+
+Özgün işveren belgesi **v0.1, 07.12.2026**. Onaylı SRS v1.0 kanıtı yok; yeni `SRS.pdf` onaylı v1.0 olarak tanıtılmaz. CR-03 yalnız e-posta doğrulamasıdır; kullanıcı görüşme onayı bildirmiştir, gerçek işveren imza/mesaj kanıtı bekler. Şifre sıfırlama, bildirim, mobil uygulama, üniversite entegrasyonu, tekrarlı rezervasyon ve panelden tam yetkili yönetici oluşturma eklenmez.
+
+FR-01–17, NFR-01–06, BR-01–08, US-01–10, bütün AC, UC-01–05, BG ve E-01–07 ayrı RTM satırlarıyla kontrol edildi. CR-03 ekleri FR-18/19, NFR-07, BR-09 ve E-08 ailesidir. **112 kimliğin 110'unda tamamlanmış teknik kanıt (%98,21)**; özgün FR/NFR **22/23 (%95,65)**. İlişkilendirme kapsamı %100; tamamlanmış yürütme/kabul %100 değildir. Tam liste: `requirement-results.json` ve XLSX Final 12 Aralık sayfası.
+
+Aktif kota Tablo 5/BR-06 uyarınca henüz başlamamış Aktif rezervasyonlardır; başlamış rezervasyon bitene kadar fiziksel odayı işgal eder. 60 dakika dahil iptal, 1–3 saat, 14 dilim, 7 günlük sınır, kapasite, mükerrer randevu ve 20 dakikalık ofis/randevu kuralları korunur.
+
+## Kalite metrikleri ve belge kontrolü
+
+Pass Rate PostgreSQL 194/(194+0) = %100; Skip hariç. Bağımsız UAT ve doğrulanmamış insan koşulları buna eklenmez. Defect Closure ve Density yalnız tek GitHub Issue alt kümesinde 1/1=%100 ve 1/1,560=0,641 hata/KLOC; bütün proje hata envanteri anlamına gelmez. Tam evrensel değer, eksik Issue eşleştirmeleri nedeniyle N/A.
+
+Aynı Radon üretim seçimiyle v1.0→aday: LOC **863→1560**, ortalama CC **2,89→3,88**, ortalama MI **80,02→69,25**. Artan kapsam/karmaşıklık gizlenmedi; üç metriğin hepsi iyileşti denmez. v1.0 tarihsel PostgreSQL 45 Pass, SQLite 44 Pass/1 Skip; önceki coverage JSON'ları korunur.
+
+Yönergedeki tüm ana PDF/XLSX yolları mevcut; yeni SRS.pdf eklendi. 23 PDF'nin güncel bölümleri render edildi, ilk sayfalar ve örnek uzun tablolar/UAT formu görsel incelendi. Türkçe karakter ve tablo sığması kontrol edildi. Dört XLSX'te eski değer/formül koruması ve yeni NFR04 ortalama/başarı formülleri doğrulandı; bir süre 181 yapıldığında oran %80'e iner, geri alındığında %100 olur. Bu deneme insan sonucu değildir. Tarihsel arşivler ayrı kalır. Çalışan kod, kurallar ve tasarım değiştirilmedi.
+
+## 100 puan üzerinden gerekçeli tahmin
+
+1. **Project Vision ve SRS: 8/10.** 01_Requirements/Project_Vision.pdf; SRS.pdf; özgün v0.1. İşveren onaylı v1.0 ve CR-03 kanıtı eksik.
+
+2. **User Story, AC ve Use Case: 7/8.** User_Stories.pdf; Use_Case_Specs.pdf; tüm US/AC/UC RTM eşlemesi. İnsan kabulü bekler.
+
+3. **Requirements Review: 2/5.** Requirements_Review.pdf; teknik yorumlar kayıtlı. Gerçek işveren review/onay tutanağı eksik.
+
+4. **STP ve risk analizi: 6/7.** Software_Test_Plan.pdf; Risk_Analysis.xlsx. Teknik ortam ve riskler kayıtlı; insan çıkış koşulları açık.
+
+5. **Test tasarım teknikleri ve Test Cases: 8/10.** Test_Cases.xlsx; sınır, EP, karar/durum, negatif ve yarış testleri. İnsan gözlem kayıtları eksik.
+
+6. **RTM: 4/5.** Traceability_Matrix.xlsx; 112 kimlik eşlenmiş, 110 teknik kanıtlı. NFR-04/BG-02 kesin kabul bekler.
+
+7. **Çalışan yazılım ve teknik yapı: 5/5.** 03_Application; kaynak/bağımlılık/migration/kurgu seed; iki DB ve iki tarayıcı başarılı.
+
+8. **Statik analiz, kalite ve Code Review: 9/10.** Ruff Pass; Radon üç karşılaştırma; gerçek PR2/3/4 review. Eski PR2 kapanışı ve ölçülmeyen tekrar metriği açık.
+
+9. **Unit ve Integration: 8/8.** 18 Unit; 176 Integration Pass. DB/HTTP kullanan booking_rules Unit sayılmadı.
+
+10. **System ve fonksiyonel olmayan testler: 5/7.** 20 System iki tarayıcı; NFR-01 Pass. NFR-04 koşul teyidi ve gerçek SMTP eksik.
+
+11. **Bağımsız UAT: 0/5.** UAT_Report.pdf; 5 Given–When–Then hazır, 5 Not Run. Otomatik karşılıklar insan kabulü sayılmaz.
+
+12. **Defect Management ve Regression: 4/5.** Bug_Report.xlsx; Issue #1; CI-F401; R1/R2 retest; en az 5 regresyon Pass. Bazı eski bulguların ayrı Issue kaydı yok.
+
+13. **Test otomasyonu ve CI: 5/5.** .github/workflows; gerçek başarısız #13/#14 ve başarılı #17/#18/#24/#25. Son push CI ayrıca izlenir.
+
+14. **Kalite metrikleri ve sonuç raporu: 4/5.** Quality_Metrics_Report.pdf; VV_Summary_Report.pdf. Satır/deyim ayrımı açık, bağımsız kabul tamamlanmadı.
+
+15. **Bireysel katkı ve sunum: 3/5.** Individual_Contributions.pdf; AI_Usage_Declaration.pdf; gerçek Git kayıtları. Her öğrencinin teyidi ve 17.12.2026 sunumu bekler.
+
+**Toplam: 78/100 tahmini.** Eksik insan kanıtları tamamlanmadan 100/100 iddiası yoktur. Nihai not Serap hocaya aittir.
+
+## Sürüm, paket ve insan işlemleri
+
+Mevcut v1.0 `61ced3e257be59730860a3e1f221ae539ab5f9f8`; v1.1 `5927b26255672430cc3d2ff31dde4cd5c0c3e5b8`. Bunlar tarihsel sürümlerdir; etiketler taşınmadı. Güncel kabul adayı bu rapordaki uygulama ağacı ve final belge commitidir. Mevcut v1.1'i değiştirmek yerine, insan kabulü tamamlanınca yeni sürüm etiketi kararı verilmelidir.
+
+Repo özeldir. Mevcut kimlik push/pull yetkili fakat admin değildir; hocanın hesabı/erişim kaydı bilinmediği için erişimi doğrulanamadı. Zeynep repo sahibi olarak hocanın davetini ve kabulünü kontrol etmeli. Son push/PR/CI adresi paket içindeki TESLIM_MANIFEST.json ve güncel takip kaydında verilir.
+
+Dilara: gerçek NFR04 test tarihi/SHA/ilk kullanım/yardımsızlık/başarı ve geri bildirimleri teyit edip anonim kayda eklemek; işverene onay formunu ve bağımsız gruba UAT paketini göndermek; bireysel katkıyı incelemek. Zeynep: son PR kod/belge incelemesi, PR2/4 kapanış ve entegrasyon kararı, hoca erişimi, kendi katkı teyidi. İşveren Eray/Tuna: gerçek SRS/review/CR-03 onayı. Eşleştirilmiş bağımsız grup: beş UAT senaryosu ve gerçek kabul kararı. Ekip: SMTP/HTTPS gerçek teslim doğrulaması ve 17.12.2026 sunumu.
+
+Paketler: `/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi-Final.zip` ve `/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi-UAT.zip`. Parola/token/yerel DB/bağımlılık/önbellek/özel katılımcı kaydı yoktur. Paket final SHA/uygulama ağacı ve SHA256 dosya listesini içerir. **Teknik aday gönderilebilir; eksiksiz nihai akademik kabul henüz yoktur.**

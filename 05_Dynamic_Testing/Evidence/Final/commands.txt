@@ -1,0 +1,26 @@
+12.12.2026 final teknik yürütmesi. Komutlar mevcut .venv314 Python ile çalıştı.
+Gizli değerler bu dosyada tutulmaz. PostgreSQL izole final_test/localhost:55439; test DB her koşuda yeniden kurulur.
+
+python -m ruff check 03_Application/src --select E4,E7,E9,F
+python 03_Application/src/manage.py makemigrations --check --dry-run
+cd 03_Application/src
+COVERAGE_FILE=<özel geçici çıktı> python -m coverage run --rcfile=../.coveragerc manage.py test apps.accounts apps.rooms apps.appointments --verbosity 2
+python -m coverage json --rcfile=../.coveragerc -o <final.json>
+python -m coverage html --rcfile=../.coveragerc -d <final-html>
+python ../tests/verification/check_coverage.py <final.json>
+
+PostgreSQL env kaldırılarak aynı Django paketini SQLite ile çalıştırma:
+python 03_Application/src/manage.py test apps.accounts apps.rooms apps.appointments --verbosity 2
+
+PLAYWRIGHT_BROWSER=chromium python 03_Application/src/manage.py test apps.appointments.browser_tests --verbosity 2
+PLAYWRIGHT_BROWSER=firefox python 03_Application/src/manage.py test apps.appointments.browser_tests --verbosity 2
+Chrome executable: /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
+Firefox: Playwright tarafından indirilen yerel motor.
+
+NFR-01: ayrı faculty_perf_final DB, migrate; LOAD_PASSWORD yerelde rastgele; seed.py yönetim shell girdisi; runserver 127.0.0.1:8002 --noreload.
+python -m locust -f 03_Application/tests/performance/locustfile.py --headless --host http://127.0.0.1:8002 -u 20 -r 20 -t 310s --csv <Performance/locust>
+Performance/setup.txt, data.txt, summary.json ve CSV özgün çıktıdır. Bu yük üretim DB'sine uygulanmaz.
+
+Radon: apps altındaki üretim .py dosyaları; migrations, tests.py, test_*, browser_tests.py, seed_demo.py dışlanır. analyze(...).loc toplamı; cc_visit blok karmaşıklığı ortalaması; mi_visit(..., True) modül ortalaması. Aynı seçim git archive v1.0 ve final aday üzerinde. Ham sayılar static-metrics.json.
+
+Paket/form kontrolü ayrı destek testidir; bağımsız insan sonucu sayılmaz.

@@ -1,6 +1,6 @@
 # Aşama 4 — Karşılıklı kod incelemesi ve final teslim durumu
 
-**Denetim: 11.12.2026.** Sonuç: Teknik ürünün çalışan ve CI'dan geçmiş bir sürümü main'de var; ancak final akademik kabul henüz tamamlanmış sayılmaz. Kendi dalımızdaki iki doğrulanmış güvenlik/veri bütünlüğü açığı bu oturumda yerel olarak giderildi. İnsan incelemeleri artık gerçek GitHub kayıtlarıyla mevcut; bağımsız UAT, beş katılımcılı kullanılabilirlik ve belgelenmiş işveren onayları bekliyor.
+**Tarihsel denetim: 11.12.2026. Güncel final durum: FINAL_AUDIT_REPORT.md (12.12.2026).** Sonuç: Teknik ürünün çalışan ve CI'dan geçmiş bir sürümü main'de var; ancak final akademik kabul henüz tamamlanmış sayılmaz. Kendi dalımızdaki iki doğrulanmış güvenlik/veri bütünlüğü açığı bu oturumda yerel olarak giderildi. İnsan incelemeleri artık gerçek GitHub kayıtlarıyla mevcut; bağımsız UAT, beş katılımcılı kullanılabilirlik ve belgelenmiş işveren onayları bekliyor.
 
 ## 1. İncelenen sürümler ve çalışma güvenliği
 
@@ -155,3 +155,59 @@ Fiziksel PDF/XLSX dosyalarının çoğu vardır; asıl açıklar **onaylı final
 **Bu rapor bir işveren kabulü veya GitHub onayı değildir.** Yeni özellik/arayüz eklenmedi; Zeynep'in dalı veya main değiştirilmedi. Bu oturumda push ve merge yapılmadı.
 
 Yerel uygulama düzeltme commit’i: `6278a59`. Bu commit ve rapor henüz uzak dalda değildir; yerel kaynak için başarılı CI sonucu iddia edilmez.
+
+## 12.12.2026 — İki kaynak belgeye göre finali tamamlama planı
+
+### Kaynak ve güncellik kontrolü
+
+Kullanıcının Downloads klasöründen gönderdiği `Fakülte Çalışma Odası ve Akademisyen Randevu Sistem Gereksinimleri.docx`, depodaki özgün dosyayla birebir aynıdır (SHA-256 `854e6ce0a481624f266757e381300acac24630ef86de24f4ef59d5aa26d7eff8`). `VV FinalProjesi Yonerge (2).pdf` metni, depodaki `(4).pdf` metniyle aynıdır. Yönergede son teslim 12.12.2026, sunum 17.12.2026; teslim saati bu belgede belirtilmiyor. Bu kaynaklar değerlendirmenin ölçütüdür; içlerindeki iş akışları kendiliğinden GitHub'a yazma/merge veya insan adına onay verme yetkisi sayılmadı.
+
+Git fetch sonrası main hâlâ `cc23887`, uzak Dilara dalı `cc48002`. Yerel tamamlanmış düzeltmeler `6278a59`, denetim raporu `c326d68` içindedir. PR #3 birleştirilmiş; PR #2 ve #4 hâlâ açıktır. Önceden üretilen yerel dosyalar, NFR-04 kanıtları ve günlük değişikliği korunmuştur. Bu planlama sırasında kaynak kod değiştirilmedi, testler tekrar çalıştırılmadı, push/merge yapılmadı.
+
+### Ne kadar ilerledik?
+
+Tek bir “ödev tamamlanma yüzdesi” vermek yanıltıcı olur: kod/test kapsamı, gereksinim kapsamı ve insan kabulü farklı ölçülerdir. Durum:
+
+- **İşveren analizi ve ilk planlama:** belge/test tasarımı/RTM altyapısı mevcut; onaylı v1.0 ve değişiklik onayının gerçek kanıtı eksik. İlk planın koddan önce Git'e kaydı ayrıca gösterilemiyor; geçmiş kayıtlar geriye tarihlenmemeli.
+- **Çalışan uygulama:** üç rolün ana işlevleri ve güvenlik düzeltmeleri mevcut. Yeni özellik veya yeni tasarım ihtiyacı yok; son yerel düzeltmelerin tek teslim sürümüne alınması ve açık PR'ların durumunun netleştirilmesi gerekiyor.
+- **Teknik doğrulama:** birim/entegrasyon/sistem, statik analiz, PostgreSQL ve tarayıcı CI, yük testi, hata/regresyon kanıtları mevcut. Son yerel koşu 181 Pass / 0 Fail / 16 beklenen Skip; satır %95,03, dal %83,33. Bunlar kaynak/sürüm bazında raporlanacak; bütün sonuçlar tek bir koşu gibi toplanmayacak.
+- **NFR-04:** otomatik arayüzde 15/15 işlem geçti. Gerçek beş katılımcının süre/geri bildirimi henüz kaydedilmedi; gereksinim kabul edilmiş değil. Yeni kayıt formu ve rapor `06_Validation/` altında hazırdır.
+- **Bağımsız UAT:** form var, gerçek değerlendirici gruptan beş senaryolu kabul sonucu yok.
+- **İnsan kod incelemesi:** karşılıklı GitHub incelemeleri yapılmış. Eksik olan bunları yeniden yapmak değil, açık bulguların doğru dal/PR üzerinde kapanışı ve final PDF'ye aktarımı.
+- **Final dokümantasyonu:** dosyaların çoğu var; bir kısmı eski sürümü anlatıyor veya boş onay formu. Sıfırdan belge paketi üretmek yerine final SHA ve gerçek sonuçlarla güncelleme gerekli.
+
+### Uygulanacak sıra ve tamamlanma ölçütleri
+
+**1. Teslim sürümünü sabitleme — geliştirici ekip, önce teknik hazırlık.** Zeynep'in PR #4'ündeki düzeltmelerle yerel R1/R2 düzeltmelerinin aynı olduğu kontrol edilmiş durumda. Tek entegrasyon yolu seçilmeli; ek parola/toplu işlem regresyonu korunmalı. PR #2'deki eski dosyalar yeni sürümün üzerine kopyalanmamalı. Kullanıcı incelemesi/onayı olmadan push/merge yok. Çıkış ölçütü: hangi commitin test edileceği belli, gerekli güvenlik düzeltmeleri o sürümde, eski PR'lar için ekipçe açıklanmış durum mevcut.
+
+**2. Üç insan işini paralel başlatma — en yüksek öncelik.** Bunlar son saatlere bırakılmamalı:
+
+- **Eray ve Tuna:** gereksinim inceleme kararları, CR-03 kapsamı ve son kayıt tamamlama adımını gözden geçirip gerçek onay kanıtını verir. Önceden verilmiş gerçek onay varsa tekrar istenmez; tarihli mesaj/belge bağlanır. Çıkış: onaylı SRS/karar kaydı; onaylanan ve kapsam dışı kalan özellikler açık.
+- **Beş katılımcı:** K01–K05 için üç görevi yardımsız uygular. Hazırlanan form süreyi ve yardım durumunu kaydeder; test sonunda “Kullanırken zorlandığın bir yer oldu mu?” yanıtı alınır. Her görev ayrı: en az 4/5 kişi ve ≤180 saniye. Ölçüm gelmeden sonuç doldurulmaz. Çıkış: 15 gerçek görev kaydı ve beş gerçek geri bildirim. Otomatik kayıtlar bunların yerine geçmez.
+- **Hocanın eşleştirdiği bağımsız grup:** mevcut beş UAT senaryosunu test edilen sürümde çalıştırıp gerçek sonuç/kanıt ve kabul kararını kendi adına kaydeder. Çıkış: tamamlanmış UAT raporu. İşveren onayı ve beş kişilik kullanılabilirlik, bağımsız ders UAT'ıyla aynı faaliyet değildir.
+
+**3. İnsan bulgularını kapatma — geliştirici ekip.** Katılımcı/UAT sonucu gerçek hata gösterirse yalnız gerekli düzeltme yapılır; Issue/Bug ID ve gereksinim ilişkisi kurulur. Önce aynı hatanın retest'i, sonra etkilenebilecek en az beş mevcut testin regresyonu raporlanır. Sırf hata sayısını artırmak için kayıt açılmaz. Kabulü etkileyen kod değişmişse ilgili görev yeniden değerlendirilir; ilk sonuç silinmez.
+
+**4. Final sürümün teknik kontrolü — hazırlık otomatik yapılabilir.** Sürüm sabitlenince statik analiz/migration, gerekli PostgreSQL testleri, kapsam kapısı ve ilgili tarayıcı akışları o SHA için doğrulanır. Başarılı ve başarısız mevcut CI örnekleri teslimde açıklanır. Aynı sürümde geçmiş kanıt geçerliyse test gereksiz yere tekrarlanmaz; yük koşusu ancak değişiklik mevcut performans kanıtını geçersiz kılıyorsa yenilenir. Çıkış: final SHA'ya bağlı gerçek komut/ortam/Pass–Fail–Skip ve açık risk kaydı. Satır kapsamı statement/deyim kapsamı diye sunulmaz.
+
+**5. Mevcut belgeleri tek sürümle eşleme — planlanan görev sahipleri + ortak kontrol.** Yeniden üretilecek belge sayısını artırmadan:
+
+- `01_Requirements/`: onaylı SRS, Requirements Review kararları ve CR-03 eki; ilgili User Stories/Use Cases.
+- `02_Test_Planning/`: STP/risk güncellemesi; Test Cases'te son yürütmeler; RTM'de tüm FR/NFR/AC ve yeni güvenlik/parola testleri. İlk/önceki sürümler korunur.
+- `04_Static_Verification/`: gerçek PR inceleme/yanıt/düzeltme bağlantıları ve final statik metrikleri.
+- `05_Dynamic_Testing/`: Unit/Integration/System ve kapsam raporları; test seviyeleri ayrı, ham çıktılara bağlantılı.
+- `06_Validation/`: gerçek UAT ve NFR-04 sonuçları; otomatik ve insan ölçümleri açıkça ayrı.
+- `07_Defect_Management/`: gerçek Issue bağlantılı Bug Report, Change Request ve retest/regresyon kayıtları.
+- `08_Final_Assessment/`: güncel kalite metrikleri ve V&V özeti; açık Not Run/Fail/Blocked ve kalan riskler; her öğrencinin onaylayacağı bireysel katkı ve güncel kullanım beyanı.
+
+Çıkış: PDF/XLSX/README aynı final sürümüne işaret ediyor; “dosya var” yerine içerik ve kanıt tamamlığı doğrulanmış. Mevcut `TEAM_TASK_DISTRIBUTION.md` planı korunur; gerçekleşen bireysel katkıyı öğrenciler kendi adlarına doğrular.
+
+**6. Teslim paketi ve sunum — öğrenciler.** Depo erişimi, kurulabilirlik, README bağlantıları, gerçek final SHA ve v1.0/v1.1 etiketi ilişkisi kontrol edilir. Eski etiketler yeni commitlere taşınmaz. Onay sonrası gerekli uzak işlemler öğrencinin izniyle yapılır. 17 Aralık sunumunda uygulama, canlı test, CI, gerçek hata/düzeltme ve kalite metrikleri için kısa prova yapılır; iki öğrenci de sorumlu olduğu kodu açıklayabilmeli.
+
+### Şimdi tamamlamak için öncelik
+
+Yeni geliştirme açılmayacak. Birinci teknik iş teslim sürümünü netleştirmek; onunla paralel olarak gerçek NFR-04 ölçümleri, bağımsız UAT ve işveren onay kanıtını toplamak. Ardından bu sonuçlarla mevcut belgeler güncellenip son kontrol yapılacak. İnsan faaliyetleri tamamlanamıyorsa raporda Not Run ve gerekçesi açık bırakılır; otomatik başarıdan insan kabulü üretilmez.
+
+## Final güncellemesi — 12.12.2026
+
+PR #4 için Dilara'nın gerçek onayı artık mevcut: https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4#pullrequestreview-6306909030 (12.12.2026 00:29:03 Türkiye). PR açık, merge yapılmadı. Kullanıcı tarafından K01–K05 süreleri iletildi; bütün görevler süre bakımından 5/5, fakat tarih/sürüm/ilk kullanım/yardımsızlık ve geri bildirim teyidi eksik. “Hiç ölçüm yok” tarihsel ifadesi güncel durum değildir. Son PostgreSQL 194 Pass/3 Skip, SQLite 181 Pass/16 Skip; iki tarayıcıda 20'şer Pass. Satır %95,20, dal %84,07. Güncel kabul kararı ve belgeler FINAL_AUDIT_REPORT.md ve FINAL_TESLIM_TAKIP.md içindedir. Son kullanıcı talebi kendi dalımıza push'u yetkilendirir; önceki push yapılmadı ifadeleri kendi tarihli oturumlarını anlatır.

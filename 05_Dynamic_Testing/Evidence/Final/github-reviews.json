@@ -1,0 +1,143 @@
+{
+  "2": {
+    "reviews": [
+      {
+        "id": 6288712346,
+        "body": "Arayüz, hesap yönetimi ve rezervasyon geliştirmeleri güzel olmuş. Ancak güvenlik, fakülte kontrolü ve test kapsamıyla ilgili birkaç eksik var. Bunların bir kısmı önceki sürümde de bulunuyordu. Yorumlarda belirttiğim noktaları düzelttikten sonra tekrar değerlendirelim.",
+        "user": "Dilara-Bebek",
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-12-10T22:08:20Z",
+        "created_at": null,
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#pullrequestreview-6288712346",
+        "path": null,
+        "line": null
+      }
+    ],
+    "inline": [
+      {
+        "id": 4879586665,
+        "body": "Hesap yönetimi testlerinin CI sürecine dahil edilmesi olumlu bir geliştirme olmuş. Böylece hesap işlemlerindeki hataların da otomatik doğrulama sırasında tespit edilmesi sağlanıyor.",
+        "user": "Dilara-Bebek",
+        "state": null,
+        "submitted_at": null,
+        "created_at": "2026-12-10T21:35:00Z",
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#discussion_r4879586665",
+        "path": ".github/workflows/ci.yml",
+        "line": 39
+      },
+      {
+        "id": 4879638053,
+        "body": "Yeni yönetici hesabı oluşturma özelliği eklenmiş. Her yönetici yeni bir tam yetkili yönetici oluşturabiliyor mu? Bu işlemin kimler tarafından yapılabileceğini kontrol edelim. Ayrıca yetkisiz kullanıcıların yönetici hesabı oluşturamadığını test edelim.",
+        "user": "Dilara-Bebek",
+        "state": null,
+        "submitted_at": null,
+        "created_at": "2026-12-10T21:38:55Z",
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#discussion_r4879638053",
+        "path": "03_Application/src/apps/accounts/admin.py",
+        "line": 13
+      },
+      {
+        "id": 4879651131,
+        "body": "Akademisyen hesabı için fakülte kontrolü yapılmış, bu güzel. Ancak yönetici hesabı oluşturulduğunda doğrudan süper kullanıcı yetkisi veriliyor. Bu işlemi yalnızca mevcut süper kullanıcıların yapabildiğini doğrulayalım. Normal yöneticilerin tam yetkili hesap oluşturması engellenmeli.",
+        "user": "Dilara-Bebek",
+        "state": null,
+        "submitted_at": null,
+        "created_at": "2026-12-10T21:39:53Z",
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#discussion_r4879651131",
+        "path": "03_Application/src/apps/accounts/admin.py",
+        "line": 39
+      },
+      {
+        "id": 4879661684,
+        "body": "Yönetici hesabı oluşturma işlemindeki yetki kontrolünü inceledim. Süper kullanıcı olmayan kişilerin yeni yönetici hesabı oluşturması engellenmiş. Bu kontrolün sunucu tarafında yapılması doğru olmuş. Yetkisiz hesap oluşturma senaryosunun testlerde de bulunduğunu kontrol edelim.",
+        "user": "Dilara-Bebek",
+        "state": null,
+        "submitted_at": null,
+        "created_at": "2026-12-10T21:40:47Z",
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#discussion_r4879661684",
+        "path": "03_Application/src/apps/accounts/admin.py",
+        "line": 58
+      },
+      {
+        "id": 4879939990,
+        "body": "Akademisyen hesabı oluştururken fakülte seçimi zorunlu fakat düzenleme sırasında fakülte boş bırakılabiliyor. Aynı kontrolü düzenleme kısmına da ekleyelim.",
+        "user": "Dilara-Bebek",
+        "state": null,
+        "submitted_at": null,
+        "created_at": "2026-12-10T22:04:32Z",
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#discussion_r4879939990",
+        "path": "03_Application/src/apps/accounts/admin.py",
+        "line": 47
+      },
+      {
+        "id": 4879943708,
+        "body": "E-posta doğrulama özelliği açıkken doğrulama işlemi 15 dakikalık giriş kilidini sıfırlıyor. Doğrulama yapılsa bile mevcut giriş kilidi süresi korunmalı. Bu kısmı düzeltebilir miyiz?",
+        "user": "Dilara-Bebek",
+        "state": null,
+        "submitted_at": null,
+        "created_at": "2026-12-10T22:04:52Z",
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#discussion_r4879943708",
+        "path": "03_Application/src/apps/accounts/forms.py",
+        "line": 71
+      }
+    ],
+    "discussion": [
+      {
+        "id": 7635617290,
+        "body": "PR #4 kapsamında yapılan düzeltmeleri inceledim ve onayladım. Güncel değişiklikleri kabul ediyorum.",
+        "user": "Dilara-Bebek",
+        "state": null,
+        "submitted_at": null,
+        "created_at": "2026-12-11T21:32:57Z",
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#issuecomment-7635617290",
+        "path": null,
+        "line": null
+      }
+    ]
+  },
+  "3": {
+    "reviews": [
+      {
+        "id": 6294809218,
+        "body": "43ca87af sürümünü inceledim. PostgreSQL, Chromium ve Firefox CI kontrolleri başarılı.\n\n**Düzeltme gerekli — CR-03 kayıt tamamlamada hesap sahipliği**\n\n`03_Application/src/apps/accounts/views.py` içindeki `register` doğrulama öncesinde kullanıcı parolasını kaydediyor. `03_Application/src/apps/accounts/verification.py` içindeki `consume`, e-posta bağlantısını onaylayan kişinin yeni bir parola belirlemesini istemeden hesabı doğrulanmış duruma getiriyor. E-posta sahibi ve ilk formu dolduran kişi farklıysa, doğrulanmış hesabın parolası e-posta sahibinin seçtiği parola olmayabilir.\n\nDoğrulama bağlantısı üzerinden parola belirleme adımını zorunlu kılalım. Bekleyen kayıt yalnızca bağlantının geçerli olduğu işlemde yeni parola ile etkinleştirilsin. Regression testinde kayıt başlatılırken belirlenen eski parolanın doğrulama tamamlandığında geçersiz kaldığını kontrol edelim.\n\n**Geçiş notu**\n\n0007 geçişi mevcut öğrenci hesaplarının doğrulama durumunu sıfırlıyor. Birleştirmeden önce mevcut öğrenciler için posta teslimi ve doğrulama adımı doğrulanmalı. Yerel denemede doğru PUBLIC_APP_URL ve posta kutusu yolu kullanılmalı.\r\n\n**Yerel Windows doğrulaması**\n\nAyrı çalışma kopyasında SQLite ile 193 senaryo yürütüldü: 176 geçti, 16 atlandı, 1 başarısız oldu. Başarısız test: test_private_local_mail_sink_permissions. Windows, POSIX 0600 dosya kipi garantisini sağlamıyor ve testte 0666 okunuyor. Yerel posta kutusunun Windows izinleriyle korunmasını doğrulayalım ve platforma uygun bir test ekleyelim.\r\n",
+        "user": "zeynepbaharr",
+        "state": "CHANGES_REQUESTED",
+        "submitted_at": "2026-12-11T07:36:56Z",
+        "created_at": null,
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3#pullrequestreview-6294809218",
+        "path": null,
+        "line": null
+      },
+      {
+        "id": 6294971303,
+        "body": "Düzeltmeler cc48002 üzerinde doğrulandı. E-posta bağlantısıyla yeni şifre belirleniyor ve kayıt sırasında seçilen şifre geçersiz kalıyor. Windows posta dizini erişim denetimi, POSIX dosya izinleri ve doğrulama testleri başarılı. Yerel veritabanının kopyasında şema geçişi uygulandı. PostgreSQL, Chromium ve Firefox CI kontrolleri geçti.\n\nGerçek SMTP teslimi ve bağımsız kabul çalışması ayrı doğrulama gerektiriyor.\r\n",
+        "user": "zeynepbaharr",
+        "state": "APPROVED",
+        "submitted_at": "2026-12-11T07:52:28Z",
+        "created_at": null,
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3#pullrequestreview-6294971303",
+        "path": null,
+        "line": null
+      }
+    ],
+    "inline": [],
+    "discussion": []
+  },
+  "4": {
+    "reviews": [
+      {
+        "id": 6306909030,
+        "body": "Son düzeltmeleri inceledim. Önceki incelemede belirttiğim sorunlara yönelik yapılan düzenlemeler uygun görünüyor. Test sonuçları da başarılı. Değişiklikleri onaylıyorum.",
+        "user": "Dilara-Bebek",
+        "state": "APPROVED",
+        "submitted_at": "2026-12-11T21:29:03Z",
+        "created_at": null,
+        "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4#pullrequestreview-6306909030",
+        "path": null,
+        "line": null
+      }
+    ],
+    "inline": [],
+    "discussion": []
+  }
+}

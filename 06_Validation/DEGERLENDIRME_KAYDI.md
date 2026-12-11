@@ -10,17 +10,19 @@ Senaryo adımları ve beklenen sonuçlar [UAT formunda](UAT_Report.pdf). Değerl
 
 | Senaryo | Kabul kriteri | Gözlenen sonuç | Pass / Fail | Kanıt | Geri bildirim |
 |---|---|---|---|---|---|
-| UAT-01 | AC-01.1 | | Yürütülmedi | | |
-| UAT-02 | AC-03.2 | | Yürütülmedi | | |
-| UAT-03 | AC-04.1 | | Yürütülmedi | | |
-| UAT-04 | AC-05.1 | | Yürütülmedi | | |
-| UAT-05 | AC-07.1 | | Yürütülmedi | | |
+| UAT-01 | AC-04.1 | | Yürütülmedi | | |
+| UAT-02 | AC-05.1 | | Yürütülmedi | | |
+| UAT-03 | AC-07.1 | | Yürütülmedi | | |
+| UAT-04 | AC-08.1 | | Yürütülmedi | | |
+| UAT-05 | AC-09.3 | | Yürütülmedi | | |
 
 **Kabul, koşullu kabul veya ret kararı ve gerekçesi** …  
 **Değerlendirici onayı ve tarih** …  
 **Geliştirici ekibin yanıtı ve varsa GitHub Issue** …
 
 ## NFR-04 kullanılabilirlik ölçümü
+
+12.12.2026 güncellemesi: K01–K05 süreleri NFR04_Kullanilabilirlik_Raporu.md ve Test_Cases.xlsx içinde kayıtlıdır. Bu form ilk kullanım/yardımsızlık/tarih/sürüm ve geri bildirim teyidi için kullanılır; ölçümler yokmuş gibi yeniden yazılmaz. Bağımsız UAT için yukarıdaki gerçek sonuçlar hâlâ Not Run.
 
 Her katılımcıya sentetik bir öğrenci hesabı verin. Randevu için müsait ofis saati, iptal için de başlangıcına en az 60 dakika bulunan bir kayıt hazırlayın. İlk kez kullanan beş kişiye aşağıdaki görevleri yönlendirmeden verin. Görev süresi görev okunduğunda başlar ve beklenen ekrana ulaşıldığında durur. Görev başına süreyi saniye cinsinden ve hata sayısını ayrı sütunlara yazın.
 

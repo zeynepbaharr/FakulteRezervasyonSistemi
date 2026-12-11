@@ -1,0 +1,24 @@
+{
+  "kind": "form_control_test_not_participant_result",
+  "checks": [
+    {
+      "first_use": "yes",
+      "help": false,
+      "expected": "Pass",
+      "actual": "Pass"
+    },
+    {
+      "first_use": "",
+      "help": false,
+      "expected": "Teyit bekliyor",
+      "actual": "Teyit bekliyor"
+    },
+    {
+      "first_use": "yes",
+      "help": true,
+      "expected": "Fail",
+      "actual": "Fail"
+    }
+  ],
+  "passed": true
+}

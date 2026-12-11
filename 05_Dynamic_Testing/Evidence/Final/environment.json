@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-12",
+  "os": "macOS",
+  "python": "3.14.0",
+  "django": "5.2.20",
+  "postgresql": "18",
+  "chromium": "158.0.8127.108",
+  "firefox": "159.0",
+  "coverage": "7.18",
+  "ruff": "0.17.6",
+  "smtp_config_present": false,
+  "smtp_delivery_tested": false,
+  "human_uat": "Not Run"
+}
