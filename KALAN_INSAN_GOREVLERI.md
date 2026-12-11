@@ -8,3 +8,7 @@
 6. **Paylaşım ve ders teslimi:** Kullanıcı incelemesinden sonra push için açık onay verilmeli; uzak CI gerçek koşusu izlenmeli. Ders sorumlusu erişimi ve teslim edilecek gerçek SHA doğrulanmalı. Bu çalışma push/merge/force push yapmaz; mevcut etiketleri değiştirmez.
 
 Bu liste otomasyonla yapılabilecek geliştirmeleri insan görevi diye ertelemez. Akademik/kurumsal logo izni doğrulanmadığından uygulama izin gerektirmeyen tipografik kimliği kullanır; logo kullanmak zorunlu bir teslim engeli değildir.
+
+## Aşama 4 güncellemesi — 11.12.2026
+
+Yukarıdaki liste önceki oturumların durumunu korur. Karşılıklı insan incelemesi artık vardır: Dilara PR #2'de değişiklik istedi; Zeynep PR #3'ü cc48002 üzerinde onayladı ve PR #3 GitHub'da cc23887 ile birleştirildi. Bunları hâlâ bütünüyle bekliyor saymayın. PR #2 kapanışı, Zeynep'in PR #4'ü, yerel son düzeltmelerin entegrasyon kararı, kişisel katkı beyanları, bağımsız UAT, beş katılımcılı ölçüm, gerçek SMTP ve belgelenmiş işveren onayı bekler. Güncel dosya bazlı ayrım ASAMA4_FINAL_DURUM_RAPORU.md içindedir. Bu oturumda yeni push/merge yapılmadı.
