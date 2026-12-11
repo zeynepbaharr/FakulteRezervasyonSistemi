@@ -79,3 +79,7 @@ Codex/ChatGPT desteğiyle mevcut insan review kayıtları ve yönerge karşıla�
 ## 12.12.2026 - karşılıklı inceleme kapanış belgeleri
 
 GitHub PR #2/#3/#4/#5 kayıtları mevcut Git yetkisiyle okundu. Dilara’nın manuel PR #4 inceleme beyanı, gerçek APPROVED kaydı ve PR #2 kabul yorumu belgelendi; otomasyon review/yorum göndermedi. Zeynep’in PR #3 değişiklik talebi/cc48002 onayı ve PR #4 geliştirici açıklaması korundu. Code_Review_Report.pdf ve Individual_Contributions.pdf yeni bilgiyle güncellendi; önceki PDF’ler ve Zeynep’in özgün PR #4 raporu tarihsel ek olarak korundu. Beş PR #4 test kanıtı birebir taşındı. Git merge-tree yalnız sanal entegrasyon sonucu üretti; main/index/uygulama değiştirilmedi. Tahmini puan yalnız code review kapanışı için 78’den 79’a çıkarıldı; insan UAT/onayları uydurulmadı. Tamamlanmış insan incelemeleri tekrar görev olarak yazılmadı.
+
+## 12.12.2026 - kullanıcı tarafından yapılan merge sonrası kayıt
+
+Kullanıcının PR #5 main merge’i bf34186 ve PR #2/#4 açıklamalı kapanışları GitHub API ile doğrulandı. Main CI #32 success; kaynak/CI ağacı PR #5 ile aynı, beş Zeynep kanıtının hash’i korundu. Kod ve test değiştirilmedi. İki PDF’ye güncel durum eklendi, eski sayfalar aynen korundu; denetim/takip ve kalan işler güncellendi. Bağımsız UAT 5 Not Run ve puan 79/100 kaldı. Main’e yeni merge/push veya etiket değişimi yapılmadı.

@@ -1,0 +1,183 @@
+{
+  "checked": "2026-12-12",
+  "main": "bf341864bf59a4876f5541cb4c8f90cf5f0cffa9",
+  "pr5": {
+    "state": "closed",
+    "merged": true,
+    "merge_commit_sha": "bf341864bf59a4876f5541cb4c8f90cf5f0cffa9",
+    "merged_at": "2026-12-11T22:51:25Z",
+    "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/5"
+  },
+  "runs": [
+    {
+      "id": 48892799308,
+      "run_number": 32,
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48892799308",
+      "head_sha": "bf341864bf59a4876f5541cb4c8f90cf5f0cffa9"
+    }
+  ],
+  "application_tree": "00549448bb0f72c89696b6ca0f052e50084b43ed",
+  "source_diff": "",
+  "pulls": [
+    {
+      "number": 2,
+      "state": "closed",
+      "merged": false,
+      "head": {
+        "ref": "gelistirme/arayuz-ve-hesap-guncellemeleri",
+        "sha": "987ea969375b6756c5d0db76a120a15e1bd46766"
+      },
+      "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2",
+      "reviews": [
+        {
+          "id": 6288712346,
+          "user": "Dilara-Bebek",
+          "body": "Arayüz, hesap yönetimi ve rezervasyon geliştirmeleri güzel olmuş. Ancak güvenlik, fakülte kontrolü ve test kapsamıyla ilgili birkaç eksik var. Bunların bir kısmı önceki sürümde de bulunuyordu. Yorumlarda belirttiğim noktaları düzelttikten sonra tekrar değerlendirelim.",
+          "state": "CHANGES_REQUESTED",
+          "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#pullrequestreview-6288712346",
+          "submitted_at": "2026-12-10T22:08:20Z",
+          "created_at": null,
+          "updated_at": null,
+          "path": null,
+          "line": null,
+          "original_line": null,
+          "in_reply_to_id": null,
+          "commit_id": "987ea969375b6756c5d0db76a120a15e1bd46766"
+        }
+      ],
+      "discussion": [
+        {
+          "id": 7635617290,
+          "user": "Dilara-Bebek",
+          "body": "PR #4 kapsamında yapılan düzeltmeleri inceledim ve onayladım. Güncel değişiklikleri kabul ediyorum.",
+          "state": null,
+          "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#issuecomment-7635617290",
+          "submitted_at": null,
+          "created_at": "2026-12-11T21:32:57Z",
+          "updated_at": "2026-12-11T21:32:57Z",
+          "path": null,
+          "line": null,
+          "original_line": null,
+          "in_reply_to_id": null,
+          "commit_id": null
+        },
+        {
+          "id": 7637837539,
+          "user": "Dilara-Bebek",
+          "body": "İlgili geliştirmeler ve düzeltmeler PR #5 kapsamında main dalına aktarıldığı için bu PR'ı kapatıyorum. İnceleme kayıtları korunmuştur.",
+          "state": null,
+          "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#issuecomment-7637837539",
+          "submitted_at": null,
+          "created_at": "2026-12-11T22:56:53Z",
+          "updated_at": "2026-12-11T22:56:53Z",
+          "path": null,
+          "line": null,
+          "original_line": null,
+          "in_reply_to_id": null,
+          "commit_id": null
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "state": "closed",
+      "merged": true,
+      "head": {
+        "ref": "dilara/proje-iyilestirme",
+        "sha": "cc4800244ffda95f1532a6fe71910027d6f01755"
+      },
+      "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3",
+      "reviews": [
+        {
+          "id": 6294809218,
+          "user": "zeynepbaharr",
+          "body": "43ca87af sürümünü inceledim. PostgreSQL, Chromium ve Firefox CI kontrolleri başarılı.\n\n**Düzeltme gerekli — CR-03 kayıt tamamlamada hesap sahipliği**\n\n`03_Application/src/apps/accounts/views.py` içindeki `register` doğrulama öncesinde kullanıcı parolasını kaydediyor. `03_Application/src/apps/accounts/verification.py` içindeki `consume`, e-posta bağlantısını onaylayan kişinin yeni bir parola belirlemesini istemeden hesabı doğrulanmış duruma getiriyor. E-posta sahibi ve ilk formu dolduran kişi farklıysa, doğrulanmış hesabın parolası e-posta sahibinin seçtiği parola olmayabilir.\n\nDoğrulama bağlantısı üzerinden parola belirleme adımını zorunlu kılalım. Bekleyen kayıt yalnızca bağlantının geçerli olduğu işlemde yeni parola ile etkinleştirilsin. Regression testinde kayıt başlatılırken belirlenen eski parolanın doğrulama tamamlandığında geçersiz kaldığını kontrol edelim.\n\n**Geçiş notu**\n\n0007 geçişi mevcut öğrenci hesaplarının doğrulama durumunu sıfırlıyor. Birleştirmeden önce mevcut öğrenciler için posta teslimi ve doğrulama adımı doğrulanmalı. Yerel denemede doğru PUBLIC_APP_URL ve posta kutusu yolu kullanılmalı.\r\n\n**Yerel Windows doğrulaması**\n\nAyrı çalışma kopyasında SQLite ile 193 senaryo yürütüldü: 176 geçti, 16 atlandı, 1 başarısız oldu. Başarısız test: test_private_local_mail_sink_permissions. Windows, POSIX 0600 dosya kipi garantisini sağlamıyor ve testte 0666 okunuyor. Yerel posta kutusunun Windows izinleriyle korunmasını doğrulayalım ve platforma uygun bir test ekleyelim.\r\n",
+          "state": "CHANGES_REQUESTED",
+          "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3#pullrequestreview-6294809218",
+          "submitted_at": "2026-12-11T07:36:56Z",
+          "created_at": null,
+          "updated_at": null,
+          "path": null,
+          "line": null,
+          "original_line": null,
+          "in_reply_to_id": null,
+          "commit_id": "43ca87af90c5b2435f2310106b789d71a93f9fe4"
+        },
+        {
+          "id": 6294971303,
+          "user": "zeynepbaharr",
+          "body": "Düzeltmeler cc48002 üzerinde doğrulandı. E-posta bağlantısıyla yeni şifre belirleniyor ve kayıt sırasında seçilen şifre geçersiz kalıyor. Windows posta dizini erişim denetimi, POSIX dosya izinleri ve doğrulama testleri başarılı. Yerel veritabanının kopyasında şema geçişi uygulandı. PostgreSQL, Chromium ve Firefox CI kontrolleri geçti.\n\nGerçek SMTP teslimi ve bağımsız kabul çalışması ayrı doğrulama gerektiriyor.\r\n",
+          "state": "APPROVED",
+          "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3#pullrequestreview-6294971303",
+          "submitted_at": "2026-12-11T07:52:28Z",
+          "created_at": null,
+          "updated_at": null,
+          "path": null,
+          "line": null,
+          "original_line": null,
+          "in_reply_to_id": null,
+          "commit_id": "cc4800244ffda95f1532a6fe71910027d6f01755"
+        }
+      ],
+      "discussion": []
+    },
+    {
+      "number": 4,
+      "state": "closed",
+      "merged": false,
+      "head": {
+        "ref": "teslim/son-inceleme-duzeltmeleri",
+        "sha": "99b8d55ddfd14f925a37ffead8b13e2d180e45bc"
+      },
+      "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4",
+      "reviews": [
+        {
+          "id": 6306909030,
+          "user": "Dilara-Bebek",
+          "body": "Son düzeltmeleri inceledim. Önceki incelemede belirttiğim sorunlara yönelik yapılan düzenlemeler uygun görünüyor. Test sonuçları da başarılı. Değişiklikleri onaylıyorum.",
+          "state": "APPROVED",
+          "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4#pullrequestreview-6306909030",
+          "submitted_at": "2026-12-11T21:29:03Z",
+          "created_at": null,
+          "updated_at": null,
+          "path": null,
+          "line": null,
+          "original_line": null,
+          "in_reply_to_id": null,
+          "commit_id": "99b8d55ddfd14f925a37ffead8b13e2d180e45bc"
+        }
+      ],
+      "discussion": [
+        {
+          "id": 7637856175,
+          "user": "Dilara-Bebek",
+          "body": "Bu PR kapsamında yapılan ve onaylanan düzeltmeler PR #5 ile main dalına aktarıldığı için bu PR'ı kapatıyorum.",
+          "state": null,
+          "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4#issuecomment-7637856175",
+          "submitted_at": null,
+          "created_at": "2026-12-11T22:57:30Z",
+          "updated_at": "2026-12-11T22:57:30Z",
+          "path": null,
+          "line": null,
+          "original_line": null,
+          "in_reply_to_id": null,
+          "commit_id": null
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "state": "closed",
+      "merged": true,
+      "head": {
+        "ref": "dilara/proje-iyilestirme",
+        "sha": "16d0d656985cb9d94e1d67bbbad3db8ce7b316bf"
+      },
+      "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/5",
+      "reviews": [],
+      "discussion": []
+    }
+  ]
+}
