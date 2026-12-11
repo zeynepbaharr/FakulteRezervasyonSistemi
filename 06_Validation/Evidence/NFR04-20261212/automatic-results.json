@@ -1,0 +1,157 @@
+{
+  "kind": "automatic_ui",
+  "browser": "158.0.8127.108",
+  "viewport": "1366x768",
+  "runs": [
+    {
+      "run": "A01",
+      "task": "Rezervasyon",
+      "day": "2026-12-13",
+      "started_at": "2026-12-12T00:02:00.903199+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.432,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A01",
+      "task": "İptal",
+      "day": "2026-12-13",
+      "started_at": "2026-12-12T00:02:01.415200+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.08,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A01",
+      "task": "Randevu",
+      "day": "2026-12-13",
+      "started_at": "2026-12-12T00:02:01.587481+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.314,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A02",
+      "task": "Rezervasyon",
+      "day": "2026-12-14",
+      "started_at": "2026-12-12T00:02:02.689404+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.314,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A02",
+      "task": "İptal",
+      "day": "2026-12-14",
+      "started_at": "2026-12-12T00:02:03.106478+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.107,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A02",
+      "task": "Randevu",
+      "day": "2026-12-14",
+      "started_at": "2026-12-12T00:02:03.290845+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.303,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A03",
+      "task": "Rezervasyon",
+      "day": "2026-12-15",
+      "started_at": "2026-12-12T00:02:04.437339+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.266,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A03",
+      "task": "İptal",
+      "day": "2026-12-15",
+      "started_at": "2026-12-12T00:02:04.806200+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.082,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A03",
+      "task": "Randevu",
+      "day": "2026-12-15",
+      "started_at": "2026-12-12T00:02:04.954901+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.3,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A04",
+      "task": "Rezervasyon",
+      "day": "2026-12-16",
+      "started_at": "2026-12-12T00:02:06.057864+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.298,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A04",
+      "task": "İptal",
+      "day": "2026-12-16",
+      "started_at": "2026-12-12T00:02:06.463044+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.077,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A04",
+      "task": "Randevu",
+      "day": "2026-12-16",
+      "started_at": "2026-12-12T00:02:06.624142+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.316,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A05",
+      "task": "Rezervasyon",
+      "day": "2026-12-17",
+      "started_at": "2026-12-12T00:02:07.747251+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.296,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A05",
+      "task": "İptal",
+      "day": "2026-12-17",
+      "started_at": "2026-12-12T00:02:08.401053+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.089,
+      "success": true,
+      "result": "Pass"
+    },
+    {
+      "run": "A05",
+      "task": "Randevu",
+      "day": "2026-12-17",
+      "started_at": "2026-12-12T00:02:08.567717+03:00",
+      "limit_seconds": 180,
+      "seconds": 0.289,
+      "success": true,
+      "result": "Pass"
+    }
+  ]
+}

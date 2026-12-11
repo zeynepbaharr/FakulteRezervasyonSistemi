@@ -1,0 +1,118 @@
+{
+  "code_commit": "c326d68",
+  "app_tree": "00549448bb0f72c89696b6ca0f052e50084b43ed",
+  "tests": {
+    "postgres": {
+      "total": 197,
+      "skip": 3,
+      "complete": true,
+      "pass": 194
+    },
+    "sqlite": {
+      "total": 197,
+      "skip": 16,
+      "complete": true,
+      "pass": 181
+    },
+    "chromium": {
+      "total": 20,
+      "skip": 0,
+      "complete": true,
+      "pass": 20
+    },
+    "firefox": {
+      "total": 20,
+      "skip": 0,
+      "complete": true,
+      "pass": 20
+    }
+  },
+  "levels": {
+    "Integration": 176,
+    "Unit": 18
+  },
+  "coverage": {
+    "covered_lines": 1131,
+    "num_statements": 1188,
+    "percent_covered": 93.14128943758574,
+    "percent_covered_display": "93",
+    "missing_lines": 57,
+    "excluded_lines": 0,
+    "percent_statements_covered": 95.20202020202021,
+    "percent_statements_covered_display": "95",
+    "num_branches": 270,
+    "num_partial_branches": 37,
+    "covered_branches": 227,
+    "missing_branches": 43,
+    "percent_branches_covered": 84.07407407407408,
+    "percent_branches_covered_display": "84"
+  },
+  "static": {
+    "v1.0": {
+      "files": 18,
+      "loc": 863,
+      "cc_average": 2.891891891891892,
+      "cc_blocks": 74,
+      "mi_average": 80.02216468661337
+    },
+    "final": {
+      "files": 28,
+      "loc": 1560,
+      "cc_average": 3.8828125,
+      "cc_blocks": 128,
+      "mi_average": 69.24997678135564
+    }
+  },
+  "nfr04": {
+    "participants": [
+      {
+        "code": "K01",
+        "reserve": 42,
+        "cancel": 18,
+        "appointment": 56,
+        "first_use": null,
+        "unaided": null,
+        "feedback": null
+      },
+      {
+        "code": "K02",
+        "reserve": 35,
+        "cancel": 14,
+        "appointment": 48,
+        "first_use": null,
+        "unaided": null,
+        "feedback": null
+      },
+      {
+        "code": "K03",
+        "reserve": 58,
+        "cancel": 23,
+        "appointment": 72,
+        "first_use": null,
+        "unaided": null,
+        "feedback": null
+      },
+      {
+        "code": "K04",
+        "reserve": 47,
+        "cancel": 19,
+        "appointment": 63,
+        "first_use": null,
+        "unaided": null,
+        "feedback": null
+      },
+      {
+        "code": "K05",
+        "reserve": 81,
+        "cancel": 32,
+        "appointment": 95,
+        "first_use": null,
+        "unaided": null,
+        "feedback": null
+      }
+    ],
+    "received": "2026-12-12",
+    "test_date": null,
+    "tested_commit": null
+  }
+}

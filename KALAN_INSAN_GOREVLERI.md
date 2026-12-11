@@ -1,10 +1,13 @@
-# Kalan insan görevleri
+# Kalan insan görevleri — 12.12.2026
 
-1. **İşveren onay kanıtı ve SRS v1.0:** E-posta doğrulaması görüşmesinin gerçek tarih/katılımcı/imza veya mesajını CR-03 alanına ekleyin. İşveren özgün v0.1 ile CR-03 revizyonunu inceleyip gerçek onaylı v1.0 dosyasını üretmeli; mevcut teknik etiketler yeniden adlandırılmamalı. Kanıt: gerçek belge/mesaj ve tarih.
-2. **Gerçek SMTP/HTTPS yapılandırması:** Mevcut, yetkili posta hizmetinin host/port/TLS/gönderen ve gerekiyorsa parolasını ortamda tanımlayın; PUBLIC_APP_URL ve HTTPS kökünü ayarlayın. Satın alma veya depoya sır ekleme yok. Sentetik deneme adresine gerçek teslimi ve hata durumunu kontrol edin; tokeni kanıtta gizleyin. Gerçek veriye migration öncesinde veri yedeği/plan/staging geçişi yapılmalı. Bu oturumda gerçek SMTP bilgisi verilmedi.
-3. **Beş katılımcılı kullanılabilirlik:** Uygulamayı ilk kez kullanan beş kişiye rezervasyon, iptal ve randevu görevlerini yardımsız verin. Her görev ≤180 saniye/başarı/hata/geri bildirim kaydedin; üç ana görevin her birinde ≥4/5 hedefini ölçün. E-posta doğrulamayı ek dördüncü görev olarak ayrı kaydedin; ana eşiklerle karıştırmayın. Gerçek kişisel veri yerine K01–K05 kullanın. Kanıt: boş formun gerçek ölçümlerle doldurulması ve test edilen commit.
-4. **Bağımsız UAT:** Ders sorumlusunun eşleştirdiği grup mevcut beş kabul senaryosunu ve CR-03 ekini çalıştırmalı; sonuç/kanıt/kararı kendi adına doldurmalı. Otomatik tarayıcı sonuçları bağımsız kabul değildir.
-5. **Karşılıklı insan incelemesi ve katkı beyanı:** İki ekip üyesi gerçek hesaplarıyla birbirinin PR'ını incelemeli; bulgu/yanıt/kapanış bağlantıları ve gerçek bireysel katkılar kaydedilmeli. AI'nin ürettiği çalışma insan katkısı/incelemesi gibi beyan edilmemeli.
-6. **Paylaşım ve ders teslimi:** Kullanıcı incelemesinden sonra push için açık onay verilmeli; uzak CI gerçek koşusu izlenmeli. Ders sorumlusu erişimi ve teslim edilecek gerçek SHA doğrulanmalı. Bu çalışma push/merge/force push yapmaz; mevcut etiketleri değiştirmez.
+Teknik testler ve belgeler hazırdır; aşağıdakiler otomatik sonuçlarla doldurulamaz. Güncel ayrıntı FINAL_AUDIT_REPORT.md içindedir.
 
-Bu liste otomasyonla yapılabilecek geliştirmeleri insan görevi diye ertelemez. Akademik/kurumsal logo izni doğrulanmadığından uygulama izin gerektirmeyen tipografik kimliği kullanır; logo kullanmak zorunlu bir teslim engeli değildir.
+1. **Dilara / NFR-04:** K01–K05 süreleri alındı, her görevde 5/5 süre uygun. Test tarihi/sürümü, ilk kullanım, yardımsız başarı ve gerçek “Kullanırken zorlandığın bir yer oldu mu?” yanıtlarını teyit edip anonim kayda ekleyin. Yeniden ölçüm gerekiyorsa önceki bildirimi silmeyin.
+2. **Bağımsız grup / UAT:** UAT_PAKETI.md ve UAT_Report.pdf içindeki beş senaryoyu geliştirici yönlendirmesi olmadan uygulayın; gerçek sonuç/kanıt/karar/onayı girin. Mevcut durum 5 Not Run.
+3. **Eray ve Tuna / işveren:** ISVEREN_ONAY_FORMU.md üzerinden konu, SRS v1.0, Requirements Review ve CR-03 kapsam onaylarının gerçek mesaj/imza/tarihini sağlayın. Kullanıcının görüşme beyanı imzalı onay sayılmaz.
+4. **Ekip / posta ve geçiş:** Yetkili mevcut SMTP/HTTPS ortamıyla gerçek teslimi doğrulayın; sırları depoya koymayın. Gerçek DB'ye geçişte yedek/plan ve eski öğrencilerin yeniden doğrulama iletişimi gerekir. Yerel migration testleri Pass.
+5. **Dilara ve Zeynep / inceleme:** PR #3 ve PR #4 onayları ile PR #2 kabul yorumu doğrulandı; karşılıklı inceleme tamamdır. Yeni geliştirme veya aynı incelemeyi tekrarlama gerekmiyor. PR #5’in son belge/ek test farkına göre entegrasyon kararını verin; yalnız bu PR alındıktan sonra karşılanan PR #2/#4’ü merge etmeden kapatın. Bu çalışma main’e merge veya PR kapatma yapmaz.
+6. **Zeynep / erişim:** Repo özel; Serap hocanın davet ve kabul durumunu sahibi olarak doğrulayın. Mevcut oturum push yetkili, admin değil; hocanın hesabı bilinmiyor.
+7. **Her öğrenci / sunum:** Kendi katkı ve kullanım beyanını kontrol edip kod/testleri açıklamaya hazırlanın. Yönergedeki sunum 17.12.2026. Nihai insan kabulünden sonra sürüm/etiket kararını verin; mevcut v1.0/v1.1 etiketleri taşınmaz.
+
+Kendi dala commit/push son kullanıcı talebiyle yetkilidir; tekrar push onayı gerekmez. Bağımsız insan onayı, kişisel veri yayını veya main'e merge bunun kapsamına girmez.

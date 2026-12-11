@@ -1,0 +1,16 @@
+{
+  "v1.0": {
+    "files": 18,
+    "loc": 863,
+    "cc_average": 2.891891891891892,
+    "cc_blocks": 74,
+    "mi_average": 80.02216468661337
+  },
+  "final": {
+    "files": 28,
+    "loc": 1560,
+    "cc_average": 3.8828125,
+    "cc_blocks": 128,
+    "mi_average": 69.24997678135564
+  }
+}

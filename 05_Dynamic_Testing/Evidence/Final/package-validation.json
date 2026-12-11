@@ -1,0 +1,15 @@
+{
+  "source_commit": "54449425f0b54d03555d3a267ce53d73b12ec1ce",
+  "app_tree": "00549448bb0f72c89696b6ca0f052e50084b43ed",
+  "files": 3365,
+  "manifest_hash_check": "Pass",
+  "zip_integrity": "Pass",
+  "secret_pattern_check": "Pass",
+  "student_id_redactions": [
+    "PROJECT_ANALYSIS.md",
+    "TEAM_TASK_DISTRIBUTION.md",
+    "TECHNICAL_ARCHITECTURE_PLAN.md"
+  ],
+  "excluded_count": 18,
+  "tested_package_source_commit": "54449425f0b54d03555d3a267ce53d73b12ec1ce"
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "id": 48882238057,
+    "run_number": 27,
+    "event": "pull_request",
+    "head_sha": "54449425f0b54d03555d3a267ce53d73b12ec1ce",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48882238057",
+    "jobs": [
+      {
+        "name": "browsers (firefox)",
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "test",
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "browsers (chromium)",
+        "conclusion": "success",
+        "status": "completed"
+      }
+    ]
+  },
+  {
+    "id": 48882134792,
+    "run_number": 26,
+    "event": "push",
+    "head_sha": "54449425f0b54d03555d3a267ce53d73b12ec1ce",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48882134792",
+    "jobs": [
+      {
+        "name": "browsers (chromium)",
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "browsers (firefox)",
+        "conclusion": "success",
+        "status": "completed"
+      },
+      {
+        "name": "test",
+        "conclusion": "success",
+        "status": "completed"
+      }
+    ]
+  }
+]

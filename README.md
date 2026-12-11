@@ -1,5 +1,18 @@
 # Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi
 
+## Nihai teslim adayı — 12.12.2026
+
+[Final PR #5](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/5) açık; `5444942` için push #26 ve PR #27 CI başarılı. UAT ZIP temiz geçici dizinde kuruldu ve üç rol girişi doğrulandı. Main’e merge yapılmadı. Son commit/CI paket manifestinde.
+
+Son doğrulama: PostgreSQL **194 Pass / 3 Skip**, SQLite **181 Pass / 16 Skip**; Chrome ve Firefox **20’şer Pass**. Test seviyesi: **18 Unit, 176 Integration, 20 farklı System**. Fail yok. Satır kapsamı **%95,20**, dal **%84,07**; satır değeri ayrı deyim ölçümü değildir. 30 oda/1000 başlangıç rezervasyonu/20 kullanıcı yükü **309,6 sn**, **10.711 istek, 0 hata, p95 200 ms**.
+
+[Final denetim](FINAL_AUDIT_REPORT.md), [teslim takibi](FINAL_TESLIM_TAKIP.md), [bağımsız UAT kurulumu ve beş senaryo](06_Validation/UAT_PAKETI.md), [NFR-04 raporu](06_Validation/NFR04_Kullanilabilirlik_Raporu.md), [işveren onay formu](01_Requirements/ISVEREN_ONAY_FORMU.md), [güncel kapsam HTML](05_Dynamic_Testing/Coverage_Report/final-html/index.html).
+
+Bildirilen beş katılımcının süreleri her görevde ≤180 sn; ilk kullanım/yardımsızlık/tarih/sürüm/geri bildirim teyidi bekler. Bağımsız UAT **5 Not Run**; işveren onaylı SRS v1.0 ve CR-03 kanıtı, gerçek SMTP teslimi eksiktir. **Teknik aday hazır; nihai akademik kabul tamamlanmış değildir.** Eski rapor bölümleri tarihli geçmiş kayıtlardır. Güncel PDF’lerin ilk bölümü final ölçümlerini, işaretli ekleri eski sürümü gösterir.
+
+Temiz kurulum ve demo için `DEMO_DATA.md` ve UAT paketini izleyin. Kendi parolanızı ortamda tanımlayın; pakette hazır parola yoktur. Giriş: `http://127.0.0.1:8000/giris/`. Öğrenci `elif@students.example.test`, akademisyen `deniz@example.test`, yönetici `ece@example.test` kurgusal hesaplardır. Gerçek SMTP sağlanmadığında posta kutusu simülasyonu gerçek teslim sayılmaz.
+
+
 Django tabanlı Türkçe web uygulaması. Öğrenciler oda rezervasyonu ve akademisyen randevusu oluşturur; akademisyenler ofis saatlerini ve talepleri yönetir; yöneticiler fakülteleri, odaları, hesapları ve rezervasyonları yönetir. Mevcut Django Templates, Django Admin ve SQLite/PostgreSQL mimarisi korunmuştur.
 
 ## Güncel Aşama 3 — CR-03 ve ISUBÜ arayüzü
@@ -30,7 +43,7 @@ Doğrulamayı gösterme:
 
 1. Bekleyen sentetik hesapla giriş yapın veya `students.example.test` uzantısıyla yeni sentetik kayıt oluşturun.
 2. Bekleme ekranında spam/süre açıklamasını görün. Mevcut oturum kendi adresi için yeniden gönderebilir; 60 saniye dolmadan sunucu ve arayüz engeller.
-3. `/private/tmp/faculty-stage3-mail/` içindeki son mesajı yerel editörde açın; bağlantıyı tarayıcıda açıp **E-posta adresimi doğrula** düğmesine basın. GET tek başına doğrulamaz.
+3. Özel yerel posta dizinindeki son mesajı editörde açın; bağlantıda kayıt parolasından farklı yeni bir parola belirleyip onaylayın. GET tek başına doğrulamaz; eski parola geçersiz olur.
 4. Giriş yapıp rezervasyon deneyin. Bağlantıyı yeniden açtığınızda ikinci tüketim kabul edilmez.
 
 Bu **yerel posta simülasyonudur**, gerçek teslim değildir. Özel posta dizini 0700, dosyaları 0600; tokenleri ekran görüntüsüne/Git'e kopyalamayın. Üretimde yerel backend kapalıdır; HTTPS ve gerçek SMTP gerekir. SMTP ayarları ve durum modeli [e-posta raporunda](EMAIL_VERIFICATION_REPORT.md), değişkenler `.env.example` içindedir; ortam dosyası otomatik yüklenmez. SMTP sağlanmadı; bu insan yapılandırma görevidir.
@@ -73,8 +86,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt
 export DJANGO_DEBUG=1
 .venv/bin/python 03_Application/src/manage.py migrate
-.venv/bin/python 03_Application/src/manage.py seed_demo
-.venv/bin/python 03_Application/src/manage.py createsuperuser
+# Çeşitli demo hesapları için DEMO_DATA.md: ayrı campus-demo veritabanı ve kendi parola ortam değişkeniniz gerekir.
 .venv/bin/python 03_Application/src/manage.py runserver 127.0.0.1:8000
 ```
 
