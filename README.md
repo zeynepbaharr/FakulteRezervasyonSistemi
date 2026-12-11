@@ -2,6 +2,8 @@
 
 ## Nihai teslim adayı — 12.12.2026
 
+[Final PR #5](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/5) açık; `5444942` için push #26 ve PR #27 CI başarılı. UAT ZIP temiz geçici dizinde kuruldu ve üç rol girişi doğrulandı. Main’e merge yapılmadı. Son commit/CI paket manifestinde.
+
 Son doğrulama: PostgreSQL **194 Pass / 3 Skip**, SQLite **181 Pass / 16 Skip**; Chrome ve Firefox **20’şer Pass**. Test seviyesi: **18 Unit, 176 Integration, 20 farklı System**. Fail yok. Satır kapsamı **%95,20**, dal **%84,07**; satır değeri ayrı deyim ölçümü değildir. 30 oda/1000 başlangıç rezervasyonu/20 kullanıcı yükü **309,6 sn**, **10.711 istek, 0 hata, p95 200 ms**.
 
 [Final denetim](FINAL_AUDIT_REPORT.md), [teslim takibi](FINAL_TESLIM_TAKIP.md), [bağımsız UAT kurulumu ve beş senaryo](06_Validation/UAT_PAKETI.md), [NFR-04 raporu](06_Validation/NFR04_Kullanilabilirlik_Raporu.md), [işveren onay formu](01_Requirements/ISVEREN_ONAY_FORMU.md), [güncel kapsam HTML](05_Dynamic_Testing/Coverage_Report/final-html/index.html).

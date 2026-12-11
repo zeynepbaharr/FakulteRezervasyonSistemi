@@ -20,4 +20,4 @@ Güncel karar: teknik aday hazır; insan kabulü eksik. Ayrıntılı kanıt ve 7
 - [ ] Zeynep: özel repoya Serap hocanın erişimini doğrulayın; mevcut oturum admin değil.
 - [x] v1.0/v1.1 tarihsel etiketleri kontrol edildi ve değiştirilmedi; güncel aday ayrıca tanımlandı.
 
-Son commit/push/CI ve paket doğrulama kaydı aşağıya eklenecektir. Final ZIP ve UAT ZIP proje klasörü dışında, Masaüstü'ndedir. İçlerindeki TESLIM_MANIFEST.json gerçek SHA'yı belirtir. İnsan kabulü olmadan yeni nihai etiket veya merge uygulanmaz.
+Son kayıt: `5444942` push edildi; PR #5 açık. Push #26 ve PR #27 bütün işleriyle success. ZIP temiz geçici dizinde migrate/seed iki kez/check ve üç rol UI girişi Pass; CRC/SHA256 manifest kontrolü Pass. Ham kanıtlar Evidence/Final içinde. Son teslim kaydı commiti ve aynı kod ağacının son CI durumu paket manifestinden okunur. Final ZIP ve UAT ZIP proje klasörü dışında, Masaüstü'ndedir. İçlerindeki TESLIM_MANIFEST.json gerçek SHA'yı belirtir. İnsan kabulü olmadan yeni nihai etiket veya merge uygulanmaz.

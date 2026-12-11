@@ -1,0 +1,75 @@
+Operations to perform:
+  Apply all migrations: accounts, admin, appointments, auth, contenttypes, rooms, sessions
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying rooms.0001_initial... OK
+  Applying rooms.0002_remove_room_unique_faculty_room_name_room_archived_and_more... OK
+  Applying rooms.0003_alter_faculty_options_alter_reservation_options_and_more... OK
+  Applying accounts.0002_user_faculty... OK
+  Applying accounts.0003_alter_user_options_alter_user_managers_and_more... OK
+  Applying accounts.0004_alter_user_email_alter_user_faculty_alter_user_role... OK
+  Applying accounts.0003_user_email_verified... OK
+  Applying accounts.0005_merge_account_histories... OK
+  Applying accounts.0006_alter_user_email_verified... OK
+  Applying accounts.0007_verificationlimit_user_verification_digest_and_more... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying appointments.0001_initial... OK
+  Applying appointments.0002_appointment_appointment_topic_length_and_more... OK
+  Applying sessions.0001_initial... OK
+Sunum kayıtları hazır. Mevcut hesaplar ve şifreler değiştirilmedi.
+Sunum kayıtları hazır. Mevcut hesaplar ve şifreler değiştirilmedi.
+System check identified no issues (0 silenced).
+[12/Dec/2026 00:46:55] "GET /giris/ HTTP/1.1" 200 2238
+[12/Dec/2026 00:46:55] "GET /giris/ HTTP/1.1" 200 2238
+[12/Dec/2026 00:46:55] "GET /static/tokens.css HTTP/1.1" 200 470
+[12/Dec/2026 00:46:55] "GET /static/campus.js HTTP/1.1" 200 6851
+[12/Dec/2026 00:46:55] "GET /static/campus.css HTTP/1.1" 200 16990
+[12/Dec/2026 00:46:55] "GET /static/favicon.svg HTTP/1.1" 200 221
+[12/Dec/2026 00:46:56] "POST /giris/ HTTP/1.1" 302 0
+[12/Dec/2026 00:46:56] "GET / HTTP/1.1" 200 9698
+[12/Dec/2026 00:46:56] "GET /static/tokens.css HTTP/1.1" 304 0
+[12/Dec/2026 00:46:56] "GET /static/campus.css HTTP/1.1" 304 0
+[12/Dec/2026 00:46:56] "GET /static/campus.js HTTP/1.1" 304 0
+[12/Dec/2026 00:46:56] "GET /static/favicon.svg HTTP/1.1" 304 0
+[12/Dec/2026 00:46:56] "GET /giris/ HTTP/1.1" 200 2238
+[12/Dec/2026 00:46:56] "GET /static/tokens.css HTTP/1.1" 200 470
+[12/Dec/2026 00:46:56] "GET /static/campus.css HTTP/1.1" 200 16990
+[12/Dec/2026 00:46:56] "GET /static/campus.js HTTP/1.1" 200 6851
+[12/Dec/2026 00:46:56] "GET /static/favicon.svg HTTP/1.1" 200 221
+[12/Dec/2026 00:46:57] "POST /giris/ HTTP/1.1" 302 0
+[12/Dec/2026 00:46:57] "GET /akademisyen-paneli/ HTTP/1.1" 200 4389
+[12/Dec/2026 00:46:57] "GET /static/campus.css HTTP/1.1" 304 0
+[12/Dec/2026 00:46:57] "GET /static/tokens.css HTTP/1.1" 304 0
+[12/Dec/2026 00:46:57] "GET /static/campus.js HTTP/1.1" 304 0
+[12/Dec/2026 00:46:57] "GET /static/favicon.svg HTTP/1.1" 304 0
+[12/Dec/2026 00:46:57] "GET /giris/ HTTP/1.1" 200 2238
+[12/Dec/2026 00:46:57] "GET /static/tokens.css HTTP/1.1" 200 470
+[12/Dec/2026 00:46:57] "GET /static/campus.js HTTP/1.1" 200 6851
+[12/Dec/2026 00:46:57] "GET /static/campus.css HTTP/1.1" 200 16990
+[12/Dec/2026 00:46:57] "GET /static/favicon.svg HTTP/1.1" 200 221
+[12/Dec/2026 00:46:58] "POST /giris/ HTTP/1.1" 302 0
+[12/Dec/2026 00:46:58] "GET /yonetim/ HTTP/1.1" 200 6264
+[12/Dec/2026 00:46:58] "GET /static/tokens.css HTTP/1.1" 304 0
+[12/Dec/2026 00:46:58] "GET /static/campus.css HTTP/1.1" 304 0
+[12/Dec/2026 00:46:58] "GET /static/admin/css/dashboard.css HTTP/1.1" 200 441
+[12/Dec/2026 00:46:58] "GET /static/campus-admin.css HTTP/1.1" 200 11407
+[12/Dec/2026 00:46:58] "GET /static/admin/css/base.css HTTP/1.1" 200 22120
+[12/Dec/2026 00:46:58] "GET /static/campus.js HTTP/1.1" 304 0
+[12/Dec/2026 00:46:58] "GET /static/admin/css/responsive.css HTTP/1.1" 200 16565
+[12/Dec/2026 00:46:58] "GET /static/favicon.svg HTTP/1.1" 304 0

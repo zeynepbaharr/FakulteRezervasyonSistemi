@@ -1,0 +1,28 @@
+{
+  "package": "UAT ZIP",
+  "migrate": "Pass",
+  "seed_twice": "Pass",
+  "django_check": "Pass",
+  "role_ui_logins": [
+    {
+      "role": "student",
+      "ui_login": "Pass",
+      "path": "/"
+    },
+    {
+      "role": "academic",
+      "ui_login": "Pass",
+      "path": "/akademisyen-paneli/"
+    },
+    {
+      "role": "admin",
+      "ui_login": "Pass",
+      "path": "/yonetim/"
+    }
+  ],
+  "local_url": "http://127.0.0.1:8001/giris/",
+  "folder": "Ayrı geçici final-package-check dizini",
+  "server_pid": 23629,
+  "passed": true,
+  "tested_package_source_commit": "54449425f0b54d03555d3a267ce53d73b12ec1ce"
+}

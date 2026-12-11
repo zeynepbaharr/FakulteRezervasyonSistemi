@@ -4,7 +4,24 @@ Bu paket ders sorumlusunun eşleştirdiği grup içindir. Geliştirici yardımı
 
 ## Kurulum
 
-Python 3.12+ ile ayrı sanal ortam oluşturun; `03_Application/requirements.txt` ve `requirements-dev.txt` yükleyin. `DJANGO_DEBUG=1`, `SQLITE_PATH=/private/tmp/campus-demo-uat.sqlite3`, `STUDENT_EMAIL_DOMAIN=students.example.test` ve kendi seçeceğiniz en az 12 karakterli `CAMPUS_DEMO_PASSWORD` ortam değişkenlerini ayarlayın. Windows'ta dosya yolunu kullanıcıya özel bir klasörde `campus-demo-uat.sqlite3` olarak seçin. `manage.py migrate`, `manage.py seed_demo`, `manage.py runserver 127.0.0.1:8000 --noreload` çalıştırın. Tam komut dosyası konumları README ve DEMO_DATA.md içindedir. Seed komutu yalnız ayrı demo veritabanında çalışır; gerçek kayıtları silmeyin.
+Python 3.12+ ile ayrı sanal ortam oluşturun; `03_Application/requirements.txt` ve `requirements-dev.txt` yükleyin. macOS/Linux için proje kökünden:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt
+export DJANGO_DEBUG=1
+export SQLITE_PATH="$PWD/campus-demo-uat.sqlite3"
+export STUDENT_EMAIL_DOMAIN=students.example.test
+# Kendi seçeceğiniz en az 12 karakterli parolayı gizli girişle yazıp Enter'a basın.
+read -r -s CAMPUS_DEMO_PASSWORD
+export CAMPUS_DEMO_PASSWORD
+python 03_Application/src/manage.py migrate
+python 03_Application/src/manage.py seed_demo
+python 03_Application/src/manage.py runserver 127.0.0.1:8000 --noreload
+```
+
+Windows'ta sanal ortamı `.venv\Scripts\Activate.ps1` ile etkinleştirin; aynı değişkenleri PowerShell `$env:...` üzerinden ayarlayın. `SQLITE_PATH`, kullanıcıya özel klasörde `campus-demo-uat.sqlite3` adlı yeni dosyanın tam yolu olmalıdır. Mevcut dosyaları silmeyin; eski demo yerine yeni adlı ayrı dosya seçin. Başlangıç adresi `http://127.0.0.1:8000/giris/`. Seed komutu yalnız ayrı demo veritabanında çalışır; gerçek kayıtları silmez. Ayrıntılar README ve DEMO_DATA.md içinde.
 
 Hesaplar: öğrenci `elif@students.example.test`, akademisyen `deniz@example.test`, yönetici `ece@example.test`. Parola pakette bulunmaz; kurulumda sizin belirlediğiniz değerdir. Eski demo hesabında tekrarlı talepler varsa yeni ayrı demo dosyası kullanın. Demo öğrenci Elif için Deniz ile yarın mevcut bir talep bulunur; yeni randevu senaryosunda farklı akademisyen veya uygun başka gün seçin. Mevcut rezervasyonun saatini tekrarlamayın. Gelecek tarih ve kapasiteyi kontrol edin; 60 dakika kuralına uygun kayıt seçin.
 
