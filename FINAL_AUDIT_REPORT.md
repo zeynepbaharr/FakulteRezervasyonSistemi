@@ -10,11 +10,11 @@ Main ve Zeynep dalları değiştirilmedi. Main'e merge yapılmaz. Kullanıcını
 
 ## Güncel GitHub ve kapanış kanıtı
 
-- [PR #2](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2): açık, `987ea96`, değişiklik talebi mevcut. Dört bulgu eski kaynak dalında kapanmış değildir.
+- [PR #2](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2): açık, eski kaynak `987ea96` değişmemiştir. Eski CHANGES_REQUESTED kaydı korunur. Dilara’nın [12.12.2026 00:32:57 Türkiye tarihli kabul yorumu](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#issuecomment-7635617290), PR #4 düzeltmelerini inceleyip kabul ettiğini doğrular. Dört bulgu güncel PR #5 sürümünde karşılanmıştır. Eski PR #2 kodunu yeniden birleştirmek gerekmez; kabul yorumu kaynak SHA’yı değiştirmez.
 - [PR #3](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3): Zeynep'in ilk değişiklik talebi ve `cc48002` onayı gerçek kayıttır; `cc23887` ile daha önce birleştirilmiş. Parola sahipliği ve Windows posta koruması düzeltmesi Zeynep katkısıdır.
 - [PR #4](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4): açık, `99b8d55`. Dilara'nın [gerçek APPROVED incelemesi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4#pullrequestreview-6306909030) mevcut. Birleştirilmiş değildir. R1/R2 düzeltmeleri `a5a1f35`; kendi dalında `6278a59` ve ek regresyonlarla karşılığı var. Aynı düzeltmeler tekrar yazılmadı.
 - R1 ayrıcalıklı hesap değişimi ve R2 akademisyen fakültesi kendi dalında retest Pass. R3 doğrulama sırasında kilit korunması ve R4 kapsam kapısı güncel altyapıda mevcut. Ayrıntı `ASAMA4_FINAL_DURUM_RAPORU.md` ve `CODE_REVIEW_PR2.md` içindedir.
-- Entegrasyon riski: PR4 ve bu dal `accounts/admin.py` ve testlerde aynı düzeltmeyi içerir. İki PR sırayla alınırsa ortak değişiklikleri tekrar uygulamayın; belge değişikliklerini tek tek karşılaştırın. PR2'nin eski hesap/doğrulama/migration dosyalarını komple geri almak güvenlik regresyonu yaratır. Bu denetimde merge yapılmadı.
+- Entegrasyon doğrulaması: PR #4 ve PR #5 üretim kodu, şablon, migration, servis ve CI dosyaları aynıdır. Tek uygulama farkı kendi dalındaki 14 satırlık ek güvenlik testidir. PR #4’ün beş `Final-main-cc23887` ham kanıtı kayıpsız alındı; kendi güncel PDF’sinde Zeynep’in PR #4 raporu tarihsel ek olarak korunur. Git merge-tree denemesi beş çakışma gösterdi: `accounts/test_integration.py`, `Code_Review_Report.pdf`, `DEGERLENDIRME_KAYDI.md`, `AI_USAGE_LOG.md`, `KALAN_INSAN_GOREVLERI.md`. Deneme branch/index/çalışma dosyalarını değiştirmedi. PR #5 uygun kodu ve iki tarafın kanıtlarını içerdiği için önerilen yol yalnız PR #5 üzerinde son entegrasyon kararı, ardından karşılanan PR #2/#4’ü kapatmaktır. PR #4’ü ayrıca zorla birleştirmek veya Zeynep’ten aynı düzeltmeleri tekrar istemek gerekmez. Main’e merge yapılmadı.
 - [Issue #1](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/issues/1) kapalı. R1/R2 ve CI-F401 ayrı PR/XLSX kayıtlarına bağlı; var olmayan Issue bağlantısı üretilmedi. Severity ve priority birbirinden ayrı. Eski XLSX hata kayıtları silinmedi.
 - CI [#13](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48636932210)/[#14](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48637593299) Ruff F401 nedeniyle fail; test adımı koşmamıştır. `43ca87a` yalnız kullanılmayan importu kaldırdı. [#17](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48739588041)/[#18](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48739598100) ve [#24](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48755859306)/[#25](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48755870502) success. Ham son durum: `Evidence/Final/github-snapshot.json`, `github-reviews.json`.
 
@@ -70,7 +70,7 @@ Yönergedeki tüm ana PDF/XLSX yolları mevcut; yeni SRS.pdf eklendi. 23 PDF'nin
 
 7. **Çalışan yazılım ve teknik yapı: 5/5.** 03_Application; kaynak/bağımlılık/migration/kurgu seed; iki DB ve iki tarayıcı başarılı.
 
-8. **Statik analiz, kalite ve Code Review: 9/10.** Ruff Pass; Radon üç karşılaştırma; gerçek PR2/3/4 review. Eski PR2 kapanışı ve ölçülmeyen tekrar metriği açık.
+8. **Statik analiz, kalite ve Code Review: 10/10.** Ruff Pass, aynı kapsamda üç Radon metriği, gerçek karşılıklı PR2/3 review, PR4 geliştirici yanıtı/düzeltme/onayı ve PR2 kabul yorumu mevcut. İnceleme düzeltme-kabul zinciri tamamlandı. Ölçülmeyen tekrar metriği N/A olarak korunur; yönergenin en az üç kalite ölçütü koşulu karşılanır. Eski PR’ın idari kapanışı yeni kod review görevi değildir.
 
 9. **Unit ve Integration: 8/8.** 18 Unit; 176 Integration Pass. DB/HTTP kullanan booking_rules Unit sayılmadı.
 
@@ -86,7 +86,7 @@ Yönergedeki tüm ana PDF/XLSX yolları mevcut; yeni SRS.pdf eklendi. 23 PDF'nin
 
 15. **Bireysel katkı ve sunum: 3/5.** Individual_Contributions.pdf; AI_Usage_Declaration.pdf; gerçek Git kayıtları. Her öğrencinin teyidi ve 17.12.2026 sunumu bekler.
 
-**Toplam: 78/100 tahmini.** Eksik insan kanıtları tamamlanmadan 100/100 iddiası yoktur. Nihai not Serap hocaya aittir.
+**Toplam: 79/100 tahmini (önceki 78/100).** Artış yalnız kapanışı doğrulanan kod incelemesi için +1 puandır. UAT, işveren onayı, sunum veya kullanılabilirlik koşulları için yeni kanıt oluşmadığından diğer puanlar değiştirilmedi. Eksik insan kanıtları tamamlanmadan 100/100 iddiası yoktur. Nihai not Serap hocaya aittir.
 
 ## Sürüm, paket ve insan işlemleri
 
@@ -94,7 +94,7 @@ Mevcut v1.0 `61ced3e257be59730860a3e1f221ae539ab5f9f8`; v1.1 `5927b26255672430cc
 
 Repo özeldir. Mevcut kimlik push/pull yetkili fakat admin değildir; hocanın hesabı/erişim kaydı bilinmediği için erişimi doğrulanamadı. Zeynep repo sahibi olarak hocanın davetini ve kabulünü kontrol etmeli. Son push/PR/CI adresi paket içindeki TESLIM_MANIFEST.json ve güncel takip kaydında verilir.
 
-Dilara: gerçek NFR04 test tarihi/SHA/ilk kullanım/yardımsızlık/başarı ve geri bildirimleri teyit edip anonim kayda eklemek; işverene onay formunu ve bağımsız gruba UAT paketini göndermek; bireysel katkıyı incelemek. Zeynep: son PR kod/belge incelemesi, PR2/4 kapanış ve entegrasyon kararı, hoca erişimi, kendi katkı teyidi. İşveren Eray/Tuna: gerçek SRS/review/CR-03 onayı. Eşleştirilmiş bağımsız grup: beş UAT senaryosu ve gerçek kabul kararı. Ekip: SMTP/HTTPS gerçek teslim doğrulaması ve 17.12.2026 sunumu.
+Dilara: gerçek NFR04 test tarihi/SHA/ilk kullanım/yardımsızlık/başarı ve geri bildirimleri teyit edip anonim kayda eklemek; işverene onay formunu ve bağımsız gruba UAT paketini göndermek; bireysel katkıyı incelemek. Zeynep: PR #5’in son belge/ek test farkı için entegrasyon kararı, ardından PR #2/#4 idari kapanışı, hoca erişimi ve kendi katkı teyidi. PR #3 ve PR #4 için tamamlanmış karşılıklı kod incelemeleri tekrar istenmez. İşveren Eray/Tuna: gerçek SRS/review/CR-03 onayı. Eşleştirilmiş bağımsız grup: beş UAT senaryosu ve gerçek kabul kararı. Ekip: SMTP/HTTPS gerçek teslim doğrulaması ve 17.12.2026 sunumu.
 
 Paketler: `/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi-Final.zip` ve `/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi-UAT.zip`. Parola/token/yerel DB/bağımlılık/önbellek/özel katılımcı kaydı yoktur. Paket final SHA/uygulama ağacı ve SHA256 dosya listesini içerir. **Teknik aday gönderilebilir; eksiksiz nihai akademik kabul henüz yoktur.**
 
@@ -105,3 +105,11 @@ Paketler: `/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi-Final.zip` ve `/
 UAT ZIP ayrı geçici dizine açıldı: migrate, seed_demo iki kez, Django check ve üç rolün gerçek giriş formundan oturum açması **Pass**. İlk yardımcı paket betiğinde açık type=submit seçicisi bulunamadı; mevcut sistem testinin Giriş yap rol seçicisiyle düzeltilip yeniden doğrulandı. Ürün kodunda değişiklik yok. Destek betiği hatası kanıt notunda korunur. Yerel sunum `http://127.0.0.1:8001/giris/`; rastgele demo parolası yalnız yerel 0600 izinli özel dosyada, Git/ZIP dışında tutulur.
 
 ZIP CRC ve her dosyanın manifest SHA256 kontrolü geçti. Tarihsel görev dağılımındaki öğrenci numaraları yalnız teslim kopyasında çıkarıldı; özgün kayıt depoda korunur. Gerçek katılımcı isimleri, canlı parola/token ve yerel veritabanları pakette yoktur. CI ve son belge commitinin ardından paketler aynı yollarda yeniden üretilecektir.
+
+## Karşılıklı inceleme kapanışı - 12.12.2026 güncel kayıt
+
+PR #2/#3/#4/#5 metadata, review, satır yorumu, tartışma, geliştirici açıklaması, düzeltme commitleri ve CI kayıtları yeniden okundu. **Dilara -> Zeynep ve Zeynep -> Dilara karşılıklı kod incelemeleri tamamdır.** PR #5 üzerinde henüz yeni review yoktur; bu, önceki tamamlanmış incelemeleri eksik hale getirmez. Final farkı belge/kanıt güncellemesi ve daha önce doğrulanmış ek güvenlik testidir.
+
+PR #2’deki R1/R2/R3/R4 ortak güncel sürümde karşılanır; kaynak dalın değişmemesi geçmişin korunduğunu gösterir. Uygun Hesabım/profil/parola ve arayüz geliştirmeleri c961602/PR #3 yoluyla korunmuştur. Kapsam dışı şifre sıfırlama ve panelden tam yetkili yönetici oluşturma geri alınmaz. PR #4 onayı ile PR #2 kabul yorumu gerçek kapanış kanıtıdır; yeni bir Zeynep geliştirme görevi yoktur.
+
+Ham güncel kanıt `05_Dynamic_Testing/Evidence/Final/review-closure-20261212.json`; karşılaştırma ve sanal merge çıktısı da aynı dosyadadır. PR #4’ten taşınan beş dosyanın SHA256’sı kaynak git bloblarıyla eşleşir. Önceki review geçmişi ve özgün test logları silinmedi. Sadece belge/kanıt değişti; 03_Application ağacı `00549448bb0f72c89696b6ca0f052e50084b43ed` olarak korunur. Bu güncelleme bağımsız UAT veya işveren onayı üretmez.

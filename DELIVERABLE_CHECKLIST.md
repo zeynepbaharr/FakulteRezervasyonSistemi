@@ -1,3 +1,5 @@
+> Güncel inceleme kapanışı (12.12.2026): PR #4 APPROVED ve PR #2 kabul yorumu doğrulandı; karşılıklı review tamam. Eski aşağıdaki “Dilara tekrar inceler” maddesi artık bekleyen iş değildir. PR #4 tarihli beş ham kanıtı ve code review PDF’si güncel teslimde korundu. Güncel yol PR #5 için entegrasyon kararı, ardından PR #2/#4 idari kapanışıdır.
+
 > 12.12.2026 güncel durum ve kanıtlar: FINAL_TESLIM_TAKIP.md ve FINAL_AUDIT_REPORT.md. Aşağıdaki eski işaretler tarihli sürüm kaydıdır.
 
 # TESLİM KLASÖRLERİ VE ÇIKTI KONTROL LİSTESİ

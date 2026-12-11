@@ -1,6 +1,6 @@
 # Final teslim takibi — 12.12.2026
 
-Güncel karar: teknik aday hazır; insan kabulü eksik. Ayrıntılı kanıt ve 78/100 tahmin FINAL_AUDIT_REPORT.md içindedir.
+Güncel karar: teknik aday hazır; insan kabulü eksik. Ayrıntılı kanıt ve 79/100 tahmin FINAL_AUDIT_REPORT.md içindedir.
 
 - [x] Mevcut değişiklikler ve geçmiş korundu; GitHub dallar/PR2/3/4/Issue/CI okundu.
 - [x] Son kod: PostgreSQL 194 Pass/3 Skip, SQLite 181 Pass/16 Skip; Chrome ve Firefox 20'şer Pass.
@@ -14,7 +14,8 @@ Güncel karar: teknik aday hazır; insan kabulü eksik. Ayrıntılı kanıt ve 7
 - [ ] Eray/Tuna: ISVEREN_ONAY_FORMU.md ile SRS v1.0, Review ve CR-03 gerçek onayını sağlayın.
 - [ ] Ekip: gerçek SMTP/HTTPS posta teslimini mevcut yetkili hizmetle doğrulayın; token/parola paylaşmayın.
 - [x] Gerçek review ve CI başarısızlık/başarı kanıtları, R1/R2 retest ve ≥5 regresyon korundu.
-- [ ] Dilara/Zeynep: yeni final PR'ını inceleyin, PR2/4 entegrasyon/kapanış kararını kendiniz verin. Merge yapılmadı.
+- [x] Karşılıklı code review: PR #3 Zeynep onayı; PR #4 Dilara onayı; PR #2 güncel kabul yorumu doğrulandı. Tamamlanan incelemeler tekrarlanmaz.
+- [ ] Son GitHub işlemi: PR #5 güncel farkı için entegrasyon kararı; alındıktan sonra karşılanan PR #2/#4’ü merge etmeden kapatma. Main’e bu oturumda merge yapılmadı.
 - [x] 23 PDF ve 4 XLSX güncellendi; eski sürümler korundu, render/formül kontrolleri yapıldı.
 - [ ] Her öğrenci: bireysel katkı/beyan ve 17.12.2026 sunum hazırlığı.
 - [ ] Zeynep: özel repoya Serap hocanın erişimini doğrulayın; mevcut oturum admin değil.
