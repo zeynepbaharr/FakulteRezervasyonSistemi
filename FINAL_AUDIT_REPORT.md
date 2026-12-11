@@ -1,5 +1,14 @@
 # Nihai teslim denetimi
 
+## Güncel main ve kapanış kaydı - 12.12.2026
+
+PR #5 kullanıcı tarafından `bf341864bf59a4876f5541cb4c8f90cf5f0cffa9` ile main’e birleştirildi (12.12.2026 01:51:25 Türkiye). Main [CI #32](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48892799308) **success**. PR #2 ve #4 açıklama yorumlarıyla birleştirilmeden kapalı; PR #3 zaten birleştirilmişti. Karşılıklı review, kabul yorumları ve kaynak dallar korundu. Yeni merge veya yeniden inceleme gerekmiyor.
+
+`03_Application` ağacı `00549448bb0f72c89696b6ca0f052e50084b43ed`; PR #5 ile main arasında uygulama ve CI farkı yok. R1/R2 korumaları, R3 kilit/pasiflik davranışı, R4 kapsam kapısı, Hesabım/profil/parola ve uygun arayüz geliştirmeleri main’de korunur. PR #4’ten alınan beş tarihli kanıtın SHA256 değerleri kaynakla eşleşir. Yeni özellik/test kodu eklenmedi; son başarılı CI yeniden doğrulandı, tamamlanan yerel tam koşu gereksiz yere tekrarlanmadı.
+
+Bağımsız UAT **5 Not Run**; sonuç gelmedi. NFR-04 ilk kullanım/yardımsızlık/tarih/sürüm/geri bildirim teyidi, gerçek işveren onayları, gerçek SMTP teslimi ve hoca erişimi eksikleri değişmedi. Tahmini puan **79/100** olarak korunur; idari PR kapanışı için ikinci kez puan eklenmez. Mevcut v1.0/v1.1 etiketleri değiştirilmedi. Güncel GitHub kanıtı `05_Dynamic_Testing/Evidence/Final/main-merge-bf34186.json` içinde. Aşağıdaki önceki açık PR/merge bekleniyor ifadeleri bu kapanıştan önceki tarihli kayıttır.
+
+
 12.12.2026 — **Teknik teslim adayı hazır; eksiksiz akademik kabul henüz tamamlanmadı.** Bu rapor Serap Ergün yönergesinin gerçek ölçümleri ve işveren v0.1/CR-03 kaydı üzerinden hazırlanmıştır. Tahmini puan öğretim üyesi notu değildir.
 
 ## Sürüm ve çalışma güvenliği

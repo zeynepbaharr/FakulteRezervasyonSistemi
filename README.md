@@ -1,5 +1,7 @@
 # Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi
 
+> Güncel main: `bf34186`; PR #5 birleştirildi, PR #2/#4 kapalı. Main CI #32 başarılı. Uygulama/test ağacı korunur; bağımsız UAT sonuçları bekleniyor. Güncel kayıt FINAL_AUDIT_REPORT.md başındadır; önceki açık PR ifadeleri tarihsel kayıttır.
+
 ## Nihai teslim adayı — 12.12.2026
 
 [Final PR #5](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/5) açık; `5444942` için push #26 ve PR #27 CI başarılı. UAT ZIP temiz geçici dizinde kuruldu ve üç rol girişi doğrulandı. Main’e merge yapılmadı. Son commit/CI paket manifestinde.
