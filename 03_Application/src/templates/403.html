@@ -1,1 +1,1 @@
-{% extends 'base.html' %}{% block content %}<h1>Erişim engellendi</h1><p>Bu sayfaya erişim yetkiniz bulunmuyor.</p>{% endblock %}
+{% extends "base.html" %}{% block title %}Erişim engellendi · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}{% block content %}<section class="panel error-panel"><span class="error-symbol" aria-hidden="true">!</span><h1>Erişim engellendi</h1><p>Bu sayfaya erişim yetkiniz bulunmuyor.</p><a class="primary-link" href="{% url 'login' %}">Giriş sayfasına dön</a></section>{% endblock %}

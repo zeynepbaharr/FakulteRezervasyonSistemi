@@ -1,0 +1,11 @@
+{
+  "python": "Python 3.14.0",
+  "database": "PostgreSQL 18.6, separate cluster 127.0.0.1:55439",
+  "browsers": [
+    "Chromium 159.0.8154.6",
+    "Firefox 159.0"
+  ],
+  "timezone": "Europe/Istanbul",
+  "source_commit": "c961602",
+  "scope": "synthetic, local; no remote CI or production access"
+}

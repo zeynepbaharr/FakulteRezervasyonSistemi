@@ -2,10 +2,14 @@ from django.contrib import admin
 from django.urls import path
 
 from apps.accounts import views as accounts
+from apps.accounts import verification
+from apps.accounts.profile import profile
 from apps.rooms import views as rooms
 from apps.appointments import views as appointments
 
 urlpatterns = [
+    path("eposta-dogrula/", verification.verify, name="verify_email"),
+    path("eposta-bekleniyor/", verification.waiting, name="verification_waiting"),
     path("yonetim/", admin.site.urls),
     path("akademisyenler/", appointments.academics, name="academics"),
     path("akademisyenler/<int:pk>/", appointments.availability, name="availability"),
@@ -19,6 +23,7 @@ urlpatterns = [
     path("talep/<int:pk>/<str:decision>/", appointments.decide, name="appointment_decide"),
     path("giris/", accounts.sign_in, name="login"),
     path("kayit/", accounts.register, name="register"),
+    path("hesabim/", profile, name="profile"),
     path("cikis/", accounts.sign_out, name="logout"),
     path("", rooms.rooms, name="rooms"),
     path("odalar/<int:room_id>/", rooms.schedule, name="schedule"),

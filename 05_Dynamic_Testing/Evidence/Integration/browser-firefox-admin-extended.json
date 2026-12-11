@@ -1,0 +1,14 @@
+{
+  "tests_run": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 16.5917
+    }
+  ]
+}

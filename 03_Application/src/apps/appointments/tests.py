@@ -1,4 +1,5 @@
 from datetime import timedelta
+from unittest.mock import patch
 
 from django.test import TestCase
 from django.urls import reverse
@@ -24,7 +25,7 @@ class AppointmentFlowTests(TestCase):
     def make_user(self, name, role):
         return User.objects.create_user(
             username=name, email=f"{name}@example.test", role=role, faculty=self.faculty,
-        )
+         email_verified=True)
 
     def book(self, start=None, topic="Proje değerlendirmesi"):
         self.client.force_login(self.student)
@@ -89,3 +90,28 @@ class AppointmentFlowTests(TestCase):
         self.assertEqual(OfficeBlock.objects.count(), 1)
         self.assertEqual(self.book(topic="Kısa").status_code, 200)
         self.assertFalse(Appointment.objects.exists())
+
+    def test_approved_appointment_can_be_cancelled_and_slot_reopens(self):
+        self.assertRedirects(self.book(), reverse("appointment_history"))
+        appointment = Appointment.objects.get()
+        availability_url = reverse("availability", args=[self.academic.pk])
+        slot_url = reverse("appointment_book", args=[self.block.pk, int(appointment.starts_at.timestamp())])
+
+        self.client.force_login(self.academic)
+        pending_panel = self.client.get(reverse("academic_panel"))
+        self.assertEqual(list(pending_panel.context["pending"]), [appointment])
+        self.assertEqual(list(pending_panel.context["history"]), [])
+        approval = self.client.post(reverse("appointment_decide", args=[appointment.pk, "approve"]))
+        self.assertRedirects(approval, reverse("academic_panel"))
+        panel = self.client.get(reverse("academic_panel"))
+        self.assertEqual(list(panel.context["pending"]), [])
+        self.assertEqual(list(panel.context["history"]), [appointment])
+
+        self.client.force_login(self.student)
+        self.assertNotContains(self.client.get(availability_url), f'href="{slot_url}"')
+        with patch("django.utils.timezone.now", return_value=appointment.starts_at - timedelta(hours=2)):
+            result = self.client.post(reverse("appointment_cancel", args=[appointment.pk]))
+        self.assertRedirects(result, reverse("appointment_history"))
+        appointment.refresh_from_db()
+        self.assertEqual(appointment.status, Appointment.Status.CANCELLED)
+        self.assertContains(self.client.get(availability_url), f'href="{slot_url}"')

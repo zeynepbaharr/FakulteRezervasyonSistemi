@@ -1,0 +1,14 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+<h1>Odaları kapatmayı onaylayın</h1>
+<p>Seçilen odalardaki gelecekte başlayacak <strong>{{ total }} aktif rezervasyon</strong> iptal edilecek.</p>
+<ul>{% for room in rooms %}<li>{{ room.faculty }} / {{ room.name }}: {{ room.future_count }} rezervasyon</li>{% endfor %}</ul>
+<p>İşlem onaylandığında yeni eklenmiş rezervasyonlar da kontrol edilir. Başlamış rezervasyonlar korunur. Odalar yeniden açılsa da iptal edilen rezervasyonlar geri gelmez.</p>
+<form method="post">{% csrf_token %}
+{% for room in rooms %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ room.pk }}">{% endfor %}
+<input type="hidden" name="action" value="close_rooms">
+<input type="hidden" name="confirm_close" value="yes">
+<input type="submit" value="Onayla ve odaları kapat">
+<a href="{% url 'admin:rooms_room_changelist' %}" class="button cancel-link">Vazgeç</a>
+</form>
+{% endblock %}

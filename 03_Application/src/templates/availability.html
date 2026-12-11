@@ -1,16 +1,25 @@
 {% extends 'base.html' %}
+{% block title %}Ofis saatleri · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block content %}
-<p><a href="{% url 'academics' %}">Akademisyenler</a></p>
-<h1>{{ academic.get_full_name|default:academic.email }}</h1>
-{% if academic.faculty %}<p class="muted">{{ academic.faculty }}</p>{% endif %}
-{% for day, slots in days.items %}
-<section class="panel"><h2>{{ day|date:"d F Y, l" }}</h2>
-<ul class="slots">
-{% for block_id, start, stamp, busy in slots %}
-<li><strong>{{ start|time:"H:i" }}</strong>
-{% if busy %}<span class="state">Dolu</span>
-{% else %}<a href="{% url 'appointment_book' block_id stamp %}">Talep et</a>{% endif %}</li>
-{% endfor %}
-</ul></section>
-{% empty %}<p class="panel">Gelecek ofis saati bulunmuyor.</p>{% endfor %}
+<header class="screen-heading">
+  <p class="breadcrumb"><a href="{% url 'academics' %}">Akademisyenler</a></p>
+  <h1>{{ academic.get_full_name|default:academic.email }}</h1>
+  {% if academic.faculty %}<p>{{ academic.faculty }}</p>{% endif %}
+</header>
+<div class="work-stack">
+  {% for day, slots in days.items %}
+  <section class="panel work-panel">
+    <h2>{{ day|date:"d F Y, l" }}</h2>
+    <ul class="slots office-slots">
+      {% for block_id, start, stamp, busy in slots %}
+      <li class="{% if busy %}slot-busy{% else %}slot-open{% endif %}">
+        <strong>{{ start|time:"H:i" }}</strong>
+        {% if busy %}<span class="state state-busy">Dolu</span>
+        {% else %}<a href="{% url 'appointment_book' block_id stamp %}">Talep et</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% empty %}<p class="empty-state">Gelecek ofis saati bulunmuyor.</p>{% endfor %}
+</div>
 {% endblock %}

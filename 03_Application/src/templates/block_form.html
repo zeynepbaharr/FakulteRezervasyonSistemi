@@ -1,9 +1,14 @@
 {% extends 'base.html' %}
+{% block title %}{% if office_block %}Ofis saatini düzenle{% else %}Ofis saati ekle{% endif %} · ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}
 {% block content %}
-<p><a href="{% url 'academic_panel' %}">Panele dön</a></p>
-<section class="panel auth">
-<h1>{% if block %}Ofis saatini düzenle{% else %}Ofis saati ekle{% endif %}</h1>
-<p class="muted">08.00–18.00 arasında en fazla dört saat seçin. Öğrencilere 20 dakikalık dilimler açılır.</p>
-<form method="post">{% csrf_token %}{{ form.as_p }}<button>Kaydet</button></form>
-</section>
+<div class="task-page">
+  <header class="screen-heading">
+    <p class="breadcrumb"><a href="{% url 'academic_panel' %}">Akademisyen paneli</a></p>
+    <h1>{% if office_block %}Ofis saatini düzenle{% else %}Ofis saati ekle{% endif %}</h1>
+    <p>08.00–18.00 arasında en fazla dört saat seçin. Öğrencilere 20 dakikalık dilimler açılır.</p>
+  </header>
+  <section class="panel work-panel booking-form">
+    <p>Mevcut randevu dilimlerini kaldıran düzenlemeler reddedilir. Blok kaldırıldığında ilgili bekleyen ve onaylı randevular iptal edilir.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button>Kaydet</button></form>
+  </section>
+</div>
 {% endblock %}

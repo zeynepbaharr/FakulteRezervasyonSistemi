@@ -5,20 +5,26 @@ from django.db.models import Q
 
 
 class Faculty(models.Model):
-    name = models.CharField(max_length=120, unique=True)
+    name = models.CharField("Fakülte adı", max_length=120, unique=True)
+
+    class Meta:
+        verbose_name = "fakülte"
+        verbose_name_plural = "Fakülteler"
 
     def __str__(self):
         return self.name
 
 
 class Room(models.Model):
-    faculty = models.ForeignKey(Faculty, on_delete=models.PROTECT)
-    name = models.CharField(max_length=120)
-    capacity = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(12)])
-    is_open = models.BooleanField(default=True)
-    archived = models.BooleanField(default=False)
+    faculty = models.ForeignKey(Faculty, verbose_name="Fakülte", on_delete=models.PROTECT)
+    name = models.CharField("Oda adı", max_length=120)
+    capacity = models.PositiveSmallIntegerField("Kapasite", validators=[MinValueValidator(1), MaxValueValidator(12)])
+    is_open = models.BooleanField("Açık", default=True)
+    archived = models.BooleanField("Arşivlendi", default=False)
 
     class Meta:
+        verbose_name = "oda"
+        verbose_name_plural = "Odalar"
         constraints = [
             models.UniqueConstraint(fields=["faculty", "name"], condition=Q(archived=False), name="unique_faculty_room_name"),
             models.CheckConstraint(condition=Q(capacity__range=(1, 12)), name="valid_room_capacity"),
@@ -35,15 +41,22 @@ class Reservation(models.Model):
         ADMIN_CANCELLED = "admin_cancelled", "Yönetici tarafından iptal"
         COMPLETED = "completed", "Tamamlandı"
 
-    student = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.PROTECT)
-    room = models.ForeignKey(Room, on_delete=models.PROTECT)
-    starts_at = models.DateTimeField()
-    ends_at = models.DateTimeField()
-    people = models.PositiveSmallIntegerField()
-    status = models.CharField(max_length=16, choices=Status.choices, default=Status.ACTIVE)
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, verbose_name="Öğrenci", on_delete=models.PROTECT)
+    room = models.ForeignKey(Room, verbose_name="Oda", on_delete=models.PROTECT)
+    starts_at = models.DateTimeField("Başlangıç")
+    ends_at = models.DateTimeField("Bitiş")
+    people = models.PositiveSmallIntegerField("Kişi sayısı")
+    status = models.CharField("Durum", max_length=16, choices=Status.choices, default=Status.ACTIVE)
 
     class Meta:
+        verbose_name = "rezervasyon"
+        verbose_name_plural = "Rezervasyonlar"
         indexes = [models.Index(fields=["room", "starts_at"]), models.Index(fields=["student", "status"])]
+        constraints = [
+            models.CheckConstraint(condition=Q(ends_at__gt=models.F("starts_at")), name="reservation_positive_duration"),
+            models.CheckConstraint(condition=Q(people__range=(1, 12)), name="reservation_people_range"),
+            models.CheckConstraint(condition=Q(status__in=["active", "cancelled", "admin_cancelled", "completed"]), name="reservation_valid_status"),
+        ]
 
 
 class ReservationSlot(models.Model):

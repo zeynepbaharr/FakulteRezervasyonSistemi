@@ -1,0 +1,1 @@
+NFR-05 PASS: two real server processes; HTTP 200/200; reservation id=1; room, status and session survived restart.

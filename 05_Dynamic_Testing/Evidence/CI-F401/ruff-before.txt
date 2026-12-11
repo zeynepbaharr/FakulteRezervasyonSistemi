@@ -1,0 +1,20 @@
+F401 [*] `apps.rooms.models.Reservation` imported but unused
+ --> 03_Application/src/apps/appointments/test_ui_sections.py:4:46
+  |
+2 | from django.urls import reverse
+3 | from apps.accounts.models import User
+4 | from apps.rooms.models import Faculty, Room, Reservation
+  |                                              ^^^^^^^^^^^
+5 | from apps.rooms.services import reserve
+6 | from django.utils import timezone
+  |
+help: Remove unused import: `apps.rooms.models.Reservation`
+  |
+3 | from apps.accounts.models import User
+  - from apps.rooms.models import Faculty, Room, Reservation
+4 + from apps.rooms.models import Faculty, Room
+5 | from apps.rooms.services import reserve
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

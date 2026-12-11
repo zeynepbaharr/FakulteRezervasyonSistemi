@@ -1,36 +1,3 @@
-{% load static %}
-<!doctype html>
-<html lang="tr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% block title %}Kampüs Rezervasyon{% endblock %}</title>
-<link rel="stylesheet" href="{% static 'campus.css' %}">
-<script src="{% static 'campus.js' %}" defer></script>
-</head>
-<body>
-<header class="top"><div class="wrap bar">
-<a class="brand" href="{% if user.is_staff %}{% url 'admin:index' %}{% elif user.role == 'academic' %}{% url 'academic_panel' %}{% else %}{% url 'rooms' %}{% endif %}"><span class="brand-mark" aria-hidden="true"></span>Kampüs Rezervasyon</a>
-{% if user.is_authenticated %}
-<nav aria-label="Ana menü">
-{% if user.is_staff %}
-<a href="{% url 'admin:index' %}">Yönetim</a>
-{% elif user.role == 'academic' %}
-<a href="{% url 'academic_panel' %}"{% if request.resolver_match.url_name == 'academic_panel' %} aria-current="page"{% endif %}>Akademisyen paneli</a>
-{% else %}
-<a href="{% url 'rooms' %}"{% if request.resolver_match.url_name == 'rooms' %} aria-current="page"{% endif %}>Çalışma odaları</a>
-<a href="{% url 'academics' %}"{% if request.resolver_match.url_name == 'academics' %} aria-current="page"{% endif %}>Akademisyenler</a>
-<a href="{% url 'history' %}"{% if request.resolver_match.url_name == 'history' %} aria-current="page"{% endif %}>Rezervasyonlarım</a>
-<a href="{% url 'appointment_history' %}"{% if request.resolver_match.url_name == 'appointment_history' %} aria-current="page"{% endif %}>Randevularım</a>
-{% endif %}
-<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="quiet">Çıkış</button></form>
-</nav>
-{% endif %}
-</div></header>
-<main class="wrap">
-{% for message in messages %}<p class="notice {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}
-{% block content %}{% endblock %}
-</main>
-</body>
-</html>
-
+{% load static %}<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link rel="icon" href="{% static 'favicon.svg' %}"><title>{% block title %}ISUBÜ Kampüs Rezervasyon Sistemi{% endblock %}</title><link rel="stylesheet" href="{% static 'tokens.css' %}"><link rel="stylesheet" href="{% static 'campus.css' %}">{% block page_styles %}{% endblock %}<script src="{% static 'campus.js' %}" defer></script></head>
+<body class="{% if user.is_authenticated %}app-shell{% else %}public-shell{% endif %}"><a class="skip-link" href="#main-content">İçeriğe geç</a>{% if user.is_authenticated %}{% include 'app_navigation.html' %}{% include 'app_topbar.html' %}{% else %}<header class="public-header"><a class="brand" href="{% url 'login' %}"><span class="brand-mark">K</span><span><strong>ISUBÜ</strong><small>Kampüs Rezervasyon Sistemi</small></span></a></header>{% endif %}
+<main class="wrap" id="main-content" tabindex="-1">{% for message in messages %}<p class="notice {{ message.tags }}" role="status">{{ message }}</p>{% endfor %}{% block content %}{% endblock %}</main><footer class="wrap footer"><span>ISUBÜ için geliştirilmiş akademik proje. Resmî üniversite hizmeti değildir.</span><span>Türkiye saati · UTC+3</span></footer></body></html>

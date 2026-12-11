@@ -1,0 +1,110 @@
+/* Django form/table adapter. Shared shell, palette and controls come from tokens/campus. */
+html[data-theme=light] {
+ --body-fg:var(--text); --body-bg:var(--background); --body-quiet-color:var(--secondary);
+ --body-loud-color:var(--text); --darkened-bg:var(--background); --hairline-color:var(--border);
+ --border-color:var(--border); --link-fg:var(--primary); --link-hover-color:var(--primary-hover);
+ --link-selected-fg:var(--primary-hover); --button-bg:var(--primary); --button-fg:var(--surface);
+ --button-hover-bg:var(--primary-hover); --default-button-bg:var(--primary); --default-button-hover-bg:var(--primary-hover);
+ --selected-bg:var(--primary-soft); --selected-row:var(--primary-soft); --error-fg:var(--danger);
+ --close-button-bg:var(--secondary); --close-button-hover-bg:var(--navy); --delete-button-bg:var(--danger);
+ --object-tools-bg:var(--primary); --object-tools-hover-bg:var(--primary-hover);
+}
+body.admin-shell { display:block; font:15px/1.55 var(--font); min-width:0; min-height:100vh; height:auto; background:var(--background); color:var(--text); }
+.admin-shell #container { display:block; min-width:0; width:100%; min-height:0; }
+.admin-shell #content { padding:0; margin:0; width:100%; min-width:0; max-width:none; }
+.admin-shell #content h1 { font-size:28px; font-weight:700; margin:0 0 24px; }
+.admin-shell #content h2 { font-size:18px; font-weight:650; }
+.admin-shell .content-subtitle { color:var(--secondary); margin-top:-12px; margin-bottom:24px; }
+.admin-breadcrumb { margin:0 0 24px; color:var(--secondary); font-size:12px; }
+.admin-breadcrumb .breadcrumbs { background:transparent; color:var(--secondary); padding:0; }
+.admin-breadcrumb a { color:var(--secondary); text-decoration:none; }
+.admin-breadcrumb a:hover { color:var(--primary); }
+.admin-shell .module { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); margin:0 0 24px; overflow:hidden; }
+.admin-shell .module h2,.admin-shell .module caption,.admin-shell .inline-group h2 { background:var(--background); color:var(--text); font-size:13px; padding:16px 20px; font-weight:650; text-transform:none; letter-spacing:0; border-bottom:1px solid var(--border); }
+.admin-shell #changelist { display:block; background:transparent; }
+.admin-shell #changelist .changelist-form-container { min-width:0; width:auto; }
+.admin-shell #changelist-filter { position:static; width:100%; max-height:none; border:1px solid var(--border); border-radius:var(--radius); margin:20px 0; background:var(--surface); }
+.admin-shell #changelist-filter h2 { padding:14px 20px; border-bottom:1px solid var(--border); background:var(--surface); }
+.admin-shell #changelist-filter details { display:inline-block; vertical-align:top; width:220px; max-width:100%; padding:8px 20px; }
+.admin-shell #changelist-filter summary { cursor:pointer; font-weight:600; color:var(--text); font-size:13px; }
+.admin-shell #changelist-filter ul { padding:8px 0; }
+.admin-shell #changelist-filter li { padding:5px 0; list-style:none; }
+.admin-shell #changelist-filter a { color:var(--secondary); font-size:13px; }
+.admin-shell #changelist-filter li.selected { border-left:2px solid var(--primary); padding-left:8px; }
+.admin-shell #toolbar { padding:20px; border:1px solid var(--border); border-radius:var(--radius); background:var(--surface); margin:0 0 20px; }
+.admin-shell #toolbar form { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+.admin-shell #toolbar form>div { display:flex; flex-wrap:wrap; gap:12px; align-items:center; flex:1; }
+.admin-shell #toolbar #searchbar { width:min(420px,100%); height:44px; font-size:14px; }
+.admin-shell #toolbar input[type=submit] { padding:10px 18px; }
+.admin-shell #changelist .actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 16px; margin:0 0 16px; }
+.admin-shell .actions label { display:flex; align-items:center; gap:8px; margin:0; width:auto; }
+.admin-shell .actions select { width:auto; max-width:420px; min-height:44px; }
+.admin-shell .actions .button { min-height:44px; padding:10px 16px; }
+.admin-shell #changelist .results { border:1px solid var(--border); border-radius:10px; background:var(--surface); overflow:auto; }
+.admin-shell table { width:100%; border-collapse:collapse; font-size:13px; }
+.admin-shell table thead th { background:var(--background); padding:15px 16px; color:var(--secondary); font-size:11px; font-weight:650; text-transform:uppercase; letter-spacing:.025em; white-space:nowrap; border-bottom:1px solid var(--border); }
+.admin-shell table td,.admin-shell table tbody th { padding:16px; vertical-align:middle; border-bottom:1px solid var(--border); line-height:1.5; background:var(--surface); }
+.admin-shell table tbody tr:hover td,.admin-shell table tbody tr:hover th { background:var(--primary-soft); }
+.admin-shell table tbody th a { font-weight:600; }
+.admin-shell table a { color:var(--primary); }
+.admin-shell #changelist .paginator { background:transparent; border:0; padding:20px 0; color:var(--secondary); font-size:12px; }
+.admin-shell .object-tools { display:flex; flex-wrap:wrap; gap:8px; float:none; padding:0; margin:0 0 20px; }
+.admin-shell .object-tools li { float:none; list-style:none; margin:0; padding:0; height:auto; }
+.admin-shell .object-tools a { display:inline-flex; align-items:center; min-height:44px; padding:10px 16px; border-radius:8px; background:var(--primary); color:var(--surface); font-size:13px; text-transform:none; letter-spacing:0; }
+.admin-shell fieldset { min-width:0; border:0; }
+.admin-shell .form-row { padding:20px 24px; border-color:var(--border); font-size:14px; background:var(--surface); }
+.admin-shell .form-row>div { min-width:0; }
+.admin-shell .form-row label { width:auto; float:none; display:block; margin:0 0 8px; padding:0; font:550 13px/1.5 var(--font); color:var(--text); }
+.admin-shell .form-row .flex-container { display:block; }
+.admin-shell .aligned .form-row input:not([type=checkbox]),.admin-shell .aligned .form-row select,.admin-shell .aligned .form-row textarea { width:min(100%,640px); }
+.admin-shell .aligned .form-row .help,.admin-shell .aligned .form-row .helptext { margin:8px 0 0; padding:0; max-width:640px; color:var(--secondary); font-size:12px; }
+.admin-shell .aligned .form-row .readonly { padding:0; margin:0; color:var(--text); font-size:14px; }
+.admin-shell .related-widget-wrapper { float:none; display:flex; align-items:center; flex-wrap:wrap; gap:10px; }
+.admin-shell .related-widget-wrapper select { width:auto; min-width:200px; }
+.admin-shell .related-widget-wrapper-link { display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; }
+.admin-shell .submit-row { display:flex; gap:12px; align-items:center; justify-content:flex-start; flex-wrap:wrap; padding:20px; background:var(--surface); border:1px solid var(--border); border-radius:10px; margin:24px 0; }
+.admin-shell .submit-row input { float:none; margin:0; text-transform:none; font-weight:600; }
+.admin-shell .submit-row a.deletelink { min-height:44px; padding:10px 16px; border-radius:8px; }
+.admin-shell .messagelist { margin:0 0 20px; padding:0; }
+.admin-shell .messagelist li { list-style:none; background:var(--success-soft); color:var(--success); padding:14px 20px; border-radius:8px; }
+.admin-shell .errornote { background:var(--danger-soft); color:var(--danger); border:1px solid var(--danger); border-radius:8px; padding:16px; }
+.admin-shell .management-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:20px 0 32px; }
+.admin-shell .management-grid>p,.admin-shell .management-grid>a { margin:0; display:flex; flex-direction:column; gap:8px; padding:20px; background:var(--surface); border:1px solid var(--border); border-radius:10px; color:var(--text); font-size:14px; text-decoration:none; }
+.admin-shell .management-grid a:hover { border-color:var(--primary); }
+.admin-shell .management-grid span { font-size:13px; color:var(--secondary); }
+.admin-shell .management-grid strong { font-size:15px; color:var(--text); }
+.admin-shell .clear { display:none; }
+.admin-shell.popup { padding:0; }
+.admin-shell.popup main.wrap { padding:24px; }
+.admin-shell ul.errorlist { margin:8px 0; }
+@media(max-width:1100px) { .admin-shell .management-grid { grid-template-columns:1fr 1fr; } }
+@media(max-width:550px) { .admin-shell .management-grid { grid-template-columns:1fr; } .admin-shell .form-row { padding:20px; } .admin-shell .submit-row { flex-direction:column; align-items:stretch; } .admin-shell .submit-row input { width:100%; } .admin-shell #changelist-filter details { width:100%; } .admin-shell .actions label,.admin-shell .actions select { width:100%; } }
+
+.admin-shell .module caption a,.admin-shell .module h2 a { color:var(--text); }
+
+.admin-shell .breadcrumbs { background:transparent; color:var(--secondary); padding:0; font-size:13px; }
+.admin-shell .breadcrumbs a { color:var(--primary); }
+.admin-shell .breadcrumbs a:hover { color:var(--primary-hover); }
+.admin-shell #toolbar input[type=submit],.admin-shell #changelist .actions .button { background:var(--surface); color:var(--text); border:1px solid var(--border); box-shadow:none; }
+.admin-shell #toolbar input[type=submit]:hover,.admin-shell #changelist .actions .button:hover { background:var(--background); }
+/* Native responsive.css sizes form wrappers from the viewport; use their panel instead. */
+.admin-shell .aligned .form-row > div,.admin-shell .aligned .form-row .flex-container { width:100%; max-width:100%; }
+
+.admin-shell .management-grid .stat-value { font-size:28px; line-height:1.2; font-variant-numeric:tabular-nums; }
+.admin-shell #changelist-filter { padding-bottom:16px; }
+.admin-shell #changelist-filter-extra-actions { display:flex; gap:16px; flex-wrap:wrap; padding:12px 20px; border-bottom:1px solid var(--border); }
+.admin-shell #changelist-filter-extra-actions h3 { margin:0; font-size:13px; }
+.admin-shell #changelist-filter details { margin:16px 12px 0; padding:12px; background:var(--background); border:1px solid var(--border); border-radius:8px; width:260px; }
+.admin-shell #changelist-filter h2 { text-transform:none; }
+.admin-list-controls { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px; align-items:end; padding:20px; margin-bottom:24px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+.admin-list-controls h2 { grid-column:1/-1; margin:0; }
+.admin-list-controls >div { min-width:0; }
+.list-control-actions { display:flex; gap:8px; align-items:center; }
+.admin-shell .paginator { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.admin-shell .paginator a,.admin-shell .paginator .this-page { padding:10px 14px; border:1px solid var(--border); border-radius:8px; }
+@media(max-width:550px) { .admin-list-controls { grid-template-columns:1fr; } }
+.admin-list-controls { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+.admin-shell .admin-list-controls h2 { padding:0; margin:0; background:transparent; border:0; font-size:16px; }
+.admin-shell .admin-list-controls a.button { background:var(--surface); color:var(--text); border:1px solid var(--border); }
+.admin-shell .admin-list-controls a.button:hover { background:var(--background); }
+@media(max-width:550px) { .admin-list-controls { grid-template-columns:1fr; } }

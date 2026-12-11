@@ -1,0 +1,10 @@
+Creating test database for alias 'default'...
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 91.340s
+
+OK
+Destroying test database for alias 'default'...
+Found 18 test(s).
+System check identified no issues (0 silenced).
+Browser: chromium 159.0.8154.6

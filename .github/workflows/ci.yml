@@ -36,13 +36,31 @@ jobs:
       - name: Unit, integration and coverage
         working-directory: 03_Application/src
         run: |
-          python -m coverage run --rcfile=../.coveragerc manage.py test apps.rooms apps.appointments --verbosity 2
+          python -m coverage run --rcfile=../.coveragerc manage.py test apps.accounts apps.rooms apps.appointments --verbosity 2
           python -m coverage json --rcfile=../.coveragerc -o coverage.json
           python -m coverage html --rcfile=../.coveragerc -d coverage-html
+          python ../tests/verification/check_coverage.py coverage.json
       - uses: actions/upload-artifact@v4
         with:
           name: coverage-report
           path: |
             03_Application/src/coverage.json
             03_Application/src/coverage-html/
+
+  browsers:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chromium, firefox]
+    env:
+      DJANGO_DEBUG: "1"
+      PLAYWRIGHT_BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r 03_Application/requirements.txt -r 03_Application/requirements-dev.txt
+      - run: python -m playwright install --with-deps ${{ matrix.browser }}
+      - run: python 03_Application/src/manage.py test apps.appointments.browser_tests --verbosity 2
 

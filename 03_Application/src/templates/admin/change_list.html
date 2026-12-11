@@ -1,0 +1,6 @@
+{% extends "admin/change_list.html" %}{% load admin_list %}
+{% block content_title %}<h1>{% if opts.model_name == 'user' %}Kullanıcılar{% elif opts.model_name == 'room' %}Çalışma odaları{% elif opts.model_name == 'faculty' %}Fakülteler{% elif opts.model_name == 'reservation' %}Rezervasyonlar{% else %}{{ opts.verbose_name_plural|capfirst }}{% endif %}</h1>{% endblock %}
+{% block breadcrumbs %}<a href="{% url 'admin:index' %}">Genel bakış</a> / {{ opts.verbose_name_plural|capfirst }}{% endblock %}
+
+{% block filters %}{% if not list_controls %}{{ block.super }}{% endif %}{% endblock %}
+{% block search %}{% if list_controls %}<form method="get" class="admin-list-controls" role="search" aria-label="Listeyi filtrele"><h2>Filtreler</h2>{{ list_controls.non_field_errors }}{% for field in list_controls %}<div><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}<div class="list-control-actions"><button type="submit">Filtrele</button><a class="quiet button" href="{{ request.path }}">Temizle</a></div></form>{% else %}{{ block.super }}{% endif %}{% endblock %}

@@ -1,0 +1,20 @@
+{
+  "users": 20,
+  "seconds_after_spawn": 309.81,
+  "endpoints": {
+    "Oda takvimi": {
+      "requests": 3310,
+      "failures": 0,
+      "p95_ms": 190
+    },
+    "Rezervasyon oluştur": {
+      "requests": 3307,
+      "failures": 0,
+      "p95_ms": 560
+    }
+  },
+  "total_requests": 9963,
+  "total_failures": 0,
+  "total_p95_ms": 470,
+  "passed": true
+}

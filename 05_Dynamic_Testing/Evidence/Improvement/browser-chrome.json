@@ -1,0 +1,98 @@
+{
+  "tests_run": 15,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_01_student_registers",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.2447
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 1.9724
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_03_room_calendar",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.5784
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_04_room_reservation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.0
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_05_student_cancels_reservation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.485
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_06_academic_creates_office_hours",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.2861
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_07_student_requests_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.2353
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.8059
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_09_cancel_confirmation_can_be_declined",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.0099
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_10_admin_closure_requires_counted_confirmation",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.2204
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_11_team_capacity_and_live_summary",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.0195
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 9.073
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_13_keyboard_skip_link_and_focus",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.3693
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 2.3578
+    },
+    {
+      "test": "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 5.0576
+    }
+  ]
+}

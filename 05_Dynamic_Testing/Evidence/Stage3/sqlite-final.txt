@@ -1,0 +1,10 @@
+Creating test database for alias 'default'...
+...................sss.Forbidden (CSRF cookie not set.): /eposta-dogrula/
+.............................................................................................................................sssssssssssss..................
+----------------------------------------------------------------------
+Ran 179 tests in 46.109s
+
+OK (skipped=16)
+Destroying test database for alias 'default'...
+Found 179 test(s).
+System check identified no issues (0 silenced).

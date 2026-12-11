@@ -1,0 +1,44 @@
+{
+  "tests_run": 6,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "results": [
+    {
+      "test": "apps.rooms.test_discovery.DiscoveryTests.test_academic_search_and_nearest_available_are_real",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0236
+    },
+    {
+      "test": "apps.rooms.test_discovery.DiscoveryTests.test_conflict_suggests_same_faculty_capacity_safely",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.034
+    },
+    {
+      "test": "apps.rooms.test_discovery.DiscoveryTests.test_dashboard_uses_future_quota_and_private_records",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0153
+    },
+    {
+      "test": "apps.rooms.test_discovery.DiscoveryTests.test_invalid_search_cannot_offer_past_or_four_hour_booking",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.02
+    },
+    {
+      "test": "apps.rooms.test_discovery.DiscoveryTests.test_search_excludes_overlap_but_keeps_adjacent_time",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0153
+    },
+    {
+      "test": "apps.rooms.test_discovery.DiscoveryTests.test_search_query_count_does_not_grow_per_room",
+      "status": "Pass",
+      "detail": "",
+      "seconds": 0.0133
+    }
+  ]
+}

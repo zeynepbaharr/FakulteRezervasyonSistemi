@@ -1,6 +1,8 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.db.models.functions import Length, Trim
+from django.db.models.lookups import GreaterThanOrEqual, LessThanOrEqual
 
 
 class OfficeBlock(models.Model):
@@ -12,6 +14,7 @@ class OfficeBlock(models.Model):
     class Meta:
         ordering = ["starts_at"]
         indexes = [models.Index(fields=["academic", "starts_at"])]
+        constraints = [models.CheckConstraint(condition=Q(ends_at__gt=models.F("starts_at")), name="office_positive_duration")]
 
 
 class Appointment(models.Model):
@@ -35,4 +38,10 @@ class Appointment(models.Model):
             fields=["block", "starts_at"],
             condition=Q(status__in=["pending", "approved"]),
             name="unique_active_appointment_slot",
+        ), models.CheckConstraint(
+            condition=GreaterThanOrEqual(Length(Trim("topic")), 10) & LessThanOrEqual(Length("topic"), 200),
+            name="appointment_topic_length",
+        ), models.CheckConstraint(
+            condition=Q(status__in=["pending", "approved", "rejected", "cancelled", "expired", "completed"]),
+            name="appointment_valid_status",
         )]

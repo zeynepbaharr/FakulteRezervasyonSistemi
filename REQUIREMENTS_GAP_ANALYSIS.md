@@ -59,3 +59,23 @@ Geliştirme başlamadan önce (Aşama 2–3 sırasında) Eray Selçuk Erna ve Tu
 4. **GAP-06:** Hesap pasifleştirildiğinde mevcut rezervasyon/randevular iptal edilecek mi, korunacak mı?
 5. **GAP-07 & GAP-08:** Kapasitesi 1 olan odada ekip rezervasyonu engellenecek mi? `slot_start <= now` kuralı tam saat başı dahil mi?
 6. **v1.0 Teslimi:** İşveren Requirements Review (Tablo 16–17) ne zaman tamamlanıp v1.0 PDF'leri paylaşılacak?
+
+## 5. 10 Aralık 2026 teknik inceleme eki
+
+Onaylı v1.0 hâlâ bulunmadı; yukarıdaki bulgular işveren onayı anlamına gelmez. Mevcut güvenli davranışlar README ve `04_Static_Verification/Improvement_Review.pdf` içinde açıklandı. Kaynak belgeye göre 36 AC vardır; önceki analizdeki 35 sayısı düzeltildi. `STUDENT_EMAIL_DOMAIN` ayarlanabilir; mevcut isparta.edu.tr varsayılanı korunmuştur ve işverenin gerçek üniversite uzantısı kararı beklenir.
+
+**GAP-15 — Oda kapasitesi değişikliği:** FR-14 kapasite düzenlemesini tanımlar, ancak mevcut ekip rezervasyonlarının kişi sayısının altına indirilmesi durumunda ne yapılacağını söylemez. Mevcut kayıtlar sessizce iptal edilmedi veya değiştirilmedi; yeni rezervasyonlar güncel oda kapasitesine göre denetlenir. İşveren, geçmiş/geçerli rezervasyonların korunması ile kapasite düşürme engeli arasında karar vermelidir.
+
+**GAP-16 — Geçmiş randevusu olan blok düzenleme:** Canlı randevunun dilimini kaldıran değişiklik engellenir. Terminal geçmiş kayıtlar kendi başlangıç zamanı ve durumunu korur; geçmişi olan gelecekteki bir bloğun yeniden düzenlenmesi için ayrı ürün kararı tanımlı değildir. Tarihçe silinmedi; blok politikası işveren incelemesine bırakıldı.
+
+**GAP-17 — Ortak barındırma güvenliği:** NFR-03 uygulama rol/sahiplik sınırlarını tanımlar. Yerel HTTP çalışması doğrulandı; gerçek HTTPS alanı, sunucu barındırması ve dağıtım onayı bu teslimde verilmemiştir. Ortama bağlı güvenli çerez seçeneği eklenmiştir; üretim dağıtımı veya üretim verisine müdahale yapılmadı.
+
+## 6. Kontrollü entegrasyon eki — 10 Aralık 2026
+
+**GAP-01 uygulama yorumu güncellendi:** Önceki tablodaki “devam eden kaydı kotaya dahil etme” önerisi tarihsel öneridir. Kullanıcının kontrollü entegrasyon talebi doğrultusunda Tablo 5'teki “henüz başlamamış” tanımı BR-06 kotasına uygulanır: `status=active AND starts_at > server_now`. Tam başlangıç anında kota düşer; oda bitene kadar doludur, devam eden kayıt arşivlemeyi engeller. Kapatma gelecekteki kayıtları iptal eder, başlamış kayıtları korur. Başlangıç ±1 mikrosaniye, bitiş sınırı, oda çakışması ve üçüncü gelecek rezervasyon testleri gerçek sonuçlarıyla [entegrasyon raporundadır](05_Dynamic_Testing/INTEGRATION_TEST_REPORT.md). Bu teknik yorum işveren v1.0 onayı sayılmaz; özgün DOCX ve eski kayıtlar değişmedi.
+
+**GAP-18 — Panelden tam yetkili yönetici oluşturma:** Zeynep dalındaki özellik FR-16'nın akademisyen hesabı kapsamını aşar. Rol seçimiyle süper kullanıcı yaratma panelde etkinleştirilmedi; sahte POST reddedilir. İlk yönetici mevcut CLI yoluyla oluşturulur. Ek panel özelliği için işveren kapsam/rol kararı bekler. E-posta doğrulama ve şifre sıfırlama işverenin açık kapsam dışı maddeleridir; etkinleştirilmedi.
+
+## 7. Aşama 3 — onayı öğrenci tarafından bildirilen CR-03
+
+E-posta doğrulaması artık bu talepte bildirilen onayla ayrı teknik revizyondur; önceki kapsam dışı ifadeler tarihsel kayıttır. Gerçek onay mesajı/imzası beklenir. SRS_CR03_Revision.pdf, CR-03_EMAIL_VERIFICATION.md ve Stage3_Traceability.json yeni kimlikleri tanımlar. Şifre sıfırlama/genel bildirim ve GAP-18 yönetici oluşturma hâlâ onaysız/kapsam dışıdır. Resmî kaynakta öğrenci uzantısı @isparta.edu.tr doğrulandı; mevcut varsayılan değişmedi. E-posta sahipliği aktif öğrencilik kanıtı değildir. Önceki belirsizlikler gerçek işveren kararı olmadan kapatılmadı.

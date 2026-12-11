@@ -15,7 +15,7 @@ class BookingRuleTests(TestCase):
         clock = patch("django.utils.timezone.now", return_value=self.now)
         clock.start()
         self.addCleanup(clock.stop)
-        self.student = User.objects.create_user("boundary-student", email="rules@example.test")
+        self.student = User.objects.create_user("boundary-student", email="rules@example.test", email_verified=True)
         self.client.force_login(self.student)
         faculty = Faculty.objects.create(name="Mühendislik")
         self.room = Room.objects.create(faculty=faculty, name="Atlas", capacity=6)
@@ -91,3 +91,12 @@ class BookingRuleTests(TestCase):
         self.assertContains(response, "Çınar")
         self.assertNotContains(response, "Atlas")
 
+
+    def test_started_reservation_does_not_count_toward_future_quota(self):
+        Reservation.objects.create(
+            student=self.student, room=self.room, starts_at=self.now - timedelta(minutes=30),
+            ends_at=self.now + timedelta(minutes=30), people=1,
+        )
+        self.assertRedirects(self.book(hour=16), reverse("history"))
+        self.assertRedirects(self.book(hour=17), reverse("history"))
+        self.assertContains(self.book(hour=18), "En fazla iki aktif rezervasyonunuz olabilir.")

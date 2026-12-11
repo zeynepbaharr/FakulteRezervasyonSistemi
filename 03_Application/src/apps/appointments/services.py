@@ -1,10 +1,11 @@
 from datetime import datetime, time, timedelta
 
 from django.core.exceptions import ValidationError
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from apps.accounts.models import User
+from apps.accounts.permissions import lock_role
 from .models import Appointment, OfficeBlock
 
 STEP = timedelta(minutes=20)
@@ -27,7 +28,7 @@ def slots(block):
 
 @transaction.atomic
 def save_block(academic, day, start, end, pk=None):
-    User.objects.select_for_update().get(pk=academic.pk)
+    lock_role(academic.pk, User.Role.ACADEMIC)
     starts_at = timezone.make_aware(datetime.combine(day, start))
     ends_at = timezone.make_aware(datetime.combine(day, end))
     duration = ends_at - starts_at
@@ -51,7 +52,7 @@ def save_block(academic, day, start, end, pk=None):
 
 @transaction.atomic
 def remove_block(academic, pk):
-    User.objects.select_for_update().get(pk=academic.pk)
+    lock_role(academic.pk, User.Role.ACADEMIC)
     block = OfficeBlock.objects.get(academic=academic, pk=pk, removed=False)
     now = timezone.now()
     if block.starts_at <= now:
@@ -63,8 +64,12 @@ def remove_block(academic, pk):
 
 @transaction.atomic
 def request_appointment(student, block_id, start, topic):
+    student = lock_role(student.pk, User.Role.STUDENT)
+    topic = topic.strip()
+    if not 10 <= len(topic) <= 200:
+        raise ValidationError({"topic": "Görüşme konusu 10–200 karakter olmalıdır."})
     academic_id = OfficeBlock.objects.values_list("academic_id", flat=True).get(pk=block_id)
-    User.objects.select_for_update().get(pk=academic_id, is_active=True, role=User.Role.ACADEMIC)
+    lock_role(academic_id, User.Role.ACADEMIC)
     block = OfficeBlock.objects.get(pk=block_id, removed=False)
     now = timezone.now()
     if start <= now or start not in slots(block):
@@ -75,12 +80,18 @@ def request_appointment(student, block_id, start, topic):
         raise ValidationError("Bu akademisyenden aynı gün için aktif bir randevunuz var.")
     if block.appointments.filter(starts_at=start, status__in=LIVE).exists():
         raise ValidationError("Bu dilim dolu.")
-    return Appointment.objects.create(block=block, student=student, starts_at=start, topic=topic)
+    try:
+        with transaction.atomic():
+            return Appointment.objects.create(block=block, student=student, starts_at=start, topic=topic)
+    except IntegrityError as exc:
+        raise ValidationError("Bu dilim dolu. Başka bir saat seçin.") from exc
 
 
 @transaction.atomic
 def decide(academic, pk, decision):
-    User.objects.select_for_update().get(pk=academic.pk)
+    lock_role(academic.pk, User.Role.ACADEMIC)
+    if decision not in {"approve", "reject"}:
+        raise ValidationError("Geçerli bir karar seçin.")
     item = Appointment.objects.select_for_update().get(block__academic=academic, pk=pk)
     if item.status != Appointment.Status.PENDING or item.starts_at <= timezone.now():
         raise ValidationError("Yalnızca gelecekteki bekleyen talepler değerlendirilebilir.")
@@ -90,6 +101,10 @@ def decide(academic, pk, decision):
 
 @transaction.atomic
 def cancel(student, pk):
+    lock_role(student.pk, User.Role.STUDENT)
+    academic_id = Appointment.objects.values_list("block__academic_id", flat=True).get(student=student, pk=pk)
+    # Same lock order as booking and block edits: student, academic, appointment.
+    User.objects.select_for_update().get(pk=academic_id)
     item = Appointment.objects.select_for_update().get(student=student, pk=pk)
     if item.status not in LIVE or item.starts_at - timezone.now() < timedelta(hours=1):
         raise ValidationError("Randevuyu en az 60 dakika önceden iptal edebilirsiniz.")

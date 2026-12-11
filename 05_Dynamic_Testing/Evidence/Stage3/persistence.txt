@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/tests/verification/persistence.py", line 47, in <module>
+    result = subprocess.run(manage + ["shell", "-c", seed], env=env, check=True, capture_output=True, text=True)
+  File "/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/bin/python', '/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/manage.py', 'shell', '-c', "\nimport os\nfrom datetime import timedelta\nfrom django.utils import timezone\nfrom apps.accounts.models import User\nfrom apps.rooms.models import Faculty, Room\nfrom apps.rooms.services import reserve\nstudent = User.objects.create_user('persist-student', email='persist-student@example.test', password=os.environ['SYNTHETIC_PASSWORD'])\nfaculty = Faculty.objects.create(name='Sentetik Kalıcılık Fakültesi')\nroom = Room.objects.create(faculty=faculty, name='Sentetik Kalıcılık Odası', capacity=6)\nitem = reserve(student.pk, room.pk, timezone.localdate() + timedelta(days=1), 10, 2, 'individual', None)\nprint(item.pk)\n"]' returned non-zero exit status 1.

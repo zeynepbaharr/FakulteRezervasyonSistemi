@@ -1,0 +1,288 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 19 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: accounts, admin, appointments, auth, contenttypes, rooms, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying rooms.0001_initial... OK
+  Applying rooms.0002_remove_room_unique_faculty_room_name_room_archived_and_more... OK
+  Applying rooms.0003_alter_faculty_options_alter_reservation_options_and_more... OK
+  Applying accounts.0002_user_faculty... OK
+  Applying accounts.0003_alter_user_options_alter_user_managers_and_more... OK
+  Applying accounts.0004_alter_user_email_alter_user_faculty_alter_user_role... OK
+  Applying accounts.0003_user_email_verified... OK
+  Applying accounts.0005_merge_account_histories... OK
+  Applying accounts.0006_alter_user_email_verified... OK
+  Applying accounts.0007_verificationlimit_user_verification_digest_and_more... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying appointments.0001_initial... OK
+  Applying appointments.0002_appointment_appointment_topic_length_and_more... OK
+  Applying sessions.0001_initial...test_calendar_selection_copies_date_and_hour (apps.appointments.browser_tests.CampusBrowserTests.test_calendar_selection_copies_date_and_hour) ... ok
+test_email_verification_browser_flow (apps.appointments.browser_tests.CampusBrowserTests.test_email_verification_browser_flow) ... ok
+test_profile_and_password_change_on_mobile (apps.appointments.browser_tests.CampusBrowserTests.test_profile_and_password_change_on_mobile) ... ok
+test_system_01_student_registers (apps.appointments.browser_tests.CampusBrowserTests.test_system_01_student_registers) ... ok
+test_system_02_student_login_and_logout (apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout) ... ok
+test_system_03_room_calendar (apps.appointments.browser_tests.CampusBrowserTests.test_system_03_room_calendar) ... ok
+test_system_04_room_reservation (apps.appointments.browser_tests.CampusBrowserTests.test_system_04_room_reservation) ... ok
+test_system_05_student_cancels_reservation (apps.appointments.browser_tests.CampusBrowserTests.test_system_05_student_cancels_reservation) ... ok
+test_system_06_academic_creates_office_hours (apps.appointments.browser_tests.CampusBrowserTests.test_system_06_academic_creates_office_hours) ... ok
+test_system_07_student_requests_appointment (apps.appointments.browser_tests.CampusBrowserTests.test_system_07_student_requests_appointment) ... ok
+test_system_08_academic_approves_appointment (apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment) ... ok
+test_system_09_cancel_confirmation_can_be_declined (apps.appointments.browser_tests.CampusBrowserTests.test_system_09_cancel_confirmation_can_be_declined) ... ok
+test_system_10_admin_closure_requires_counted_confirmation (apps.appointments.browser_tests.CampusBrowserTests.test_system_10_admin_closure_requires_counted_confirmation) ... ok
+test_system_11_team_capacity_and_live_summary (apps.appointments.browser_tests.CampusBrowserTests.test_system_11_team_capacity_and_live_summary) ... ok
+test_system_12_all_screens_desktop_and_mobile (apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile) ... ok
+test_system_13_keyboard_skip_link_and_focus (apps.appointments.browser_tests.CampusBrowserTests.test_system_13_keyboard_skip_link_and_focus) ... ok
+test_system_14_closed_room_has_no_booking_submit (apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit) ... ok
+test_system_15_reject_and_cancel_appointment (apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment) ... ok
+test_visual_states_and_error_templates (apps.appointments.browser_tests.CampusBrowserTests.test_visual_states_and_error_templates) ... Error occurred in event listener
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/browser_tests.py", line 361, in <lambda>
+    self.page.route("**/visual-error-preview", lambda route, body=html: route.fulfill(status=200, content_type="text/html", body=body))
+                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 22744, in fulfill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fulfill(
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        )
+        ^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 547, in fulfill
+    await self._handle_route(callback)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 556, in _handle_route
+    raise e
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 552, in _handle_route
+    await callback()
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 537, in callback
+    await self._inner_fulfill(
+    ...<7 lines>...
+    )
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 603, in _inner_fulfill
+    length = len(body)
+TypeError: object of type 'Request' has no len()
+ERROR
+test_visual_states_and_error_templates (apps.appointments.browser_tests.CampusBrowserTests.test_visual_states_and_error_templates) ... ERROR
+
+======================================================================
+ERROR: test_visual_states_and_error_templates (apps.appointments.browser_tests.CampusBrowserTests.test_visual_states_and_error_templates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/browser_tests.py", line 362, in test_visual_states_and_error_templates
+    self.page.goto(self.live_server_url + "/visual-error-preview")
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 18561, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        )
+        ^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/page.py", line 600, in goto
+    return await self._main_frame.goto(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        url=url, timeout=timeout, wait_until=wait_until, referer=referer
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/frame.py", line 217, in goto
+    await self._channel.goto(
+    ...<4 lines>...
+    )
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 398, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 387, in finish
+    raise e from None
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 352, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "http://localhost:52842/visual-error-preview", waiting until "load"
+
+
+======================================================================
+ERROR: test_visual_states_and_error_templates (apps.appointments.browser_tests.CampusBrowserTests.test_visual_states_and_error_templates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 16354, in close
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.close(reason=reason, run_before_unload=run_before_unload)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/page.py", line 1097, in close
+    await self._owned_context.close(reason=None)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/browser_context.py", line 810, in close
+    await self.request.dispose(reason=reason)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/fetch.py", line 237, in dispose
+    raise e
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/fetch.py", line 233, in dispose
+    await self._channel.dispose(reason=reason, timeout=NO_TIMEOUT)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 159, in _call
+    result = owner._wrap_api_call(func, ApiCallOptions(internal=is_internal))
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 348, in _wrap_api_call
+    awaitable = zone.run(lambda: func(api_zone))
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 49, in run
+    return func()
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 348, in <lambda>
+    awaitable = zone.run(lambda: func(api_zone))
+                                 ~~~~^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 150, in func
+    return owner._connection.send_message_to_server(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        owner, method, validated_params, {"internal": True, "timeout": timeout}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/connection.py", line 223, in send_message_to_server
+    raise error
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 111, in on_done
+    self._handle_listener_error(type, e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/event_emitter.py", line 120, in _handle_listener_error
+    raise error
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/page.py", line 348, in _on_route
+    handled = await route_handler.handle(route)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1273, in handle
+    return await self._saved_zone.run_async(lambda: self._handle_impl(route))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1294, in _handle_impl
+    raise e
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1279, in _handle_impl
+    return await self._handle_internal(route)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1330, in _handle_internal
+    result = await run_in_greenlet(
+             ^^^^^^^^^^^^^^^^^^^^^^
+        RouteGreenlet, lambda: handler(route, route.request)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/_greenlets.py", line 82, in body
+    future.set_result(func())
+                      ~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 1331, in <lambda>
+    RouteGreenlet, lambda: handler(route, route.request)
+                           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/_impl_to_api_mapping.py", line 141, in wrapper_func
+    return handler(
+        *list(map(lambda a: self.from_maybe_impl(a), args))[:arg_count]
+    )
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/browser_tests.py", line 361, in <lambda>
+    self.page.route("**/visual-error-preview", lambda route, body=html: route.fulfill(status=200, content_type="text/html", body=body))
+                                                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 22744, in fulfill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fulfill(
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        )
+        ^
+    )
+    ^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 124, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 547, in fulfill
+    await self._handle_route(callback)
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 556, in _handle_route
+    raise e
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 552, in _handle_route
+    await callback()
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 537, in callback
+    await self._inner_fulfill(
+    ...<7 lines>...
+    )
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/.venv314/lib/python3.14/site-packages/playwright/_impl/network.py", line 603, in _inner_fulfill
+    length = len(body)
+TypeError: object of type 'Request' has no len()
+
+----------------------------------------------------------------------
+Ran 19 tests in 98.078s
+
+FAILED (errors=2)
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
+Browser: firefox 159.0

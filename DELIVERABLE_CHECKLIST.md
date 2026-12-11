@@ -111,3 +111,56 @@ Aşağıdaki Aşama 1 planlama belgeleri çalışma klasöründe oluşturulmuşt
 - Beş dakikalık PostgreSQL yük testinde 30 oda ve 1.000 başlangıç rezervasyonu, 20 kullanıcı, 9.254 istek ve sıfır hata ölçüldü. Oda takvimi p95 110 ms ve rezervasyon p95 370 ms.
 - BUG-01 GitHub Issue üzerinden kaydedildi, önce başarısız koşuyla yeniden üretildi, sonra düzeltildi ve yeniden testten geçti. Regresyon ve kalite metrikleri raporları hazır.
 - İki gerçek ekip PR incelemesi, bireysel katkı onayları, işveren değişiklik onayı, beş bağımsız UAT senaryosu ve ders sorumlusu erişimi bekliyor. UAT raporu yürütme formu olarak hazır.
+
+## 8. Güncel teslim denetimi — 10 Aralık 2026 iyileştirmesi
+
+Yukarıdaki tarihli bölümler geçmiş kayıttır. Güncel teknik kanıt `f1cec70` ve [son değerlendirme](08_Final_Assessment/IMPROVEMENT_ASSESSMENT.md) üzerinden değerlendirilir. Dosyanın var olması, insan onayı veya kabulün tamamlanması anlamına gelmez.
+
+- [x] Kaynak DOCX ve `01_Requirements/` özgün sürümleri korundu; FR/NFR/BR/US/36 AC/UC/BG/E için 93 ayrı kimlik eşlendi.
+- [ ] Onaylı SRS v1.0 ve işveren Requirements Review kararları teslim alınmadı.
+- [x] STP, risk analizi, EP/BVA/karar tablosu/durum tasarımı mevcut; yeni koşular Test_Cases/RTM'ye ayrı sayfalarda eklendi.
+- [ ] Kod geliştirmeden önceki GitHub plan kaydı kanıtlanamıyor; geçmiş değiştirilmedi.
+- [x] Django uygulaması, veri kısıtları, güvenlik, yönetim ve Türkçe ekranlar geliştirildi; 127 PostgreSQL testi geçti.
+- [x] 18 birim, 99 normal entegrasyon, 10 eş zamanlılık testi; Chrome/Firefox'ta 15'er gerçek sistem testi geçti.
+- [x] Yük testi tam süreyle yapıldı: 30 oda/1000 başlangıç rezervasyonu/20 kullanıcı; 309,82 saniye; 10.878 istek/0 hata.
+- [x] Sunucu yeniden başlatılarak kalıcılık; CSRF/rol/sahiplik/XSS/hash/negatif girdiler doğrulandı.
+- [x] %96,34 yürütülebilir satır ve %87,32 dal; HTML/JSON ham kanıtı ve kapsam sınırlamaları mevcut.
+- [x] Ruff, Radon, Bandit aynı kapsamda önce/sonra; artan CC/azalan MI ve ölçülmeyen kod tekrarı açıkça raporlandı.
+- [ ] İki öğrencinin karşılıklı gerçek Pull Request incelemeleri bekliyor.
+- [x] BUG-02–BUG-07 teknik düzeltme ve retestleri yerel hata kaydında mevcut; özgün BUG-01 kaydı korundu.
+- [ ] Yeni yerel bulgular için GitHub Issue bağlantıları oluşturulmadı; bağımsız insan kapanışı bekliyor.
+- [x] Retest ve mevcut yedi akışın regresyonu ayrı raporlandı; kapsam değiştirmeyen CR-02 kaydı mevcut.
+- [x] Kullanılabilirlik için beş katılımcılı üç görev planı ve 15 boş görev satırı hazırlandı.
+- [ ] NFR-04/BG-02 gerçek katılımcı ölçümü ve beş bağımsız UAT senaryosu yürütülmedi.
+- [x] Güncel PDF/XLSX raporlar, eski özgün arşivler, AI beyanı, README ve gerçek ortam kaydı mevcut.
+- [ ] İnsan bireysel katkı beyanları, işveren onayları ve nihai kabul kararı bekliyor.
+- [x] Yeni CI hesap/kapsam/iki tarayıcı kontrollerini içeriyor.
+- [ ] Yeni branch için uzak CI çalıştırılmadı; push/merge yapılmadı; ders sorumlusu erişimi bu oturumda doğrulanmadı.
+
+Bu oturumda teknik çalışma tamamlandı; tüm ders teslimlerinin insan bağımlılıkları nedeniyle yüzde yüz tamamlandığı iddia edilmez. Mevcut teknik v1.0/v1.1 etiketleri değiştirilmedi.
+
+## 9. Kontrollü entegrasyon eki — 10 Aralık 2026
+
+Önceki bölüm sonuçları kendi revizyonlarının tarihli kayıtlarıdır. Entegrasyonun güncel teslim karşılıkları [inceleme](08_Final_Assessment/INTEGRATION_REVIEW.md), [test raporu](05_Dynamic_Testing/INTEGRATION_TEST_REPORT.md), [RTM eki](02_Test_Planning/Integration_Traceability.json) ve [yeni kanıtlardır](05_Dynamic_Testing/Evidence/Integration/).
+
+- [x] Yerel yedek; dört commit, main, güvenlik/servis/veri kısıtları, CI ve 142 mevcut test adı korundu.
+- [x] Ortak değişen 26 dosyanın ayrı karar kaydı; kaynak arayüz, üç rolün Hesabım/profil/şifre değiştirmesi entegre edildi.
+- [x] Temiz kurulum ve üç eski şema geçişi, veri koruma ve geçersiz eski e-posta çakışması SQLite/PostgreSQL'de doğrulandı.
+- [x] Kota/doluluk ayrımı ve tam başlangıç/bitiş sınırları; 11 PostgreSQL yarışı, yetki ve güvenlik regresyonu geçti.
+- [x] 158 senaryo: PostgreSQL 155 Pass/3 kapsam Skip, SQLite 144 Pass/14 Skip. Chrome/Firefox 17'şer Pass.
+- [x] 30 oda/1000 başlangıç rezervasyonu/20 kullanıcı, 309,81 saniye, 9.963 istek/0 hata; p95 sınırları sağlandı. Kalıcılık, kapsam eşiği ve statik kontroller geçti.
+- [x] E-posta doğrulama/reset alınmadı; panelden süper kullanıcı açma kapalı, bu özelliklerin 3 testi gerekçeli Skip olarak korundu.
+- [ ] Onaylı v1.0, işveren kararları, panelden ek yönetici kapsam kararı, gerçek NFR-04/BG-02, bağımsız UAT ve insan PR incelemeleri bekler.
+- [ ] Push/uzak CI yapılmadı. Boş [insan yürütme formu](06_Validation/DEGERLENDIRME_KAYDI.md) kaynak daldan alındı; sonuç doldurulmadı.
+
+## 10. Aşama 3 — CR-03 ve kullanılabilirlik geliştirmesi
+
+- [x] 7744b76 yerel yedeği; dört Dilara ve üç entegrasyon commiti, main ve eski etiketler korundu.
+- [x] Bildirilen e-posta onayı CR-03; ayrı SRS/UC/US/AC revizyonu ve gerçek onay kanıtı için boş alan.
+- [x] Güvenli doğrulama, geçiş, kendi oturumuyla sınırlı yeniden gönderim, özel yerel posta; şifre sıfırlama/genel bildirim yok.
+- [x] ISUBÜ tipografik kimlik, resmî kaynak araştırması, gerçek oda/akademisyen araması, özetler, filtreler ve yönetim sayaçları.
+- [x] PostgreSQL 180 Pass/3 Skip; SQLite 167 Pass/16 Skip; iki tarayıcıda 18'er Pass; dört ekran genişliği.
+- [x] 30 oda/1000 rezervasyon/20 kullanıcı, 309,63 saniye/9012 istek/0 hata; p95 oluşturma 930 ms. Kalıcılık, satır/dal eşikleri ve statik kontroller geçti.
+- [x] Üç güncel PDF eki ve dört XLSX'te Aşama 3 CR03 sayfası; eski dosyalar/hücreler/arşivler korundu. 112 kimlik RTM ile bağlı.
+- [ ] Gerçek SMTP/HTTPS teslimi, gerçek onay belgesi/SRS v1.0, bağımsız UAT, beş katılımcı ve insan PR/katkı beyanları bekler. KALAN_INSAN_GOREVLERI.md adımları geçerlidir.
+- [ ] Ayrı statement ölçümü yapılmadı; coverage.py yürütülebilir satır ve dal sonuçları açık adlarıyla raporlanır. Uzak CI/push yapılmadı.

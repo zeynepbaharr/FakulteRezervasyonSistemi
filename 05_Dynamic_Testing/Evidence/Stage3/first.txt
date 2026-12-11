@@ -1,0 +1,101 @@
+Creating test database for alias 'default'...
+.F............F....sss..................................FFF...................................................................FF.sssssssssss..................
+======================================================================
+FAIL: test_email_verification_and_reset_have_no_routes_or_links (apps.accounts.test_integration.IntegratedAccountSecurityTests.test_email_verification_and_reset_have_no_routes_or_links)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_integration.py", line 56, in test_email_verification_and_reset_have_no_routes_or_links
+    self.assertRedirects(self.client.post(reverse("login"), {"email": self.user.email, "password": "CurrentPass42"}), reverse("rooms"))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/eposta-bekleniyor/' != '/'
+- /eposta-bekleniyor/
++ /
+ : Response redirected to '/eposta-bekleniyor/', expected '/': Expected '/eposta-bekleniyor/' to equal '/'.
+
+======================================================================
+FAIL: test_registration_rejects_external_and_duplicate_email (apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_security.py", line 58, in test_registration_rejects_external_and_duplicate_email
+    self.assertRedirects(self.client.post(reverse("register"), data | {"email": email}), reverse("login"))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/eposta-bekleniyor/' != '/giris/'
+- /eposta-bekleniyor/
++ /giris/
+ : Response redirected to '/eposta-bekleniyor/', expected '/giris/': Expected '/eposta-bekleniyor/' to equal '/giris/'.
+
+======================================================================
+FAIL: test_registration_login_booking_and_cancellation (apps.rooms.tests.ReservationFlowTests.test_registration_login_booking_and_cancellation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/tests.py", line 31, in test_registration_login_booking_and_cancellation
+    self.assertRedirects(response, reverse("login"))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/eposta-bekleniyor/' != '/giris/'
+- /eposta-bekleniyor/
++ /giris/
+ : Response redirected to '/eposta-bekleniyor/', expected '/giris/': Expected '/eposta-bekleniyor/' to equal '/giris/'.
+
+======================================================================
+FAIL: test_srs_student_registers_and_logs_in_without_email_service (apps.rooms.tests.ReservationFlowTests.test_srs_student_registers_and_logs_in_without_email_service)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/rooms/tests.py", line 81, in test_srs_student_registers_and_logs_in_without_email_service
+    self.assertRedirects(self.client.post(reverse("register"), {
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "email": email, "first_name": "Örnek", "last_name": "Öğrenci",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "password": password, "confirm_password": password,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    }), reverse("login"))
+    ^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/eposta-bekleniyor/' != '/giris/'
+- /eposta-bekleniyor/
++ /giris/
+ : Response redirected to '/eposta-bekleniyor/', expected '/giris/': Expected '/eposta-bekleniyor/' to equal '/giris/'.
+
+======================================================================
+FAIL: test_ac_01_1_student_role_after_registration (apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/appointments/test_acceptance.py", line 61, in test_ac_01_1_student_role_after_registration
+    self.assertRedirects(self.registration(), reverse("login"))
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '/eposta-bekleniyor/' != '/giris/'
+- /eposta-bekleniyor/
++ /giris/
+ : Response redirected to '/eposta-bekleniyor/', expected '/giris/': Expected '/eposta-bekleniyor/' to equal '/giris/'.
+
+======================================================================
+FAIL: test_upgrade_common_v11_database_without_data_loss (apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_common_v11_database_without_data_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_migration_integration.py", line 71, in test_upgrade_common_v11_database_without_data_loss
+    self.migrate_fixture([("accounts", "0002_user_faculty"), ("rooms", "0002_remove_room_unique_faculty_room_name_room_archived_and_more"), ("appointments", "0001_initial")])
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_migration_integration.py", line 58, in migrate_fixture
+    self.assertEqual(updated.email_verified, True if legacy_flag is None else legacy_flag)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+======================================================================
+FAIL: test_upgrade_dilara_database_without_data_loss (apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_dilara_database_without_data_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_migration_integration.py", line 74, in test_upgrade_dilara_database_without_data_loss
+    self.migrate_fixture([("accounts", "0004_alter_user_email_alter_user_faculty_alter_user_role"),
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        ("rooms", "0003_alter_faculty_options_alter_reservation_options_and_more"), ("appointments", "0002_appointment_appointment_topic_length_and_more")])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/dilarabebek/Desktop/FakulteRezervasyonSistemi/03_Application/src/apps/accounts/test_migration_integration.py", line 58, in migrate_fixture
+    self.assertEqual(updated.email_verified, True if legacy_flag is None else legacy_flag)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False != True
+
+----------------------------------------------------------------------
+Ran 158 tests in 43.817s
+
+FAILED (failures=7, skipped=14)
+Destroying test database for alias 'default'...
+Found 158 test(s).
+System check identified no issues (0 silenced).

@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from django.conf import settings
+from django.core import mail
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -20,14 +21,16 @@ class ReservationFlowTests(TestCase):
         self.schedule_url = reverse("schedule", args=[self.room.pk])
 
     def make_student(self, username):
-        return User.objects.create_user(username=username, email=f"{username}@ogr.universite.edu.tr")
+        return User.objects.create_user(username=username, email=f"{username}@ogr.universite.edu.tr", email_verified=True)
 
     def test_registration_login_booking_and_cancellation(self):
         credentials = {"email": f"deneme@{settings.STUDENT_EMAIL_DOMAIN}", "password": "Deneme123"}
         response = self.client.post(reverse("register"), {
             **credentials, "first_name": "Örnek", "last_name": "Öğrenci",
         })
-        self.assertRedirects(response, reverse("login"))
+        self.assertRedirects(response, reverse("verification_waiting"))
+        # CR-03: synthetic verified fixture for the existing booking regression; token flow tested separately.
+        User.objects.filter(email=credentials["email"]).update(email_verified=True)
         self.assertNotEqual(User.objects.get(email=credentials["email"]).password, credentials["password"])
         self.assertRedirects(self.client.post(reverse("login"), credentials), reverse("rooms"))
         self.assertContains(self.client.get(self.schedule_url), "Saat tablosu")
@@ -73,3 +76,16 @@ class ReservationFlowTests(TestCase):
         self.client.force_login(user)
         self.assertEqual(self.client.get(reverse("rooms")).status_code, 403)
 
+
+    def test_srs_student_registers_and_logs_in_without_email_service(self):
+        email = f"direct@{settings.STUDENT_EMAIL_DOMAIN}"
+        password = "Deneme123"
+        self.assertRedirects(self.client.post(reverse("register"), {
+            "email": email, "first_name": "Örnek", "last_name": "Öğrenci",
+            "password": password, "confirm_password": password,
+        }), reverse("verification_waiting"))
+        self.assertRedirects(self.client.post(reverse("login"), {
+            "email": email, "password": password,
+        }), reverse("verification_waiting"))
+        self.assertFalse(mail.outbox)
+        self.assertEqual(self.client.get("/sifremi-unuttum/").status_code, 404)
