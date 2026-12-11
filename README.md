@@ -164,3 +164,10 @@ Django BSD-3-Clause, Psycopg LGPL-3.0, Playwright ve Locust Apache-2.0, Requests
 Üç rol ortak açık tasarım sistemini kullanır. Ekran bazlı önce/sonra görüntüleri, tarayıcı kapsamı, gerçek test sonuçları ve yerel inceleme komutu [UI_VISUAL_REVIEW.md](UI_VISUAL_REVIEW.md) içindedir. Kullanıcının manuel tasarım kabulü beklenmektedir; push/merge yapılmamıştır.
 
 Aşama 3.2 sunum kurulumu: [DEMO_DATA.md](DEMO_DATA.md). `seed_demo` artık yalnız ayrı `campus-demo-*.sqlite3` dosyası ve yerel parola ortam değişkeniyle çalışır; normal veritabanında kullanılmaz.
+
+## 11 Aralık son denetim
+
+- [Code Review Report](04_Static_Verification/Code_Review_Report.pdf)
+- [Yönerge ölçütleri ve teslim durumu](DELIVERABLE_CHECKLIST.md#11-aralık-2026-final-denetimi)
+- [Bağımsız kabul ve kullanılabilirlik kayıt formu](06_Validation/DEGERLENDIRME_KAYDI.md)
+- [İşveren onayı ve kalan insan görevleri](KALAN_INSAN_GOREVLERI.md)
