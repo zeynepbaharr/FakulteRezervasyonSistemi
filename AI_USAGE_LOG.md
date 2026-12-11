@@ -83,3 +83,7 @@ GitHub PR #2/#3/#4/#5 kayıtları mevcut Git yetkisiyle okundu. Dilara’nın ma
 ## 12.12.2026 - kullanıcı tarafından yapılan merge sonrası kayıt
 
 Kullanıcının PR #5 main merge’i bf34186 ve PR #2/#4 açıklamalı kapanışları GitHub API ile doğrulandı. Main CI #32 success; kaynak/CI ağacı PR #5 ile aynı, beş Zeynep kanıtının hash’i korundu. Kod ve test değiştirilmedi. İki PDF’ye güncel durum eklendi, eski sayfalar aynen korundu; denetim/takip ve kalan işler güncellendi. Bağımsız UAT 5 Not Run ve puan 79/100 kaldı. Main’e yeni merge/push veya etiket değişimi yapılmadı.
+
+## Son teknik kapanış - 12.12.2026
+
+Codex/ChatGPT desteğiyle SMTP SSL/STARTTLS yapılandırma güvenliği ve 3 mock test eklendi. Gerçek SMTP hesabı/alıcı kontrolü olmadığından inbox teslimi Not Run. AST giriş problarıyla ayrı statement ölçümü geliştirildi ve küçük örnekle doğrulandı; disk uygulama kaynağı yeniden yazılmaz. Opcode tanısal denemesi nihai ölçüm sayılmadı. 200 testli PostgreSQL/SQLite koşuları, Ruff ve migration kontrolü gerçek çıktıyla raporlandı. UAT gönderildi beyanı kaydedildi; eski paketin SHA’sı bilinmiyor. İnsan onayları/katılımcı geri bildirimi veya bağımsız UAT üretilmedi. Test/RTM/Bug XLSX ve PDF’ler güncellendi, eski içerik korundu. Yeni kapsam dışı özellik yok; mevcut etiketler taşınmadı.

@@ -32,6 +32,8 @@ def trusted_origin():
         raise ValueError("Invalid configured application origin")
     if not settings.DEBUG and (parsed.scheme != "https" or not settings.EMAIL_HOST or settings.EMAIL_BACKEND != "django.core.mail.backends.smtp.EmailBackend"):
         raise ValueError("Production requires HTTPS and SMTP")
+    if not settings.DEBUG and settings.EMAIL_USE_TLS == settings.EMAIL_USE_SSL:
+        raise ValueError("Production requires exactly one of STARTTLS or implicit TLS")
     return origin
 
 

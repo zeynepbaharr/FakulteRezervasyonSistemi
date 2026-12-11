@@ -15,3 +15,9 @@ Riskler: e-posta bombardımanı (IP/hesap limiti), token ifşası (URL fragmenti
 Doğrulama: EP, 24 saat ve 60 saniye BVA, karar tablosu ve durum geçişi; token bozulması/replay/adres değişimi/teslim hatası/rol ve CSRF/PG yarışları. Ham sonuçlar Evidence/Stage3 altında; bağımsız insan kabulü beklenir.
 
 Doğrulama durumu öğrenci oturum hash’ine bağlanır. False/True değişimi eski oturumları geçersizleştirir; doğrulama öncesi oturum sahiplik onayıyla doğrudan yetki kazanmaz. Kullanıcı yeniden giriş yapar; mevcut kilit kontrolü çalışır. Akademisyen/yönetici oturum hash kuralı değişmez.
+
+## Son SMTP hazırlığı - 12.12.2026
+
+Django SMTP backend korunur. 587 STARTTLS/465 SSL ayarları ayrıldı; üretimde ikisinin kapalı/açık olması reddedilir. Doğrulama maili yeni parola adımını açıklar. Token/kilit/limit kuralları değişmez. SMTP transport ve doğrulama testleri 21 Pass; bunlar gerçek teslim değildir. Harici hesap/gönderen ve alıcı kutusu erişimi sağlanmadığı için inbox teslimi Not Run. Şifre sıfırlama/bildirim eklenmedi. README kurulum ve gerçek teslim kayıt adımlarını içerir.
+
+UAT paketinin gönderildiği kullanıcı tarafından bildirildi. Gönderilen ZIP’in SHA/manifesti ve tarih beyanı henüz iletilmedi; sürüm tahmin edilmez. Mevcut eski paket üzerine yeni gönderim yapılmış sayılmaz. Bu sürümde yeniden test kapsamı: yeni kayıt/doğrulama/yeniden gönderim/hatalı teslim ve TLS yapılandırması. UAT-01–05 iş kuralları değişmedi; yeni sürüme kabul aktarılırsa bu beş senaryonun kısa regresyonu ve ek CR-03 doğrulaması istenir.

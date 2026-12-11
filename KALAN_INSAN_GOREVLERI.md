@@ -11,3 +11,7 @@ Teknik testler ve belgeler hazırdır; aşağıdakiler otomatik sonuçlarla dold
 7. **Her öğrenci / sunum:** Kendi katkı ve kullanım beyanını kontrol edip kod/testleri açıklamaya hazırlanın. Yönergedeki sunum 17.12.2026. Nihai insan kabulünden sonra sürüm/etiket kararını verin; mevcut v1.0/v1.1 etiketleri taşınmaz.
 
 Kendi dala commit/push son kullanıcı talebiyle yetkilidir; tekrar push onayı gerekmez. Bağımsız insan onayı, kişisel veri yayını veya main'e merge bunun kapsamına girmez.
+
+## Son teknik kontrol
+
+SMTP SSL/STARTTLS yapılandırması ve ayrı AST deyim ölçümü tamamlandı; gerçek inbox teslimi için kullanıcı hesabı/anahtarı ve alıcı kontrolü bekler. Talimat README’de. UAT paketi gönderildi beyanı alındı; gönderilen dosyanın tarih/manifest SHA’sı henüz bildirilmedi. Mevcut ZIP’in SHA’sını bilmeden geçmiş gönderimin sürümü yazılmaz. NFR-04 süreleri tekrar istenmiyor; yalnız ilk kullanım, yardımsız başarı, tarih/sürüm ve gerçek geri bildirim teyitleri eksik.

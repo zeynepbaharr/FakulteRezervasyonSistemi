@@ -1,5 +1,23 @@
 # Nihai teslim denetimi
 
+## Son teknik ve akademik kapanış - 12.12.2026
+
+Güncel main `8f745a4`: PR #6 birleştirilmiş, önceki PR #2/#4 kapanışları ve karşılıklı incelemeler tamam. Mevcut v1.0/v1.1 etiketleri korunur. Bu güncelleme yalnız mevcut e-posta doğrulamasının SMTP ayarlarını ve ölçüm/teslim belgelerini tamamlar; şifre sıfırlama/bildirim veya yeni UI yoktur.
+
+PostgreSQL: **200 keşif / 197 Pass / 3 Skip / 0 Fail**. SQLite: **200 / 184 Pass / 16 Skip / 0 Fail**. Seviye: **21 Unit, 176 Integration** (PostgreSQL Pass), mevcut **20 farklı System** senaryosu. Yeni hedefli SMTP/doğrulama paketi 21 Pass. Geçerli/geçersiz/süresi dolmuş/tekrar token ve kilit/pasiflik testleri geçti. Ruff temiz; migration farkı yok. Retest: düz metin veya çakışan TLS üretimde reddedilir; SSL/STARTTLS transport mock testleri Pass. Tam koşu en az beş eski rol/profil/rezervasyon regresyonunu tekrar içerir. Eski testler ve kanıtlar silinmedi.
+
+Kapsam: yürütülebilir satır **1133/1190 = %95,21**, dal **229/272 = %84,19**; satır oranı statement olarak yeniden adlandırılmadı. Ayrı AST deyim ölçümü **1060/1111 = %95,41** (SQLite). Python 3.14 üzerinde test sürecinde AST statement girişlerine bellek içi prob yerleştirildi; dosya kaynakları değiştirilmedi. Aynı satırdaki deyimler ayrı sayılır, docstringler korunur, çalışmayan deyimler kapsanmış görünmez. Yöntem bir proje ölçümüdür; ifade/bytecode dal kapsamı veya harici sertifikasyon değildir. Compound başlıklar ve deklarasyonlar dahildir; işaretlenemeyen derleyici düğümleri paydada korunur. İlk opcode tanısı nihai ölçüm değildir. Öztest ve ham çıktı Evidence/Final altında. CI'a ayrı %80 AST deyim kontrolü eklendi; mevcut satır/dal kapıları gevşetilmedi.
+
+SMTP: mevcut Django backend’i, 587 STARTTLS veya 465 SSL. Üretimde tam bir şifreleme yöntemi zorunlu; her ikisi kapalı/açık reddedilir. Gerçek hesap/anahtar ve alıcı kutusu erişimi verilmedi. **Gerçek SMTP teslimi Not Run**, mock transport başarısı inbox teslimi değildir. Yeni mail metni farklı yeni parola adımını açıklar. Ortam değişkenleri ve sağlayıcı seçenekleri README’dedir. Testler locmem/mock kullanır, gerçek kişilere mail gitmez. Yeni hesap veya ücretli hizmet alınmadı.
+
+NFR-04: K01–K05 bildirimlerinde rezervasyon 42/35/58/47/81, iptal 18/14/23/19/32, randevu 56/48/72/63/95 sn. Ortalamalar 52,6 / 21,2 / 66,8 sn; her görevde süre uygunluğu 5/5 (%100), eşik 4/5 ve <=180 sn. Eksikler: test tarihi, uygulama SHA, ilk kullanım, yardımsız başarılı tamamlama teyidi ve gerçek geri bildirimler. Kişisel isimler yok; kesin kabul henüz verilmez.
+
+UAT paketi Eray/Tuna’ya gönderildi (kullanıcı beyanı); bağımsız sonuçlar henüz yok: **5 Not Run**. Gönderilen dosyanın tarih/manifest SHA’sı bildirilmedi; sürüm uydurulmadı. Yeni ZIP eski gönderilen paket yerine geçmişe dönük kullanılamaz. Bu sürümde CR-03 kayıt/doğrulama/yeniden gönderim/teslim hatası ve TLS senaryoları etkilenir. UAT-01–05 iş kuralları değişmedi; yeni sürüme kabul aktarımında bu beş akışın regresyonu ve CR-03 eki yeniden kontrol edilmelidir.
+
+Önceki 15 kriter korunur. Yeni statement ölçümü teknik kapsam boşluğunu kapattı; aynı kod review/idari merge için puan eklenmedi. Tahmini **80/100**: kalite metrikleri kriteri 4’ten 5/5’e; diğerleri 8,7,2,6,8,4,5,10,8,5,0,4,5,3 olarak değişmedi. İşveren onayı, insan UAT ve sunum gerçekleşmiş gibi değerlendirilmedi. Gerçek SMTP/NFR-04 koşul teyidi eksikleri System puanında açık kalır. Nihai not öğretim üyesine aittir.
+
+Aşağıdaki eski test sayıları, eksik statement ölçümü ve açık PR ifadeleri tarihsel kayıtlarıdır; güncel durum yukarıdadır.
+
 ## Güncel main ve kapanış kaydı - 12.12.2026
 
 PR #5 kullanıcı tarafından `bf341864bf59a4876f5541cb4c8f90cf5f0cffa9` ile main’e birleştirildi (12.12.2026 01:51:25 Türkiye). Main [CI #32](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48892799308) **success**. PR #2 ve #4 açıklama yorumlarıyla birleştirilmeden kapalı; PR #3 zaten birleştirilmişti. Karşılıklı review, kabul yorumları ve kaynak dallar korundu. Yeni merge veya yeniden inceleme gerekmiyor.
@@ -91,11 +109,11 @@ Yönergedeki tüm ana PDF/XLSX yolları mevcut; yeni SRS.pdf eklendi. 23 PDF'nin
 
 13. **Test otomasyonu ve CI: 5/5.** .github/workflows; gerçek başarısız #13/#14 ve başarılı #17/#18/#24/#25. Son push CI ayrıca izlenir.
 
-14. **Kalite metrikleri ve sonuç raporu: 4/5.** Quality_Metrics_Report.pdf; VV_Summary_Report.pdf. Satır/deyim ayrımı açık, bağımsız kabul tamamlanmadı.
+14. **Kalite metrikleri ve sonuç raporu: 5/5.** Quality_Metrics_Report.pdf; VV_Summary_Report.pdf. Satır/deyim ayrımı açık, bağımsız kabul tamamlanmadı.
 
 15. **Bireysel katkı ve sunum: 3/5.** Individual_Contributions.pdf; AI_Usage_Declaration.pdf; gerçek Git kayıtları. Her öğrencinin teyidi ve 17.12.2026 sunumu bekler.
 
-**Toplam: 79/100 tahmini (önceki 78/100).** Artış yalnız kapanışı doğrulanan kod incelemesi için +1 puandır. UAT, işveren onayı, sunum veya kullanılabilirlik koşulları için yeni kanıt oluşmadığından diğer puanlar değiştirilmedi. Eksik insan kanıtları tamamlanmadan 100/100 iddiası yoktur. Nihai not Serap hocaya aittir.
+**Toplam: 80/100 tahmini (önceki 79/100; daha önce 78/100).** Önceki 78→79 artışı kod incelemesi kapanışı, son 79→80 artışı ayrı AST deyim ölçümü ve kapsam kanıtı içindir. UAT, işveren onayı, sunum veya kullanılabilirlik koşulları için yeni kanıt oluşmadığından diğer puanlar değiştirilmedi. Eksik insan kanıtları tamamlanmadan 100/100 iddiası yoktur. Nihai not Serap hocaya aittir.
 
 ## Sürüm, paket ve insan işlemleri
 

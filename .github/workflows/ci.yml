@@ -40,10 +40,13 @@ jobs:
           python -m coverage json --rcfile=../.coveragerc -o coverage.json
           python -m coverage html --rcfile=../.coveragerc -d coverage-html
           python ../tests/verification/check_coverage.py coverage.json
+      - name: AST statement coverage (separate measurement)
+        run: python 03_Application/tests/verification/statement_coverage.py 03_Application/src/statement-coverage.json
       - uses: actions/upload-artifact@v4
         with:
           name: coverage-report
           path: |
+            03_Application/src/statement-coverage.json
             03_Application/src/coverage.json
             03_Application/src/coverage-html/
 

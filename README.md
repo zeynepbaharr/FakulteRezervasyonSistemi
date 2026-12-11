@@ -178,3 +178,29 @@ Django BSD-3-Clause, Psycopg LGPL-3.0, Playwright ve Locust Apache-2.0, Requests
 Üç rol ortak açık tasarım sistemini kullanır. Ekran bazlı önce/sonra görüntüleri, tarayıcı kapsamı, gerçek test sonuçları ve yerel inceleme komutu [UI_VISUAL_REVIEW.md](UI_VISUAL_REVIEW.md) içindedir. Kullanıcının manuel tasarım kabulü beklenmektedir; push/merge yapılmamıştır.
 
 Aşama 3.2 sunum kurulumu: [DEMO_DATA.md](DEMO_DATA.md). `seed_demo` artık yalnız ayrı `campus-demo-*.sqlite3` dosyası ve yerel parola ortam değişkeniyle çalışır; normal veritabanında kullanılmaz.
+
+## SMTP ve son teknik doğrulama - 12.12.2026
+
+Mevcut Django SMTP backend’i kullanılır; yeni posta servisi bağımlılığı yoktur. Yerel dosya kutusu gerçek teslim değildir. SMTP sunucusunun mesajı kabul etmesi de alıcı kutusuna teslim kanıtı değildir.
+
+Seçenekler: Brevo ücretsiz planı günlük 300 gönderim sunar; SMTP hesabı, gönderen doğrulaması ve transactional etkinleştirme gerekir. Mevcut Gmail hesabı 2 adımlı doğrulama ve uygun hesaplarda uygulama parolasıyla düşük hacimli sunum için alternatif olabilir. Kurumsal politikalar engelleyebilir. Yeni hesap açılmadı, hizmet satın alınmadı. Kaynaklar: https://help.brevo.com/hc/en-us/articles/208580669 ; https://help.brevo.com/hc/en-us/articles/7924908994450 ; https://support.google.com/mail/answer/7104828
+
+Yerelde, sırları terminal çıktısına veya bu belgeye yazmadan ortamı ayarlayın:
+
+```sh
+export EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+export EMAIL_HOST=smtp-relay.brevo.com
+export EMAIL_PORT=587
+export EMAIL_USE_TLS=1
+export EMAIL_USE_SSL=0
+# EMAIL_HOST_USER: sağlayıcının SMTP login değeri
+# EMAIL_HOST_PASSWORD: SMTP anahtarı / uygulama parolası (normal hesap parolası değil)
+# DEFAULT_FROM_EMAIL: sağlayıcıda doğruladığınız gönderen
+# PUBLIC_APP_URL: alıcının erişebildiği uygulama kökü
+```
+
+Bu değişkenlere gerçek değerleri sadece yerel oturumunuzda girin. Django .env dosyasını otomatik yüklemez. 465 kullanırsanız EMAIL_USE_SSL=1, EMAIL_USE_TLS=0 seçin. Üretimde HTTPS, DEBUG=0, gizli SECRET_KEY ve DJANGO_HTTPS=1 gerekir. 127.0.0.1 bağlantısı başka kişinin bilgisayarında sizin uygulamanıza ulaşmaz; yerel ölçüm aynı bilgisayarda yapılabilir.
+
+Gerçek teslim kontrolü: size ait alıcı adresiyle normal öğrenci kayıt formunu kullanın; gerekiyorsa STUDENT_EMAIL_DOMAIN ayarını kendi test adresinizin alanına yalnız ayrı demo ortamında ayarlayın. Alıcı kutusundan iletiyi açın, yeni parola ile doğrulayın, giriş yapın. Yeniden kullanım/geçersiz/süresi dolmuş bağlantı ve 60 saniye yeniden gönderme sınırını kontrol edin. Kayıt tarihi/SHA, sağlayıcı, teslim gecikmesi ve token/adres gizlenmiş gözlem kanıtını kaydedin. Parola veya bağlantı tokenini rapora koymayın. Gerçek kutu kontrolünü kullanıcı yapmalıdır; şu an sonuç Not Run.
+
+Otomatik Django testleri locmem backend veya mock SMTP kullanır; gerçek alıcılara e-posta göndermez. Üretim anahtarlarını CI’a eklemeyin. Gönderim başarısızsa mevcut Türkçe hata/yeni deneme mesajı korunur; rol/kilit/token süreleri değiştirilmez.

@@ -1,0 +1,418 @@
+{
+  "method": "AST statement entry probes in isolated test process",
+  "python": "3.14.0",
+  "covered": 1060,
+  "total": 1111,
+  "percent": 95.4095409540954,
+  "test_exit": 0,
+  "files": {
+    "apps/__init__.py": {
+      "total": 0,
+      "covered": 0,
+      "missing": []
+    },
+    "apps/appointments/services.py": {
+      "total": 84,
+      "covered": 79,
+      "missing": [
+        {
+          "line": 39,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 76,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 82,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 94,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 87,
+          "column": 8,
+          "type": "Raise"
+        }
+      ]
+    },
+    "apps/appointments/models.py": {
+      "total": 30,
+      "covered": 30,
+      "missing": []
+    },
+    "apps/appointments/__init__.py": {
+      "total": 0,
+      "covered": 0,
+      "missing": []
+    },
+    "apps/appointments/apps.py": {
+      "total": 4,
+      "covered": 4,
+      "missing": []
+    },
+    "apps/appointments/forms.py": {
+      "total": 13,
+      "covered": 13,
+      "missing": []
+    },
+    "apps/appointments/views.py": {
+      "total": 131,
+      "covered": 120,
+      "missing": [
+        {
+          "line": 76,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 101,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 103,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 186,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 105,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 121,
+          "column": 8,
+          "type": "Expr"
+        },
+        {
+          "line": 173,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 175,
+          "column": 8,
+          "type": "Expr"
+        },
+        {
+          "line": 192,
+          "column": 8,
+          "type": "Expr"
+        },
+        {
+          "line": 85,
+          "column": 12,
+          "type": "Raise"
+        },
+        {
+          "line": 157,
+          "column": 12,
+          "type": "Raise"
+        }
+      ]
+    },
+    "apps/accounts/verification.py": {
+      "total": 130,
+      "covered": 123,
+      "missing": [
+        {
+          "line": 32,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 47,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 60,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 85,
+          "column": 8,
+          "type": "Return"
+        },
+        {
+          "line": 93,
+          "column": 8,
+          "type": "Return"
+        },
+        {
+          "line": 73,
+          "column": 12,
+          "type": "Return"
+        },
+        {
+          "line": 150,
+          "column": 12,
+          "type": "Expr"
+        }
+      ]
+    },
+    "apps/accounts/models.py": {
+      "total": 46,
+      "covered": 43,
+      "missing": [
+        {
+          "line": 51,
+          "column": 16,
+          "type": "Assign"
+        },
+        {
+          "line": 52,
+          "column": 16,
+          "type": "If"
+        },
+        {
+          "line": 53,
+          "column": 20,
+          "type": "Assign"
+        }
+      ]
+    },
+    "apps/accounts/profile.py": {
+      "total": 36,
+      "covered": 35,
+      "missing": [
+        {
+          "line": 42,
+          "column": 16,
+          "type": "Raise"
+        }
+      ]
+    },
+    "apps/accounts/__init__.py": {
+      "total": 0,
+      "covered": 0,
+      "missing": []
+    },
+    "apps/accounts/apps.py": {
+      "total": 4,
+      "covered": 4,
+      "missing": []
+    },
+    "apps/accounts/forms.py": {
+      "total": 58,
+      "covered": 56,
+      "missing": [
+        {
+          "line": 51,
+          "column": 12,
+          "type": "Expr"
+        },
+        {
+          "line": 52,
+          "column": 12,
+          "type": "Return"
+        }
+      ]
+    },
+    "apps/accounts/admin.py": {
+      "total": 62,
+      "covered": 61,
+      "missing": [
+        {
+          "line": 34,
+          "column": 12,
+          "type": "Expr"
+        }
+      ]
+    },
+    "apps/accounts/mailbox.py": {
+      "total": 28,
+      "covered": 23,
+      "missing": [
+        {
+          "line": 16,
+          "column": 4,
+          "type": "Assign"
+        },
+        {
+          "line": 24,
+          "column": 4,
+          "type": "Try"
+        },
+        {
+          "line": 25,
+          "column": 8,
+          "type": "Expr"
+        },
+        {
+          "line": 32,
+          "column": 8,
+          "type": "Raise"
+        },
+        {
+          "line": 38,
+          "column": 12,
+          "type": "Raise"
+        }
+      ]
+    },
+    "apps/accounts/permissions.py": {
+      "total": 7,
+      "covered": 7,
+      "missing": []
+    },
+    "apps/accounts/middleware.py": {
+      "total": 13,
+      "covered": 13,
+      "missing": []
+    },
+    "apps/accounts/views.py": {
+      "total": 62,
+      "covered": 61,
+      "missing": [
+        {
+          "line": 56,
+          "column": 16,
+          "type": "Return"
+        }
+      ]
+    },
+    "apps/accounts/managers.py": {
+      "total": 5,
+      "covered": 5,
+      "missing": []
+    },
+    "apps/rooms/services.py": {
+      "total": 88,
+      "covered": 87,
+      "missing": [
+        {
+          "line": 104,
+          "column": 8,
+          "type": "Return"
+        }
+      ]
+    },
+    "apps/rooms/models.py": {
+      "total": 46,
+      "covered": 46,
+      "missing": []
+    },
+    "apps/rooms/admin_lists.py": {
+      "total": 26,
+      "covered": 25,
+      "missing": [
+        {
+          "line": 12,
+          "column": 12,
+          "type": "Return"
+        }
+      ]
+    },
+    "apps/rooms/__init__.py": {
+      "total": 0,
+      "covered": 0,
+      "missing": []
+    },
+    "apps/rooms/apps.py": {
+      "total": 4,
+      "covered": 4,
+      "missing": []
+    },
+    "apps/rooms/admin.py": {
+      "total": 116,
+      "covered": 108,
+      "missing": [
+        {
+          "line": 138,
+          "column": 4,
+          "type": "If"
+        },
+        {
+          "line": 142,
+          "column": 4,
+          "type": "Return"
+        },
+        {
+          "line": 139,
+          "column": 8,
+          "type": "If"
+        },
+        {
+          "line": 141,
+          "column": 8,
+          "type": "Return"
+        },
+        {
+          "line": 161,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 140,
+          "column": 12,
+          "type": "Raise"
+        },
+        {
+          "line": 70,
+          "column": 16,
+          "type": "Expr"
+        },
+        {
+          "line": 71,
+          "column": 16,
+          "type": "Return"
+        }
+      ]
+    },
+    "apps/rooms/views.py": {
+      "total": 118,
+      "covered": 113,
+      "missing": [
+        {
+          "line": 145,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 147,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 149,
+          "column": 8,
+          "type": "Assign"
+        },
+        {
+          "line": 57,
+          "column": 16,
+          "type": "Expr"
+        },
+        {
+          "line": 127,
+          "column": 16,
+          "type": "Assign"
+        }
+      ]
+    },
+    "apps/rooms/management/__init__.py": {
+      "total": 0,
+      "covered": 0,
+      "missing": []
+    },
+    "apps/rooms/management/commands/__init__.py": {
+      "total": 0,
+      "covered": 0,
+      "missing": []
+    }
+  }
+}
