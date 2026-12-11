@@ -1,7 +1,8 @@
 from django.contrib import admin
 from django import forms
 from django.contrib.auth.admin import UserAdmin
-from django.contrib.auth.forms import AdminUserCreationForm
+from django.contrib.auth.forms import AdminUserCreationForm, UserChangeForm
+from django.db.models import Q
 
 from .models import User
 from apps.rooms.admin_lists import ListControlsMixin
@@ -34,6 +35,14 @@ class AcademicCreationForm(AdminUserCreationForm):
         return user
 
 
+class AccountChangeForm(UserChangeForm):
+    def clean(self):
+        cleaned = super().clean()
+        if self.instance.role == User.Role.ACADEMIC and not cleaned.get("faculty"):
+            self.add_error("faculty", "Akademisyen hesabı için fakülte seçin.")
+        return cleaned
+
+
 @admin.register(User)
 class AccountAdmin(ListControlsMixin, UserAdmin):
     search_fields = ('first_name', 'last_name', 'email')
@@ -41,6 +50,7 @@ class AccountAdmin(ListControlsMixin, UserAdmin):
     control_filters = (('role__exact', 'Rol', User.Role.choices), ('faculty__id__exact', 'Fakülte', 'faculties'), ('is_active__exact', 'Hesap durumu', [('1', 'Etkin'), ('0', 'Pasif')]), ('email_verified__exact', 'E-posta doğrulaması', [('1', 'Doğrulandı'), ('0', 'Bekliyor')]))
     list_per_page = 25
     add_form = AcademicCreationForm
+    form = AccountChangeForm
     add_fieldsets = ((None, {"fields": (
         "username", "email", "first_name", "last_name", "faculty", "password1", "password2",
     )}),)
@@ -53,6 +63,12 @@ class AccountAdmin(ListControlsMixin, UserAdmin):
     @admin.display(description="Ad soyad", ordering="first_name")
     def display_name(self, obj):
         return obj.get_full_name() or "Ad soyad girilmemiş"
+
+    def get_queryset(self, request):
+        queryset = super().get_queryset(request)
+        if request.user.is_superuser:
+            return queryset
+        return queryset.exclude(Q(role=User.Role.ADMIN) | Q(is_staff=True) | Q(is_superuser=True))
 
     def has_delete_permission(self, request, obj=None):
         return False

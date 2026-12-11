@@ -108,3 +108,32 @@ class IntegratedAccountSecurityTests(TestCase):
         self.user.refresh_from_db()
         self.assertEqual(self.user.role, User.Role.STUDENT)
         self.assertFalse(self.user.is_superuser or self.user.is_staff)
+
+    def test_academic_faculty_cannot_be_removed_in_admin(self):
+        admin = User.objects.create_superuser("faculty-editor", email="faculty-editor@example.test")
+        faculty = Faculty.objects.create(name="Sentetik Fakülte")
+        academic = User.objects.create_user(
+            "faculty-academic", email="faculty-academic@example.test", role=User.Role.ACADEMIC, faculty=faculty,
+        )
+        self.client.force_login(admin)
+        response = self.client.post(reverse("admin:accounts_user_change", args=[academic.pk]), {
+            "email": academic.email, "first_name": "Örnek", "last_name": "Akademisyen",
+            "faculty": "", "is_active": "on",
+        })
+        self.assertContains(response, "Akademisyen hesabı için fakülte seçin.")
+        academic.refresh_from_db()
+        self.assertEqual(academic.faculty, faculty)
+
+    def test_delegated_manager_cannot_modify_privileged_accounts(self):
+        owner = User.objects.create_superuser("owner-test", email="owner-test@example.test")
+        manager = User.objects.create_user(
+            "limited-manager", email="limited-manager@example.test", role=User.Role.ADMIN, is_staff=True,
+        )
+        manager.user_permissions.add(Permission.objects.get(codename="change_user", content_type__app_label="accounts"))
+        self.client.force_login(manager)
+        response = self.client.get(reverse("admin:accounts_user_changelist"))
+        self.assertNotContains(response, owner.email)
+        response = self.client.post(reverse("admin:accounts_user_change", args=[owner.pk]), {"is_active": ""})
+        self.assertRedirects(response, reverse("admin:index"))
+        owner.refresh_from_db()
+        self.assertTrue(owner.is_active)

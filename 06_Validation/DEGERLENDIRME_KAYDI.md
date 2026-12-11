@@ -15,6 +15,9 @@ Senaryo adımları ve beklenen sonuçlar [UAT formunda](UAT_Report.pdf). Değerl
 | UAT-03 | AC-04.1 | | Yürütülmedi | | |
 | UAT-04 | AC-05.1 | | Yürütülmedi | | |
 | UAT-05 | AC-07.1 | | Yürütülmedi | | |
+| UAT-CR03 | FR-01 / CR-03 | | Yürütülmedi | | |
+
+**UAT-CR03.** Sentetik öğrenci hesabı oluşturun ve gelen bağlantıyla yeni bir şifre belirleyin. Eski kayıt şifresiyle giriş reddedilmeli, yeni şifreyle öğrenci ekranı açılmalı. Yerel posta simülasyonu kullanıldıysa ortamı belirtin.
 
 **Kabul, koşullu kabul veya ret kararı ve gerekçesi** …  
 **Değerlendirici onayı ve tarih** …  

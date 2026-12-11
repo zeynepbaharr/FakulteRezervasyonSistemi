@@ -164,3 +164,46 @@ Bu oturumda teknik çalışma tamamlandı; tüm ders teslimlerinin insan bağım
 - [x] Üç güncel PDF eki ve dört XLSX'te Aşama 3 CR03 sayfası; eski dosyalar/hücreler/arşivler korundu. 112 kimlik RTM ile bağlı.
 - [ ] Gerçek SMTP/HTTPS teslimi, gerçek onay belgesi/SRS v1.0, bağımsız UAT, beş katılımcı ve insan PR/katkı beyanları bekler. KALAN_INSAN_GOREVLERI.md adımları geçerlidir.
 - [ ] Ayrı statement ölçümü yapılmadı; coverage.py yürütülebilir satır ve dal sonuçları açık adlarıyla raporlanır. Uzak CI/push yapılmadı.
+
+## 11 Aralık 2026 final denetimi
+
+Denetim, yönergenin 9. bölümündeki **100 puanlık** dağılımı kullanır. Ağırlıklar ders yönergesine aittir. Ders notu tahmini yapılmadı. Teknik kanıtlar test edilen commit’e bağlıdır.
+
+| Ölçüt | Ağırlık | Kanıt ve açık iş |
+|---|---:|---|
+| Proje vizyonu ve SRS | 10 | Vizyon ve SRS v0.1 arşivde. CR-03 eki hazır. İmzalı veya yazılı işveren v1.0 onayı bekliyor. |
+| Kullanıcı hikâyeleri, kabul kriterleri ve kullanım senaryoları | 8 | User_Stories.pdf ve Use_Case_Specs.pdf arşivde. |
+| Gereksinim incelemesi | 5 | İnceleme ve boşluk kayıtları var. İşverenin tarihli karar ve kapanış kanıtı bekliyor. |
+| Test planı ve risk analizi | 7 | Software_Test_Plan.pdf ve Risk_Analysis.xlsx var. Kod öncesi GitHub commit’i kanıtlanamadı. |
+| Test tasarımı ve senaryolar | 10 | Test_Cases.xlsx, sınır değerleri, karar tablosu, durum geçişi, eşdeğer bölümlendirme ve yürütme kayıtları var. |
+| İzlenebilirlik | 5 | Traceability_Matrix.xlsx ve Stage3_Traceability.json var. NFR-04 gerçek katılımcı sonucunu bekliyor. |
+| Çalışan uygulama ve teknik yapı | 5 | Django ve PostgreSQL CI, yerel deneme, migration ve sentetik veri komutları var. Canlı ders sunumu bekliyor. |
+| Statik analiz ve kod incelemesi | 10 | Önce–sonra statik ölçümler ve iki PR inceleme bağlantısı var. Dilara’nın son düzeltmeleri yeniden incelemesi ve öğrencilerin inceleme beyanı bekliyor. |
+| Birim ve entegrasyon | 8 | Birim ve entegrasyon raporları ile güncel PostgreSQL CI var. |
+| Sistem ve fonksiyonel olmayan testler | 7 | Chromium, Firefox, kalıcılık, yetkilendirme ve yük kanıtları var. Beş gerçek katılımcı ve gerçek SMTP teslimi bekliyor. |
+| Bağımsız kabul | 5 | Beş senaryo ve CR-03 ek senaryosu için form hazır. Eşleştirilen grubun yürütmesi ve kararı bekliyor. |
+| Hata yönetimi ve regresyon | 5 | BUG-01, önce/sonra, Issue bağlantısı, regresyon raporu ve CR-03 ekleri var. |
+| Otomasyon ve CI | 5 | Başarılı ve başarısız CI kayıtları ve kapsam çıktıları var. |
+| Kalite metrikleri ve sonuç | 5 | Önce/sonra metrik raporu ve güncel CI bağlantıları var. İnsan ölçümleri gerçek sonuç geldiğinde eklenir. |
+| Bireysel katkı ve sunum | 5 | GitHub katkı ve inceleme bağlantıları var. Öğrencilerin kendi katkı beyanı ve 17 Aralık canlı sunumu bekliyor. |
+| **Toplam yönerge ağırlığı** | **100** | **Kalan kabul ve onay kayıtları aşağıda.** |
+
+### İnceleme bulgularının teknik durumu
+
+- [Dilara’nın PR #2 incelemesi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/2#pullrequestreview-6288712346) gerçek GitHub incelemesidir. İlgili geliştirmeler PR #3’e seçici olarak taşındı. PR #2 bütünüyle birleştirilmedi.
+- Tam yetkili yönetici hesabı panel formundan oluşturulamıyor. Bir test, süper kullanıcı tarafından gönderildiğinde bile bu isteğin reddedildiğini doğruluyor. Yönetici kurulumu komut satırında kontrollü yapılıyor.
+- Akademisyen hesabı düzenlenirken fakülte boş bırakılamıyor. Yetkisi devredilmiş yöneticiler yüksek yetkili hesapları düzenleme listesinde göremiyor. Son düzeltmelerin entegrasyon testleri var.
+- E-posta doğrulaması başarısız giriş sayacını ve mevcut kilidi koruyor. Doğrulama sırasında yeni parola belirleniyor ve önceki parola geçersiz kalıyor.
+- [PR #3 değişiklik talebi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3#pullrequestreview-6294809218) ve [son onay](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3#pullrequestreview-6294971303) kayıtlı. Düzeltme `cc48002`, kontrollü merge `cc23887`. Bu oturumda Zeynep hesabından gönderilen inceleme AI desteklidir.
+
+### En güncel doğrulanmış main kanıtı
+
+[cc23887 CI koşusunda](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48739936540) 194 Django senaryosunun 191’i geçti, 3’ü atlandı. Chromium ve Firefox ayrı ayrı 20 testten geçti. [Başarısız CI kanıtı](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48520947773) BUG-01’in düzeltme öncesi koşusudur.
+
+### Classroom öncesi gereken gerçek kayıtlar
+
+1. Dilara, fakülte ve yönetici izinleri düzeltmelerini test edip PR’a kendi inceleme sonucunu ekler. Öğrenciler gerçek bireysel katkı beyanlarını doldurur.
+2. Ders sorumlusunun belirlediği bağımsız grup UAT sonucunu ve kabul kararını yazar. Beş katılımcı için üç görev ayrı ayrı ölçülür. [Yürütme formu](06_Validation/DEGERLENDIRME_KAYDI.md).
+3. İşveren, v1.0 ve CR-03 kararını tarihli mesaj veya imzayla onaylar. Gerçek e-posta teslimi için yetkili SMTP ortamı gerekir.
+4. Ders sorumlusunun GitHub hesabı öğrenilir ve özel depoya erişimi doğrulanır. Mevcut sürüm etiketi ve gönderilecek SHA aynı commit’i göstermelidir. [v1.1 teknik etiketi](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/tree/v1.1) eski sürümü işaret eder. Classroom’da gönderim yapılmadı.
+
