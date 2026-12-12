@@ -1,3 +1,6 @@
+> Güncel teslim notu: 12.12.2026 güncel durum: işverenlerin ortak nihai kararı Kabul. SRS v1.0, RR-01–RR-05 ve CR-03 onaylıdır. Bağımsız UAT 5 Pass / 0 Fail / 0 Blocked / 0 Not Run; yeniden değerlendirmede yeni bağımsız test yapılmadı. Gerçek Gmail teslimi, doğrulama ve öğrenci girişi teyit edildi; tekrar gönderim yapılmadı. PR #22 ve #23 main dalına birleştirildi. Main referansı cac06977943f95adf7e92ff0e5ab1191b9459ebc. Merge sonrası CI #54 başarılı (test, Chromium, Firefox). v1.1-teslim.2 bu main commit’ini gösterir. Bu belge düzeltmeleri ayrı PR ile sunulur; mevcut etiketler değişmez. Yeni nihai etiket ancak düzeltme PR’sinin merge işleminden sonra oluşturulabilir.
+> Aşağıdaki önceki aşama ve inceleme kayıtları tarihseldir; eski bekleyen işlemler güncel yapılacaklar listesi değildir.
+
 # Aşama 4 — Karşılıklı kod incelemesi ve final teslim durumu
 
 **Tarihsel denetim: 11.12.2026. Güncel final durum: FINAL_AUDIT_REPORT.md (12.12.2026).** Sonuç: Teknik ürünün çalışan ve CI'dan geçmiş bir sürümü main'de var; ancak final akademik kabul henüz tamamlanmış sayılmaz. Kendi dalımızdaki iki doğrulanmış güvenlik/veri bütünlüğü açığı bu oturumda yerel olarak giderildi. İnsan incelemeleri artık gerçek GitHub kayıtlarıyla mevcut; bağımsız UAT, beş katılımcılı kullanılabilirlik ve belgelenmiş işveren onayları bekliyor.

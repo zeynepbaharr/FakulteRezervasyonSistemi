@@ -1,3 +1,6 @@
+> Güncel teslim notu: 12.12.2026 güncel durum: işverenlerin ortak nihai kararı Kabul. SRS v1.0, RR-01–RR-05 ve CR-03 onaylıdır. Bağımsız UAT 5 Pass / 0 Fail / 0 Blocked / 0 Not Run; yeniden değerlendirmede yeni bağımsız test yapılmadı. Gerçek Gmail teslimi, doğrulama ve öğrenci girişi teyit edildi; tekrar gönderim yapılmadı. PR #22 ve #23 main dalına birleştirildi. Main referansı cac06977943f95adf7e92ff0e5ab1191b9459ebc. Merge sonrası CI #54 başarılı (test, Chromium, Firefox). v1.1-teslim.2 bu main commit’ini gösterir. Bu belge düzeltmeleri ayrı PR ile sunulur; mevcut etiketler değişmez. Yeni nihai etiket ancak düzeltme PR’sinin merge işleminden sonra oluşturulabilir.
+> Aşağıdaki önceki aşama ve inceleme kayıtları tarihseldir; eski bekleyen işlemler güncel yapılacaklar listesi değildir.
+
 # PROJE ANALİZİ — Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi
 
 > **10.12.2026 güncel durum:** Aşağıdaki metin 08.12.2026 tarihli plan/analiz kaydıdır. Gerçek uygulama, test ve teslim durumu [iyileştirme değerlendirmesinde](08_Final_Assessment/IMPROVEMENT_ASSESSMENT.md) ve README içinde yer alır. Kaynakta 36 AC vardır; önceki 35 sayısı tarihli analiz hatasıdır. İşveren onayı ve bağımsız insan kabulü beklemektedir.

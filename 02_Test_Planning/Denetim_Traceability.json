@@ -2004,7 +2004,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
@@ -2051,7 +2051,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
@@ -2073,7 +2073,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_verification_expires_preproof_session_and_does_not_bypass_login_lock"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_csrf_and_get_do_not_consume_token; apps.accounts.test_verification.EmailVerificationTests.test_private_local_mail_sink_permissions; apps.accounts.test_verification.EmailVerificationTests.test_resend_cannot_target_another_person_from_anonymous_or_own_session; apps.accounts.test_verification.EmailVerificationTests.test_verification_expires_preproof_session_and_does_not_bypass_login_lock",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_csrf_and_get_do_not_consume_token",
@@ -2100,7 +2100,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
@@ -2119,7 +2119,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
@@ -2138,7 +2138,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_account_limit_survives_ip_rotation"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_account_limit_survives_ip_rotation",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_account_limit_survives_ip_rotation"
@@ -2159,7 +2159,7 @@
         "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_zeynep_database_preserves_unused_email_metadata"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_common_v11_database_without_data_loss; apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_dilara_database_without_data_loss; apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_zeynep_database_preserves_unused_email_metadata",
       "executed_matches": [
         "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_common_v11_database_without_data_loss",
@@ -2180,7 +2180,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
@@ -2199,7 +2199,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
@@ -2218,7 +2218,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
@@ -2260,7 +2260,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
@@ -2279,7 +2279,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
@@ -2298,7 +2298,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
@@ -2317,7 +2317,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_email_change_invalidates_link"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_email_change_invalidates_link",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_email_change_invalidates_link"
@@ -2336,7 +2336,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_inactive_and_locked_account_state_is_preserved"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_inactive_and_locked_account_state_is_preserved",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_inactive_and_locked_account_state_is_preserved"
@@ -2355,7 +2355,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_delivery_failure_does_not_verify_or_leak_exception"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_delivery_failure_does_not_verify_or_leak_exception",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_delivery_failure_does_not_verify_or_leak_exception"
@@ -2374,7 +2374,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
@@ -2416,7 +2416,7 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens",
       "executed_matches": [
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
@@ -2435,7 +2435,7 @@
         "apps.accounts.test_profile_concurrency.VerificationRaceTests.test_two_confirmations_consume_once"
       ],
       "status": "Pass",
-      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "note": "Kabul; 12.12.2026 ortak nihai beyanı. Kanıt: 06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
       "evidence": "apps.accounts.test_profile_concurrency.VerificationRaceTests.test_two_confirmations_consume_once",
       "executed_matches": [
         "apps.accounts.test_profile_concurrency.VerificationRaceTests.test_two_confirmations_consume_once"
@@ -2522,5 +2522,16 @@
       }
     ]
   },
-  "approval_evidence": "06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json"
+  "approval_evidence": "06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
+  "current_delivery": {
+    "decision": "Kabul",
+    "main": "cac06977943f95adf7e92ff0e5ab1191b9459ebc",
+    "tag": "v1.1-teslim.2",
+    "merged_prs": [
+      22,
+      23
+    ],
+    "ci_run": 54,
+    "new_independent_uat": false
+  }
 }

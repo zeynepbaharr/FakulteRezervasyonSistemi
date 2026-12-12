@@ -21,8 +21,8 @@
     "blocked": 0,
     "not_run": 0
   },
-  "main_at_audit": "1ec36f02475775aa686035b66323abeffed64936",
-  "main_ci": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48977094492",
+  "main_at_audit": "cac06977943f95adf7e92ff0e5ab1191b9459ebc",
+  "main_ci": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48996964499",
   "postgresql": {
     "pass": 197,
     "fail": 0,
@@ -165,11 +165,7 @@
       ]
     ]
   },
-  "uat_decision": {
-    "decision": "Koşullu Kabul",
-    "date": "12.12.2026",
-    "tested_commit": "881e8f362557131e1dd1f9be2fd8e1003f57c320"
-  },
+  "uat_decision": "Kabul",
   "targeted_developer_regressions": {
     "django": {
       "run": 26,
@@ -197,5 +193,17 @@
       "local-env.txt": "d32247eb3eaa635b6a22579a29d454548275d09cdd2b744d006090626486b894",
       "targeted-browser.txt": "93e77ff733e5ece7dfbc2d8460fee9552cb0508aaef8623973986f5cd7b4dd5f"
     }
+  },
+  "previous_main_at_audit": "1ec36f02475775aa686035b66323abeffed64936",
+  "current_delivery": {
+    "decision": "Kabul",
+    "main": "cac06977943f95adf7e92ff0e5ab1191b9459ebc",
+    "tag": "v1.1-teslim.2",
+    "merged_prs": [
+      22,
+      23
+    ],
+    "ci_run": 54,
+    "new_independent_uat": false
   }
 }

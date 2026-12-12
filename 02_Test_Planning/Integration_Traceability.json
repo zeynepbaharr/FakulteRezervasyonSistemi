@@ -2690,5 +2690,17 @@
         }
       ]
     }
+  },
+  "record_scope": "Historical phase snapshot; not current acceptance or task list",
+  "current_delivery": {
+    "decision": "Kabul",
+    "main": "cac06977943f95adf7e92ff0e5ab1191b9459ebc",
+    "tag": "v1.1-teslim.2",
+    "merged_prs": [
+      22,
+      23
+    ],
+    "ci_run": 54,
+    "new_independent_uat": false
   }
 }
