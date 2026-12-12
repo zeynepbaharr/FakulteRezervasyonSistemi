@@ -1,0 +1,26 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 260
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Rezervasyon durumları
+[*] --> active : reserve() başarılı
+state "Aktif\nactive" as active
+state "İptal edildi\ncancelled" as cancelled
+state "Yönetici tarafından iptal\nadmin_cancelled" as admin_cancelled
+state "Tamamlandı\ncompleted" as completed
+active --> cancelled : cancel() [sahibi ve başlangıca >=60 dk]\n/ slot kayıtlarını sil
+active --> admin_cancelled : set_room_open(False) [starts_at > now]\n/ slot kayıtlarını sil
+active --> completed : sync_completed() [ends_at <= now]
+legend bottom
+ Eşitleme servis çağrısında yapılır.
+ Odayı açmak iptal edilen kaydı geri getirmez.
+endlegend
+
+@enduml

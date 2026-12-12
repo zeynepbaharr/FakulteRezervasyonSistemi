@@ -1,0 +1,56 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 260
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Oda rezervasyonu oluşturma
+actor "Öğrenci" as U
+boundary "rooms.views.schedule" as V
+control "rooms.services" as S
+control "accounts.permissions" as P
+database "Django ORM / veritabanı" as DB
+U -> V : POST oda, tarih, saat, süre, tür, kişi
+activate V
+V -> V : BookingForm doğrulaması
+alt form geçersiz
+ V --> U : Alan hataları
+else form geçerli
+ V -> S : reserve(student_id, room_id,\nday, hour, duration, kind, people)
+ activate S
+ note right of S : @transaction.atomic
+ S -> P : lock_role(student_id, STUDENT)
+ P -> DB : User.select_for_update()\nrol / aktif / doğrulanmış kontrolü
+ DB --> P : User veya yetki reddi
+ P --> S : User
+ S -> DB : Room.select_for_update().get(room_id)
+ DB --> S : Room
+ S -> S : validate_day(), saat / kapasite / oda kontrolü
+ S -> DB : Gelecekteki aktif rezervasyon sayısı
+ DB --> S : active_count
+ alt yetki veya iş kuralı reddi
+  S --> V : PermissionDenied / ValidationError
+  V --> U : Uygun hata yanıtı
+ else kurallar geçerli
+  S -> DB : İç atomic: Reservation.create()
+  S -> DB : ReservationSlot.bulk_create()
+  alt UNIQUE ihlali
+   DB --> S : IntegrityError; iç transaction geri alınır
+   S --> V : ValidationError (saat dolu)
+   V --> U : Çakışma mesajı
+  else kayıt başarılı
+   DB --> S : Reservation / slot kayıtları
+   S --> V : Reservation; transaction tamamlanır
+   V --> U : Başarı mesajı ve yönlendirme
+  end
+ end
+ deactivate S
+end
+deactivate V
+
+@enduml

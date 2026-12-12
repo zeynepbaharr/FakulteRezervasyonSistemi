@@ -1,0 +1,54 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 260
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Akademisyen randevu talebi
+actor "Öğrenci" as U
+boundary "appointments.views.book" as V
+control "appointments.services" as S
+control "accounts.permissions" as P
+database "Django ORM / veritabanı" as DB
+U -> V : POST konu; block_id ve stamp
+activate V
+V -> V : Form ve zaman doğrulaması
+V -> S : request_appointment(student, block_id, start, topic)
+activate S
+note right of S : @transaction.atomic
+S -> P : lock_role(student.pk, STUDENT)
+P -> DB : Öğrenci kaydını kilitle ve denetle
+P --> S : student
+S -> S : topic.strip(); 10–200 karakter denetimi
+S -> DB : OfficeBlock üzerinden academic_id oku
+DB --> S : academic_id
+S -> P : lock_role(academic_id, ACADEMIC)
+P -> DB : Akademisyen kaydını kilitle ve denetle
+P --> S : academic
+S -> DB : OfficeBlock.get(removed=False)
+DB --> S : block
+S -> S : start > now; start in slots(block)
+S -> DB : sync_status(); aynı gün öğrenci talebi ve doluluk sorgusu
+alt kural ihlali
+ S --> V : ValidationError / PermissionDenied
+ V --> U : Hata yanıtı
+else uygun talep
+ S -> DB : İç atomic: Appointment.create(status=pending)
+ alt tekil aktif dilim ihlali
+  DB --> S : IntegrityError; iç işlem geri alınır
+  S --> V : ValidationError (dilim dolu)
+ else kayıt başarılı
+  DB --> S : Appointment
+  S --> V : Appointment; transaction tamamlanır
+  V --> U : Başarı mesajı ve yönlendirme
+ end
+end
+deactivate S
+deactivate V
+
+@enduml

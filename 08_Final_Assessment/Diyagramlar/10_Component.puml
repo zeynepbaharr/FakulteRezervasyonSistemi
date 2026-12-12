@@ -1,0 +1,48 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 65
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Bileşenler ve bağımlılıklar
+actor "Tarayıcı kullanıcısı" as B
+package "Django uygulaması" {
+component "config.urls" as URL
+component "Django şablonları\nCSS / JavaScript" as UI
+component "accounts\nviews / profile / permissions" as ACC
+component "accounts.verification" as VER
+component "rooms\nviews / forms / services" as ROOM
+component "appointments\nviews / forms / services" as APP
+component "Django Admin\naccounts.admin / rooms.admin" as ADMIN
+component "Django ORM / transaction" as ORM
+component "Django e-posta arka ucu" as MAIL
+}
+database "PostgreSQL\nYerelde SQLite seçeneği" as DB
+cloud "Gmail SMTP\nE-posta doğrulaması" as SMTP
+B --> URL : HTTP / oturum / CSRF
+URL --> ACC
+URL --> ROOM
+URL --> APP
+URL --> ADMIN
+ACC --> VER
+ACC --> UI
+ROOM --> UI
+APP --> UI
+ADMIN --> ROOM : oda servisleri
+ROOM --> ACC : lock_role()
+APP --> ACC : lock_role()
+ROOM --> ORM
+APP --> ORM
+ACC --> ORM
+VER --> ORM
+ADMIN --> ORM
+VER --> MAIL
+ORM --> DB
+MAIL --> SMTP : SMTP + TLS
+
+@enduml

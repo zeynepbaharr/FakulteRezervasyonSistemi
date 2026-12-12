@@ -1,0 +1,45 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 65
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title ER — Akademisyen randevuları
+entity "accounts_user" as User {
+ * id : BigAutoField <<PK>>
+}
+entity "appointments_officeblock" as OfficeBlock {
+ * id : BigAutoField <<PK>>
+ * academic_id : ForeignKey <<FK>>
+ * starts_at : DateTimeField
+ * ends_at : DateTimeField
+ * removed : BooleanField
+}
+entity "appointments_appointment" as Appointment {
+ * id : BigAutoField <<PK>>
+ * block_id : ForeignKey <<FK>>
+ * student_id : ForeignKey <<FK>>
+ * starts_at : DateTimeField
+ * topic : CharField
+ * status : CharField
+}
+
+User ||--o{ OfficeBlock : academic_id
+User ||--o{ Appointment : student_id
+OfficeBlock ||--o{ Appointment : block_id
+note bottom of Appointment
+  pending / approved durumlarında
+  UNIQUE(block_id, starts_at)
+  topic: 10–200 karakter
+end note
+note left of User
+  Hesap alanlarının tamamı
+  ER hesaplar diyagramındadır.
+end note
+
+@enduml

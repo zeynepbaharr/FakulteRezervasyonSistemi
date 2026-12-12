@@ -1,0 +1,51 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 65
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title ER — Oda rezervasyonları
+entity "accounts_user" as User {
+ * id : BigAutoField <<PK>>
+}
+entity "rooms_faculty" as Faculty {
+ * id : BigAutoField <<PK>>
+}
+entity "rooms_room" as Room {
+ * id : BigAutoField <<PK>>
+ * faculty_id : ForeignKey <<FK>>
+ * name : CharField
+ * capacity : PositiveSmallIntegerField
+ * is_open : BooleanField
+ * archived : BooleanField
+}
+entity "rooms_reservation" as Reservation {
+ * id : BigAutoField <<PK>>
+ * student_id : ForeignKey <<FK>>
+ * room_id : ForeignKey <<FK>>
+ * starts_at : DateTimeField
+ * ends_at : DateTimeField
+ * people : PositiveSmallIntegerField
+ * status : CharField
+}
+entity "rooms_reservationslot" as ReservationSlot {
+ * id : BigAutoField <<PK>>
+ * reservation_id : ForeignKey <<FK>>
+ * room_id : ForeignKey <<FK>>
+ * starts_at : DateTimeField
+}
+Faculty ||--o{ Room : faculty_id
+User ||--o{ Reservation : student_id
+Room ||--o{ Reservation : room_id
+Reservation ||--o{ ReservationSlot : reservation_id
+Room ||--o{ ReservationSlot : room_id
+note bottom of ReservationSlot
+ UNIQUE(room_id, starts_at)
+end note
+
+@enduml

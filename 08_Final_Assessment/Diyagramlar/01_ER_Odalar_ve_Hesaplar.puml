@@ -1,0 +1,51 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 65
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title ER — Kullanıcı hesapları ve fakülte
+entity "accounts_user" as User {
+ * id : BigAutoField <<PK>>
+ * password : CharField
+   last_login : DateTimeField
+ * is_superuser : BooleanField
+ * username : CharField
+ * first_name : CharField
+ * last_name : CharField
+ * is_staff : BooleanField
+ * is_active : BooleanField
+ * date_joined : DateTimeField
+ * email : CharField
+ * email_verified : BooleanField
+ * verification_digest : CharField
+   verification_sent_at : DateTimeField
+   verified_at : DateTimeField
+   faculty_id : ForeignKey <<FK>>
+ * role : CharField
+ * failed_attempts : PositiveSmallIntegerField
+   locked_until : DateTimeField
+}
+entity "rooms_faculty" as Faculty {
+ * id : BigAutoField <<PK>>
+ * name : CharField
+}
+entity "accounts_verificationlimit" as VerificationLimit {
+ * id : BigAutoField <<PK>>
+ * key : CharField
+ * window_start : DateTimeField
+ * count : PositiveIntegerField
+}
+
+Faculty |o--o{ User : faculty_id (isteğe bağlı)
+note bottom of VerificationLimit
+  User ile FK ilişkisi yoktur.
+  key alanı benzersizdir.
+end note
+
+@enduml

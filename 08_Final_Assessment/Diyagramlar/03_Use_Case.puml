@@ -1,0 +1,44 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 65
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+left to right direction
+title Kullanım durumları
+actor "Öğrenci" as S
+actor "Akademisyen" as A
+actor "Yönetici" as M
+rectangle "Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi" {
+usecase "Giriş\nUC-01 / FR-02" as L
+usecase "Oda rezervasyonu\nUC-02 / FR-04–FR-07" as R
+usecase "Rezervasyon iptali\nUC-03 / FR-08" as C
+usecase "Randevu talebi ve iptali\nUC-04 / FR-11, FR-13" as Q
+usecase "E-posta doğrulama\nUC-06 / FR-18" as V
+usecase "Ofis saatlerini yönet\nFR-10" as H
+usecase "Talebi onayla / reddet\nFR-12" as D
+usecase "Oda / fakülte yönetimi\nFR-14" as O
+usecase "Oda kapat ve yeniden aç\nUC-05 / FR-15" as X
+usecase "Rezervasyonları incele ve filtrele\nFR-17" as F
+usecase "Hesap / akademisyen yönetimi\nFR-16" as U
+}
+S--L
+A--L
+M--L
+S--R
+S--C
+S--Q
+S--V
+A--H
+A--D
+M--O
+M--X
+M--U
+M--F
+
+@enduml

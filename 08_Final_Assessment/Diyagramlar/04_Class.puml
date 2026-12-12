@@ -1,0 +1,81 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 65
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Temel model sınıfları
+class "django.db.models.Model" as Model <<framework>>
+abstract class "django.contrib.auth.models.AbstractUser" as AbstractUser <<framework>>
+class "accounts.User" as User {
+ email : EmailField
+ role : CharField
+ faculty : ForeignKey
+ email_verified : BooleanField
+ verification_digest : CharField
+ failed_attempts : PositiveSmallIntegerField
+ locked_until : DateTimeField
+ +__str__()
+ +save(*args, **kwargs)
+ +can_manage : property
+ #_get_session_auth_hash(secret=None)
+}
+class "rooms.Faculty" as Faculty {
+ name : CharField
+ +__str__()
+}
+class "rooms.Room" as Room {
+ name : CharField
+ capacity : PositiveSmallIntegerField
+ is_open : BooleanField
+ archived : BooleanField
+ +__str__()
+}
+class "rooms.Reservation" as Reservation {
+ starts_at : DateTimeField
+ ends_at : DateTimeField
+ people : PositiveSmallIntegerField
+ status : CharField
+}
+class "rooms.ReservationSlot" as Slot {
+ starts_at : DateTimeField
+}
+class "appointments.OfficeBlock" as Block {
+ starts_at : DateTimeField
+ ends_at : DateTimeField
+ removed : BooleanField
+}
+class "appointments.Appointment" as Appointment {
+ starts_at : DateTimeField
+ topic : CharField
+ status : CharField
+}
+class "accounts.VerificationLimit" as Limit {
+ key : CharField
+ window_start : DateTimeField
+ count : PositiveIntegerField
+}
+Model <|-- AbstractUser
+AbstractUser <|-- User
+Faculty "0..1" -- "0..*" User
+Faculty "1" -- "0..*" Room
+User "1" -- "0..*" Reservation : student
+Room "1" -- "0..*" Reservation
+Reservation "1" -- "0..*" Slot
+Room "1" -- "0..*" Slot
+User "1" -- "0..*" Block : academic
+User "1" -- "0..*" Appointment : student
+Block "1" -- "0..*" Appointment
+note bottom
+  Şemada seçilmiş nitelikler ve yalnız gerçek özel metotlar gösterilir.
+  save(), delete() vb. ORM metotları Model'den miras alınır.
+  reserve() ve request_appointment() model metodu değildir;
+  ilgili services.py modüllerindeki fonksiyonlardır.
+end note
+
+@enduml

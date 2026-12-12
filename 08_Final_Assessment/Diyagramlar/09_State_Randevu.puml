@@ -1,0 +1,31 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 260
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Randevu durumları
+[*] --> pending : request_appointment() başarılı
+state "Talep edildi\npending" as pending
+state "Onaylandı\napproved" as approved
+state "Reddedildi\nrejected" as rejected
+state "İptal edildi\ncancelled" as cancelled
+state "Süresi doldu\nexpired" as expired
+state "Tamamlandı\ncompleted" as completed
+pending --> approved : decide(approve) [yetkili; start > now]
+pending --> rejected : decide(reject) [yetkili; start > now]
+pending --> expired : sync_status() [starts_at <= now]
+approved --> completed : sync_status() [starts_at +20 dk <= now]
+pending --> cancelled : cancel() [öğrenci; >=60 dk]\nveya remove_block() [blok başlamamış]
+approved --> cancelled : cancel() [öğrenci; >=60 dk]\nveya remove_block() [blok başlamamış]
+legend bottom
+ Eşitleme servis çağrısında yapılır.
+ Reddedilen / iptal edilen kayıt canlı dilimi işgal etmez.
+endlegend
+
+@enduml

@@ -1,3 +1,5 @@
+[Final proje raporu (PDF)](Final_Proje_Raporu.pdf) · [ER ve UML diyagramları](08_Final_Assessment/Diyagramlar)
+
 # Nihai kabul ve teslim
 
 Nihai teslim adayı — 12.12.2026
