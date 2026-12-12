@@ -1,0 +1,6 @@
+test_invalid_lines_do_not_change_environment_or_echo_secrets (test_local_env.LocalEnvTests.test_invalid_lines_do_not_change_environment_or_echo_secrets) ... ok
+test_local_database_overrides_external_postgres_without_expansion (test_local_env.LocalEnvTests.test_local_database_overrides_external_postgres_without_expansion) ... ok
+test_missing_file_is_rejected (test_local_env.LocalEnvTests.test_missing_file_is_rejected) ... ok
+test_shared_file_is_rejected (test_local_env.LocalEnvTests.test_shared_file_is_rejected) ... skipped 'POSIX file mode control'
+Ran 4 tests in 0.025s
+OK (skipped=1)

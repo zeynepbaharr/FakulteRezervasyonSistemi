@@ -1,0 +1,262 @@
+{
+  "source_file": "UAT_Final_Delivery.zip",
+  "zip_sha256": "4440dab90134c44e745a653d2a62dd7001de80dd3b1d49ead9523ff4e441e8c6",
+  "verified": {
+    "manifest": 252,
+    "manual_images": 16,
+    "automated_images": 173,
+    "pdf_pages": 20,
+    "docx_figures": 16,
+    "spreadsheet_csv_pairs": 2,
+    "sqlite_records": 5
+  },
+  "tested_commit": "881e8f362557131e1dd1f9be2fd8e1003f57c320",
+  "original_manifest_commit": "99fcd35135fca4b2cf7d5556f227618b34bd02b9",
+  "developer_candidate_at_review": "17ccdf2f9e5bd964068fd761de1db0c78056d29b",
+  "application_trees": {
+    "tested": "00549448bb0f72c89696b6ca0f052e50084b43ed",
+    "original": "00549448bb0f72c89696b6ca0f052e50084b43ed",
+    "current": "48d6b70de2189302948b318a79f87be2609d11b1"
+  },
+  "application_diff_tested_original": [],
+  "application_diff_tested_current": [
+    "03_Application/.env.example",
+    "03_Application/run_local.py",
+    "03_Application/src/apps/accounts/test_smtp_transport.py",
+    "03_Application/src/apps/accounts/verification.py",
+    "03_Application/src/config/settings.py",
+    "03_Application/src/templates/email/verify.html",
+    "03_Application/src/templates/email/verify.txt",
+    "03_Application/tests/verification/statement_coverage.py",
+    "03_Application/tests/verification/test_local_env.py"
+  ],
+  "decision": "Koşullu Kabul",
+  "decision_date": "12.12.2026",
+  "decision_source": "Tarihli değerlendirici beyanı, özgün PDF s. 19; imzalı belge sunulmadı.",
+  "cr03": {
+    "statement": "İşveren onay beyanı",
+    "date": "12.12.2026",
+    "page": 18,
+    "signed_document": false
+  },
+  "signed_integrated_srs_v1_0": false,
+  "requirements_review_closure_received": false,
+  "count": {
+    "pass": 5,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0
+  },
+  "cases": [
+    {
+      "id": "UAT-01",
+      "criterion": "AC-04.1",
+      "requirements": [
+        "FR-07"
+      ],
+      "date": "12.12.2026",
+      "time_tr": "15.45–15.47",
+      "status": "Pass",
+      "expected": "14.00–16.00 için iki saatlik bireysel rezervasyon, numara, Aktif ve iki Dolu dilim.",
+      "observed": "14.00–16.00 rezervasyonu Aktif, numarası görünür, 14.00 ve 15.00 dilimleri Dolu.",
+      "limitation": "Manuel tarayıcı boyutu teyit edilmedi.",
+      "proof": "M-01–M-04 ve salt okunur SQLite JSON."
+    },
+    {
+      "id": "UAT-02",
+      "criterion": "AC-05.1",
+      "requirements": [
+        "FR-08",
+        "FR-09"
+      ],
+      "date": "12.12.2026",
+      "time_tr": "Yaklaşık 15.51",
+      "status": "Pass",
+      "expected": "Tam 60 dakika kala iptal, İptal Edildi ve iki dilim Müsait.",
+      "observed": "Sabit saat 15.00 iken 16.00 başlangıçlı kayıt iptal edildi, iki dilim Müsait.",
+      "limitation": "İptal isteğinin ayrı zaman damgası mevcut değil. Sabit saat ve oturum bitiş kaydı destekliyor.",
+      "proof": "M-05–M-07 ve SQLite TXT."
+    },
+    {
+      "id": "UAT-03",
+      "criterion": "AC-07.1",
+      "requirements": [
+        "FR-11"
+      ],
+      "date": "12.12.2026",
+      "time_tr": "15.56–15.58",
+      "status": "Pass",
+      "expected": "Yarın 14.20 diliminde tam 10 karakterlik konuda talep, Talep Edildi ve Dolu.",
+      "observed": "14.20 için 10 karakterlik talep oluştu, istenen durum ve doluluk doğrulandı.",
+      "limitation": "Talep öncesi form görüntüsü yok.",
+      "proof": "M-08–M-09 ve SQLite TXT."
+    },
+    {
+      "id": "UAT-04",
+      "criterion": "AC-08.1",
+      "requirements": [
+        "FR-12"
+      ],
+      "date": "12.12.2026",
+      "time_tr": "16.01–16.02",
+      "status": "Pass",
+      "expected": "Akademisyenin onayı sonrası öğrencinin listesinde Onaylandı.",
+      "observed": "Onay durumu akademisyen geçmişinde ve öğrenci listesinde görüldü.",
+      "limitation": "Tarihli değerlendirici beyanı ve sonradan eklenen ekranlar kullanıldı.",
+      "proof": "M-10–M-12 ve salt okunur SQLite JSON."
+    },
+    {
+      "id": "UAT-05",
+      "criterion": "AC-09.3",
+      "requirements": [
+        "FR-15"
+      ],
+      "date": "12.12.2026",
+      "time_tr": "16.05–16.10",
+      "status": "Pass",
+      "expected": "Oda Kapalı ve iki aktif kayıt Yönetici Tarafından İptal.",
+      "observed": "Oda kapatıldı ve iki kayıt yönetici tarafından iptal edildi. Doluluk kalmadı.",
+      "limitation": "Eylemi bulmak için ChatGPT desteği alındı. Önizlemedeki sayı doğrulanmadı ve oda yeniden açılmadı.",
+      "proof": "M-13–M-16 ve salt okunur SQLite JSON."
+    }
+  ],
+  "manual_image_hashes": [
+    {
+      "id": "M-01",
+      "scenario": "UAT-01",
+      "sha256": "36dc161b1e6c9371334e28f4260ac5570fc4d401de10ef05ba770907fa6b1e54"
+    },
+    {
+      "id": "M-02",
+      "scenario": "UAT-01",
+      "sha256": "99854da7156e2f61ae275cba65b52215f24c448c14f8649735c4f26873ae7d5f"
+    },
+    {
+      "id": "M-03",
+      "scenario": "UAT-01",
+      "sha256": "23105baf517eb13bb78d49a004f6b940f13d6b571ba2d5d9beb7571c41eba4a7"
+    },
+    {
+      "id": "M-04",
+      "scenario": "UAT-01",
+      "sha256": "a7d347994ae3f70f9094d0a9522b7c363d8bd37d81c946ff7646846144b23621"
+    },
+    {
+      "id": "M-05",
+      "scenario": "UAT-02",
+      "sha256": "94bcacc4efb329941aded04595c3aabc544a913de7c1e8964ea4842eae0cde95"
+    },
+    {
+      "id": "M-06",
+      "scenario": "UAT-02",
+      "sha256": "f3be7e219ffc6ee5239e2b589e56a32e9f117f89d674bfa6ae60db83619c9745"
+    },
+    {
+      "id": "M-07",
+      "scenario": "UAT-02",
+      "sha256": "7bff473960ede7734c3dbba9fb4380a8a8f0bbd15c2c7b8caa971c01f6d769b0"
+    },
+    {
+      "id": "M-08",
+      "scenario": "UAT-03",
+      "sha256": "3105c2c0674cb9a2bd236d46fe80886802e57c3a9cbad0c91d2a098998f63883"
+    },
+    {
+      "id": "M-09",
+      "scenario": "UAT-03",
+      "sha256": "33fa522615acae779390501918057c0011e71c4744b9048bbf2c40b14754e856"
+    },
+    {
+      "id": "M-10",
+      "scenario": "UAT-04",
+      "sha256": "cb73c59e4bfd916881bedcf3c748c20b75860455cf25821f77a013040e45dc01"
+    },
+    {
+      "id": "M-11",
+      "scenario": "UAT-04",
+      "sha256": "1b50ced67b1f5132e01ac32ad561e3881e54f252c9062349f8795bffe11d35e4"
+    },
+    {
+      "id": "M-12",
+      "scenario": "UAT-04",
+      "sha256": "560e35a04b912aca91599c9789a18a0f7c072094dd99769874abeb5e92af2f77"
+    },
+    {
+      "id": "M-13",
+      "scenario": "UAT-05",
+      "sha256": "2adf7175590dce5cf44b515d256bc89d543856d91b49fe8b4d163fdf52072c7f"
+    },
+    {
+      "id": "M-14",
+      "scenario": "UAT-05",
+      "sha256": "4cde2d20ead7c15032ee46809b9e23adce9c2ef918d2937026c0d8cc04f75e27"
+    },
+    {
+      "id": "M-15",
+      "scenario": "UAT-05",
+      "sha256": "f29dac8190c8b36b9879fd06f898ae29263b24f7da2ea3536b00af5d630d67da"
+    },
+    {
+      "id": "M-16",
+      "scenario": "UAT-05",
+      "sha256": "efc069da18f77046a39ea80091ba1047bbf97997ba823a7942c358cf4461a7c3"
+    }
+  ],
+  "source_file_hashes": {
+    "UAT_Report.pdf": "4b923fe3683bea54f4fea2941bfb86d09188cab2c2558bb8cca81a142e56afb0",
+    "UAT_Report.docx": "98909460b91828530affba4a2311c3f2650d3a99e04925f3e4d581290886485d",
+    "UAT_Execution_Record.xlsx": "76e1cb591aa155e56c9e7a8d7755b1b0ed672b7cd3c7f73b0c7766c47bf42487",
+    "UAT_Execution_Record.csv": "bd5bc744ec94d907c27fab7d3b14d1e8b1577b9390c84cddd8321c5258daab81",
+    "Traceability_Matrix.xlsx": "2802765e96548c5f15ac2d5d5dcc58abb2d0be54381e1b5fef257b49eb14a2b4",
+    "Traceability_Matrix.csv": "84c5a5838645e04ced94cfe77490ffc5b99d00b03239f0bdec415afbed41df23",
+    "Evidence/Delivery_SHA256.csv": "726f893d2aabb1ade084bd563aa8078afcbf61d84e53f08d60e0e8be4d4c81cb",
+    "Evidence/04_Manuel_Kanit/UAT-01_SQLite_Dogrulama.json": "765cb5a29300d03eee75c5c2c1c8cb12f08f4294253d39975d4c424f36d727e6",
+    "Evidence/04_Manuel_Kanit/UAT-02_SQLite_Dogrulama.txt": "4a6a9ad13b2f8fbb833bb1afbe491554fb49c56a4290f7bf3d6ded434cdaacc9",
+    "Evidence/04_Manuel_Kanit/UAT-03_SQLite_Dogrulama.txt": "2981c808684fc2ef39f2b109856a8b5620f140b66cdf11d847b6f8fb16f82bdc",
+    "Evidence/04_Manuel_Kanit/UAT-04_SQLite_Dogrulama.json": "2e665170463c2ea803d88e7786d49f806c0c69e98f8a80f8fb993d3b7de5f69c",
+    "Evidence/04_Manuel_Kanit/UAT-05_SQLite_Dogrulama.json": "a836eaea00af566c3009d4ac30c7381274f5274417c9d60faf9c77831e629b9e"
+  },
+  "supporting_automation": {
+    "django_sqlite": {
+      "pass": 181,
+      "skip": 16,
+      "fail": 0
+    },
+    "http": {
+      "pass": 5,
+      "fail": 0
+    },
+    "chromium": {
+      "pass": 20,
+      "fail": 0
+    }
+  },
+  "developer_regression": {
+    "django": {
+      "run": 26,
+      "pass": 26,
+      "skip": 0,
+      "fail": 0
+    },
+    "local_configuration": {
+      "run": 4,
+      "pass": 3,
+      "skip": 1,
+      "fail": 0,
+      "skip_reason": "Windows koşusunda POSIX dosya kipi testi atlandı."
+    },
+    "chromium_edge": {
+      "run": 1,
+      "pass": 1,
+      "skip": 0,
+      "fail": 0
+    },
+    "kind": "Geliştirici regresyonu; bağımsız yeniden test değildir.",
+    "application_tree": "48d6b70de2189302948b318a79f87be2609d11b1",
+    "private_log_sha256": {
+      "targeted-django.txt": "f64944ac397f85f6cee9dafaa63418d8f67421e9f1a80e2f80c4e308de96f6d9",
+      "local-env.txt": "d32247eb3eaa635b6a22579a29d454548275d09cdd2b744d006090626486b894",
+      "targeted-browser.txt": "93e77ff733e5ece7dfbc2d8460fee9552cb0508aaef8623973986f5cd7b4dd5f"
+    }
+  }
+}

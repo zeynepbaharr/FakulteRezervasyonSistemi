@@ -95,3 +95,7 @@ Codex/ChatGPT desteğiyle SMTP SSL/STARTTLS yapılandırma güvenliği ve 3 mock
 ## Gerçek SMTP kullanıcı teyidi
 
 Kullanıcı gerçek Gmail teslimini, link doğrulamasını ve öğrenci girişini bildirdi. Kaynakları ayrılarak anonim CR03-SMTP-REAL-01 kanıtına işlendi. Posta kutusu otomasyonla okunmadı; bağımsız UAT/onay veya NFR-04 sonucu üretilmedi. Gizli bilgiler, gerçek adresler ve tokenler kaydedilmedi. Kod değiştirilmedi; tahmin yalnız SMTP kanıtı için 80’den 81’e çıktı.
+
+- **12.12.2026, OpenAI Codex.** Son denetimde geçmiş ve güncel belgeleri karşılaştırdı, sayıları arşivlenen kayıtlarla kontrol etti, mevcut gerçek hata kayıtlarını Issue bağlantılarıyla eşledi ve belgeleri yeniden düzenledi. Zeynep'in kişisel PR notu kullanıcı tarafından yayımlandı. Testler hakkındaki beyanı kendi yorumundadır. Bağımsız UAT ve işveren onayları için yeni veri üretilmedi.
+
+- **12.12.2026, OpenAI Codex.** Gelen UAT arşivini doğruladı, öğrenci numaralarını dışarıda bırakan kayıtlar üretti ve mevcut geliştirici testlerini seçerek regresyon çalıştırdı. Beş bağımsız Pass ve Koşullu Kabul kararı değerlendiriciye aittir. ChatGPT desteği alınan UAT-05, bağımsız ilk kullanım ölçümü sayılmadı.

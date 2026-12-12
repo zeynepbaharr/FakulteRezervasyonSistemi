@@ -1,6 +1,6 @@
 # Gereksinim ve değişiklik onayı — doldurulacak kayıt
 
-Durum: Gerçek işveren kararı henüz belgeye işlenmedi. Bu form onay yerine geçmez.
+Durum: Özgün UAT raporunun 18. sayfasında 12.12.2026 tarihli CR-03 işveren onay beyanı mevcut. İmzalı belge, onaylı bütünleşik SRS v1.0 ve Requirements Review kapanış kaydı sunulmadı. Bu form kalan kayıtların eklenmesi içindir.
 
 İşveren ekibi: Eray ve Tuna. Görüşme tarihi: ____. İncelenen sürüm/SHA: ____. Belge: SRS v0.1 + CR-03 ve kayıt tamamlama güvenliği eki. Karar: Kabul / Değişiklik gerekli / Ret: ____. İlgili mesaj/belge bağlantısı: ____. Her iki işverenin adı/onayı: ____.
 

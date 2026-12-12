@@ -1,0 +1,2291 @@
+{
+  "metrics": {
+    "rtm_identifiers": {
+      "mapped": 112,
+      "technical": 110,
+      "human": 2,
+      "with_execution": 112
+    },
+    "requirements_coverage": {
+      "original": {
+        "pass": 23,
+        "total": 23
+      },
+      "with_cr03": {
+        "pass": 26,
+        "total": 26
+      }
+    },
+    "independent_uat": {
+      "pass": 5,
+      "fail": 0,
+      "blocked": 0,
+      "not_run": 0
+    }
+  },
+  "requirements": [
+    {
+      "id": "AC-01.1",
+      "description": "Hesap Öğrenci rolüyle açılır",
+      "related": [
+        "US-01"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-01.2",
+      "description": "Kayıt yapılmaz, e-posta uyarısı gösterilir",
+      "related": [
+        "US-01"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-01.3",
+      "description": "Kayıt yapılmaz, şifre kuralı gösterilir",
+      "related": [
+        "US-01"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-02.1",
+      "description": "Akademisyen paneli açılır",
+      "related": [
+        "US-02"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-02.2",
+      "description": "Hesap 15 dakika kilitlenir, bu sürede doğru şifre de kabul edilmez",
+      "related": [
+        "US-02"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-02.3",
+      "description": "Sayfa açılmaz, yetki uyarısı gösterilir",
+      "related": [
+        "US-02"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-02.4",
+      "description": "Giriş yapılmaz",
+      "related": [
+        "US-02"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-03.1",
+      "description": "3 oda ad ve kapasiteleriyle listelenir",
+      "related": [
+        "US-03"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-03.2",
+      "description": "10:00 ve 11:00 Dolu, diğer dilimler Müsait görünür",
+      "related": [
+        "US-03"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-03.3",
+      "description": "14:00 ve öncesi seçilemez",
+      "related": [
+        "US-03"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-04.1",
+      "description": "Rezervasyon Aktif olarak oluşur, numarası gösterilir, iki dilim Dolu olur",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-04.2",
+      "description": "Rezervasyon yapılmaz, dilimin dolu olduğu söylenir",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-04.3",
+      "description": "Rezervasyon yapılmaz, süre uyarısı gösterilir",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-04.4",
+      "description": "Rezervasyon yapılmaz, sınır uyarısı gösterilir",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-04.5",
+      "description": "Rezervasyon yapılmaz, kapasite uyarısı gösterilir",
+      "related": [
+        "US-04"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-05.1",
+      "description": "Durum İptal Edildi olur, dilimler Müsait görünür",
+      "related": [
+        "US-05"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-05.2",
+      "description": "İptal yapılmaz, süre uyarısı gösterilir",
+      "related": [
+        "US-05"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-05.3",
+      "description": "İptal yapılmaz, yetki uyarısı gösterilir",
+      "related": [
+        "US-05"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-06.1",
+      "description": "14:00, 14:20 ve 14:40 randevu dilimleri oluşur",
+      "related": [
+        "US-06"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-06.2",
+      "description": "Blok kaydedilmez, çakışma uyarısı gösterilir",
+      "related": [
+        "US-06"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-06.3",
+      "description": "Blok kaydedilmez",
+      "related": [
+        "US-06"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-07.1",
+      "description": "Randevu Talep Edildi olarak oluşur, dilim Dolu görünür",
+      "related": [
+        "US-07"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-07.2",
+      "description": "Talep oluşmaz, uyarı gösterilir",
+      "related": [
+        "US-07"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-07.3",
+      "description": "Talep oluşmaz, konu uyarısı gösterilir",
+      "related": [
+        "US-07"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-07.4",
+      "description": "Durum İptal Edildi olur, dilim Müsait görünür",
+      "related": [
+        "US-07"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-08.1",
+      "description": "Durum Onaylandı olur ve öğrencinin listesinde görünür",
+      "related": [
+        "US-08"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-08.2",
+      "description": "Durum Reddedildi olur, dilim Müsait görünür",
+      "related": [
+        "US-08"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-08.3",
+      "description": "İşlem yapılmaz, yetki uyarısı gösterilir",
+      "related": [
+        "US-08"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-09.1",
+      "description": "Oda kaydedilir ve öğrenci listesinde görünür",
+      "related": [
+        "US-09"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-09.2",
+      "description": "Oda kaydedilmez, kapasite uyarısı gösterilir",
+      "related": [
+        "US-09"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-09.3",
+      "description": "Oda Kapalı olur, 2 rezervasyon Yönetici Tarafından İptal durumuna geçer",
+      "related": [
+        "US-09"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-09.4",
+      "description": "Rezervasyon yapılmaz",
+      "related": [
+        "US-09"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-10.1",
+      "description": "Akademisyen, öğrencinin akademisyen listesinde görünür",
+      "related": [
+        "US-10"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-10.2",
+      "description": "Hesap oluşturulmaz",
+      "related": [
+        "US-10"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-10.3",
+      "description": "Öğrenci giriş yapamaz",
+      "related": [
+        "US-10"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-10.4",
+      "description": "Yalnızca filtreye uyan rezervasyonlar listelenir",
+      "related": [
+        "US-10"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BG-01",
+      "description": "Aynı oda ve dilimde çift kayıt yok",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_room_closure_and_reservation_are_serialized",
+        "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_concurrency.TransactionRaceTests.test_room_closure_and_reservation_are_serialized; apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot",
+      "executed_matches": [
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_room_closure_and_reservation_are_serialized",
+        "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BG-02",
+      "description": "5 ilk kullanıcıdan 4'ünün yardımsız rezervasyonu en fazla 3 dakikada tamamlaması",
+      "related": [],
+      "tests": [],
+      "status": "Not Run",
+      "note": "İlk kullanım, 5/5 yardımsız ve en fazla 180 saniye; görev hata sayısı ölçülmedi.",
+      "evidence": "06_Validation/DEGERLENDIRME_KAYDI.md",
+      "executed_matches": [],
+      "final_status": "Pass",
+      "method": "Ekip tarafından bildirilen insan ölçümü"
+    },
+    {
+      "id": "BG-03",
+      "description": "BR-01–BR-08 sınır ve ret kontrolleri",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock; apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries; apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks",
+      "executed_matches": [
+        "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BG-04",
+      "description": "NFR-01 yanıt süresi",
+      "related": [],
+      "tests": [],
+      "status": "Pass",
+      "note": "",
+      "evidence": "Evidence/Final/Performance/summary.json",
+      "executed_matches": [],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-01",
+      "description": "Bir odanın bir zaman dilimi aynı anda yalnızca bir Aktif rezervasyona ait olabilir. Aynı dilime aynı anda iki istek gelse bile yalnızca biri kabul edilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_database_prevents_double_room_and_appointment_slots",
+        "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_database_prevents_double_room_and_appointment_slots; apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot",
+      "executed_matches": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_database_prevents_double_room_and_appointment_slots",
+        "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-02",
+      "description": "Rezervasyon ardışık en az 1, en fazla 3 dilimden oluşur ve 22:00'den sonra bitemez.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries",
+      "executed_matches": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-03",
+      "description": "Rezervasyon bugün ile 7 gün sonrası arasında yapılabilir. Başlamış bir dilim seçilemez.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_exact_hour_has_started_and_invalid_scalar_types_rejected",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_today_seventh_and_eighth_day_inclusive"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_exact_hour_has_started_and_invalid_scalar_types_rejected; apps.appointments.test_boundaries.BoundaryAndStateTests.test_today_seventh_and_eighth_day_inclusive",
+      "executed_matches": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_exact_hour_has_started_and_invalid_scalar_types_rejected",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_today_seventh_and_eighth_day_inclusive"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-04",
+      "description": "Ekip rezervasyonunda kişi sayısı en az 2, en fazla odanın kapasitesi kadardır.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_team_one_two_six_seven_and_capacity_one"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_team_one_two_six_seven_and_capacity_one",
+      "executed_matches": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_team_one_two_six_seven_and_capacity_one"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-05",
+      "description": "Öğrenci rezervasyonu ya da randevuyu başlangıçtan en az 60 dakika önce iptal edebilir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_appointment_cancel_fifty_nine_sixty_sixty_one_pending_and_approved",
+        "apps.rooms.test_booking_rules.BookingRuleTests.test_cancel_at_exactly_sixty_minutes"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_appointment_cancel_fifty_nine_sixty_sixty_one_pending_and_approved; apps.rooms.test_booking_rules.BookingRuleTests.test_cancel_at_exactly_sixty_minutes",
+      "executed_matches": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_appointment_cancel_fifty_nine_sixty_sixty_one_pending_and_approved",
+        "apps.rooms.test_booking_rules.BookingRuleTests.test_cancel_at_exactly_sixty_minutes"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-06",
+      "description": "Bir öğrencinin aynı anda en fazla 2 Aktif rezervasyonu olabilir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_three_concurrent_room_requests_respect_two_active_limit",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_started_reservation_does_not_count_toward_future_quota",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_running_reservation_keeps_its_future_hour_occupied",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_quota_boundary_one_microsecond_before_at_and_after_start",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_end_boundary_completes_without_releasing_future_occupied_hours_early"
+      ],
+      "status": "Pass",
+      "note": "Tablo 5 gelecek kotası korunur; başlamış kayıt fiziksel doluluğu korur.",
+      "evidence": "apps.appointments.test_concurrency.TransactionRaceTests.test_three_concurrent_room_requests_respect_two_active_limit; apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_started_reservation_does_not_count_toward_future_quota; apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_running_reservation_keeps_its_future_hour_occupied; apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_quota_boundary_one_microsecond_before_at_and_after_start; apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_end_boundary_completes_without_releasing_future_occupied_hours_early",
+      "executed_matches": [
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_three_concurrent_room_requests_respect_two_active_limit",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_started_reservation_does_not_count_toward_future_quota",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_running_reservation_keeps_its_future_hour_occupied",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_quota_boundary_one_microsecond_before_at_and_after_start",
+        "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_end_boundary_completes_without_releasing_future_occupied_hours_early"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-07",
+      "description": "Bir öğrencinin aynı akademisyenden aynı gün için en fazla 1 bekleyen ya da onaylı randevusu olabilir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_rejection_releases_daily_quota_and_slot",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_boundaries.BoundaryAndStateTests.test_rejection_releases_daily_quota_and_slot; apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks",
+      "executed_matches": [
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_rejection_releases_daily_quota_and_slot",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-08",
+      "description": "Art arda 5 hatalı giriş denemesinde hesap 15 dakika kilitlenir. Başarılı giriş sayacı sıfırlar.",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_concurrent_fifth_login_failure_sets_one_fixed_lock"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock; apps.appointments.test_concurrency.TransactionRaceTests.test_concurrent_fifth_login_failure_sets_one_fixed_lock",
+      "executed_matches": [
+        "apps.accounts.test_security.AccountSecurityTests.test_four_five_six_failures_and_exact_unlock",
+        "apps.appointments.test_concurrency.TransactionRaceTests.test_concurrent_fifth_login_failure_sets_one_fixed_lock"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "E-01",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_01_student_registers",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.browser_tests.CampusBrowserTests.test_system_01_student_registers; apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout",
+      "executed_matches": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_01_student_registers",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "E-02",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_03_room_calendar",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.browser_tests.CampusBrowserTests.test_system_03_room_calendar; apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+      "executed_matches": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_03_room_calendar",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "E-03",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_04_room_reservation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_11_team_capacity_and_live_summary",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.browser_tests.CampusBrowserTests.test_system_04_room_reservation; apps.appointments.browser_tests.CampusBrowserTests.test_system_11_team_capacity_and_live_summary; apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit",
+      "executed_matches": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_04_room_reservation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_11_team_capacity_and_live_summary",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "E-04",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_05_student_cancels_reservation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_09_cancel_confirmation_can_be_declined",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.browser_tests.CampusBrowserTests.test_system_05_student_cancels_reservation; apps.appointments.browser_tests.CampusBrowserTests.test_system_09_cancel_confirmation_can_be_declined; apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment",
+      "executed_matches": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_05_student_cancels_reservation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_09_cancel_confirmation_can_be_declined",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "E-05",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_07_student_requests_appointment",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.browser_tests.CampusBrowserTests.test_system_07_student_requests_appointment; apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment",
+      "executed_matches": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_07_student_requests_appointment",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "E-06",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_06_academic_creates_office_hours",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.browser_tests.CampusBrowserTests.test_system_06_academic_creates_office_hours; apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment",
+      "executed_matches": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_06_academic_creates_office_hours",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "E-07",
+      "description": "Chrome ve Firefox; 1366×768 ve 390×768",
+      "related": [],
+      "tests": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_10_admin_closure_requires_counted_confirmation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.browser_tests.CampusBrowserTests.test_system_10_admin_closure_requires_counted_confirmation; apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile",
+      "executed_matches": [
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_10_admin_closure_requires_counted_confirmation",
+        "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-01",
+      "description": "Öğrenci ad, soyad, öğrenci e-postası ve şifre ile kayıt olabilmelidir. E-posta öğrenci uzantılı ve sistemde kayıtsız olmalı, şifre 8-20 karakter olmalı ve en az bir harf ile bir rakam içermelidir.",
+      "related": [
+        "AC-01.1",
+        "AC-01.2",
+        "AC-01.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "final_status": "Pass",
+      "real_environment_evidence": {
+        "test_id": "CR03-SMTP-REAL-01",
+        "file": "gmail-real-confirmed.json",
+        "scope": "Positive registration, email verification and student login; mailbox and final login confirmed by user."
+      },
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-02",
+      "description": "Kullanıcı e-posta ve şifre ile giriş ve çıkış yapabilmeli, girişten sonra kendi rolünün ana sayfasına yönlendirilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home"
+      ],
+      "final_status": "Pass",
+      "real_environment_evidence": {
+        "test_id": "CR03-SMTP-REAL-01",
+        "file": "gmail-real-confirmed.json",
+        "scope": "Positive registration, email verification and student login; mailbox and final login confirmed by user."
+      },
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-03",
+      "description": "Sistem art arda hatalı giriş denemelerinde hesabı geçici olarak kilitlemelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-04",
+      "description": "Her rol yalnızca kendi ekranlarına erişebilmelidir. Pasif hesapla giriş yapılamamalıdır.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected",
+        "apps.rooms.test_discovery.DiscoveryTests.test_search_query_count_does_not_grow_per_room",
+        "apps.rooms.test_discovery.DiscoveryTests.test_search_excludes_overlap_but_keeps_adjacent_time"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected; apps.rooms.test_discovery.DiscoveryTests.test_search_query_count_does_not_grow_per_room; apps.rooms.test_discovery.DiscoveryTests.test_search_excludes_overlap_but_keeps_adjacent_time",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected",
+        "apps.rooms.test_discovery.DiscoveryTests.test_search_query_count_does_not_grow_per_room",
+        "apps.rooms.test_discovery.DiscoveryTests.test_search_excludes_overlap_but_keeps_adjacent_time"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-05",
+      "description": "Öğrenci fakülte seçebilmeli ve o fakültedeki odaları ad ve kapasiteleriyle görebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-06",
+      "description": "Öğrenci seçtiği oda ve gün için 14 zaman dilimini Müsait, Dolu ya da Kapalı olarak görebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable",
+        "apps.rooms.test_discovery.DiscoveryTests.test_invalid_search_cannot_offer_past_or_four_hour_booking",
+        "apps.rooms.test_discovery.DiscoveryTests.test_conflict_suggests_same_faculty_capacity_safely"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable; apps.rooms.test_discovery.DiscoveryTests.test_invalid_search_cannot_offer_past_or_four_hour_booking; apps.rooms.test_discovery.DiscoveryTests.test_conflict_suggests_same_faculty_capacity_safely",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable",
+        "apps.rooms.test_discovery.DiscoveryTests.test_invalid_search_cannot_offer_past_or_four_hour_booking",
+        "apps.rooms.test_discovery.DiscoveryTests.test_conflict_suggests_same_faculty_capacity_safely"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-07",
+      "description": "Öğrenci rezervasyon türü, kişi sayısı, başlangıç saati ve süre seçerek rezervasyon yapabilmelidir. Başarılı kayıtta rezervasyon numarası, reddedilen istekte reddetme nedeni gösterilmelidir.",
+      "related": [
+        "AC-04.1",
+        "AC-04.2",
+        "AC-04.3",
+        "AC-04.4",
+        "AC-04.5"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-08",
+      "description": "Öğrenci kendi rezervasyon ve randevularını durumlarıyla birlikte listeleyebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-09",
+      "description": "Öğrenci kendi Aktif rezervasyonunu iptal edebilmelidir.",
+      "related": [
+        "AC-05.1",
+        "AC-05.2",
+        "AC-05.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-10",
+      "description": "Akademisyen ofis saati bloğu ekleyebilmeli, düzenleyebilmeli ve silebilmelidir. Blok 08:00-18:00 arasında olmalı, uzunluğu 20 dakikanın katı ve en fazla 4 saat olmalı, akademisyenin diğer bloklarıyla çakışmamalıdır. Sistem bloğu 20 dakikalık randevu dilimlerine bölmelidir. Randevusu olan blok silinirse bu randevular İptal Edildi durumuna geçmelidir.",
+      "related": [
+        "AC-06.1",
+        "AC-06.2",
+        "AC-06.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-11",
+      "description": "Öğrenci akademisyen seçip randevu dilimlerini görebilmeli ve Müsait bir dilim için 10-200 karakterlik bir konu yazarak randevu talep edebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+        "apps.rooms.test_discovery.DiscoveryTests.test_academic_search_and_nearest_available_are_real"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected; apps.rooms.test_discovery.DiscoveryTests.test_academic_search_and_nearest_available_are_real",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+        "apps.rooms.test_discovery.DiscoveryTests.test_academic_search_and_nearest_available_are_real"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-12",
+      "description": "Akademisyen bekleyen talepleri onaylayabilmeli ya da reddedebilmelidir.",
+      "related": [
+        "AC-08.1",
+        "AC-08.2",
+        "AC-08.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-13",
+      "description": "Öğrenci bekleyen ya da onaylı randevusunu iptal edebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-14",
+      "description": "Yönetici fakülte ve oda ekleyebilmeli, düzenleyebilmeli ve silebilmelidir. Oda kapasitesi 1-12 arasında olmalıdır. Odası olan fakülte ve Aktif rezervasyonu olan oda silinememelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-15",
+      "description": "Yönetici bir odayı kapatıp yeniden açabilmelidir. Kapalı odaya rezervasyon yapılamamalı, odanın ileri tarihli Aktif rezervasyonları Yönetici Tarafından İptal durumuna geçmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-16",
+      "description": "Yönetici akademisyen hesabı oluşturabilmeli ve herhangi bir hesabı pasifleştirip yeniden açabilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-17",
+      "description": "Yönetici tüm rezervasyonları fakülte ve tarihe göre filtreleyerek görebilmelidir.",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "NFR-01",
+      "description": "Performans",
+      "related": [],
+      "tests": [],
+      "status": "Pass",
+      "note": "20 kullanıcı; 30 oda; 1000 rezervasyon; en az 300 saniye",
+      "evidence": "Evidence/Final/Performance/summary.json",
+      "executed_matches": [],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "NFR-02",
+      "description": "Güvenlik",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email",
+      "executed_matches": [
+        "apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "NFR-03",
+      "description": "Güvenlik",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_anonymous_protected_pages_redirect_to_login",
+        "apps.accounts.test_security.AccountSecurityTests.test_csrf_logout_and_session_rotation",
+        "apps.accounts.test_security.AccountSecurityTests.test_role_matrix_blocks_foreign_read_and_write_actions",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_history_is_private_and_topic_is_html_escaped"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.accounts.test_security.AccountSecurityTests.test_anonymous_protected_pages_redirect_to_login; apps.accounts.test_security.AccountSecurityTests.test_csrf_logout_and_session_rotation; apps.accounts.test_security.AccountSecurityTests.test_role_matrix_blocks_foreign_read_and_write_actions; apps.appointments.test_boundaries.BoundaryAndStateTests.test_history_is_private_and_topic_is_html_escaped",
+      "executed_matches": [
+        "apps.accounts.test_security.AccountSecurityTests.test_anonymous_protected_pages_redirect_to_login",
+        "apps.accounts.test_security.AccountSecurityTests.test_csrf_logout_and_session_rotation",
+        "apps.accounts.test_security.AccountSecurityTests.test_role_matrix_blocks_foreign_read_and_write_actions",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_history_is_private_and_topic_is_html_escaped"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "NFR-04",
+      "description": "Kullanılabilirlik",
+      "related": [],
+      "tests": [],
+      "status": "Not Run",
+      "note": "İlk kullanım, 5/5 yardımsız ve en fazla 180 saniye; görev hata sayısı ölçülmedi.",
+      "evidence": "06_Validation/DEGERLENDIRME_KAYDI.md",
+      "executed_matches": [],
+      "final_status": "Pass",
+      "method": "Ekip tarafından bildirilen insan ölçümü"
+    },
+    {
+      "id": "NFR-05",
+      "description": "Güvenilirlik",
+      "related": [],
+      "tests": [],
+      "status": "Pass",
+      "note": "İki gerçek sunucu süreci; kalıcı SQLite; HTTP 200/200",
+      "evidence": "Evidence/Final/persistence.json",
+      "executed_matches": [],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "NFR-06",
+      "description": "Kullanılabilirlik",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_csrf_failure_is_turkish_without_technical_details",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_500_and_404_hide_internal_details"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.accounts.test_security.AccountSecurityTests.test_csrf_failure_is_turkish_without_technical_details; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected; apps.appointments.test_boundaries.BoundaryAndStateTests.test_500_and_404_hide_internal_details",
+      "executed_matches": [
+        "apps.accounts.test_security.AccountSecurityTests.test_csrf_failure_is_turkish_without_technical_details",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_500_and_404_hide_internal_details"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "UC-01",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.accounts.test_security.AccountSecurityTests.test_success_resets_consecutive_failures",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.accounts.test_security.AccountSecurityTests.test_success_resets_consecutive_failures; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected",
+      "executed_matches": [
+        "apps.accounts.test_security.AccountSecurityTests.test_success_resets_consecutive_failures",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "UC-02",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "UC-03",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "UC-04",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_pending_expires_at_start_and_approved_completes_at_end"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve; apps.appointments.test_boundaries.BoundaryAndStateTests.test_pending_expires_at_start_and_approved_completes_at_end",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_pending_expires_at_start_and_approved_completes_at_end"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "UC-05",
+      "description": "Normal, alternatif ve ret akışlarının geliştirici doğrulaması",
+      "related": [],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_closing_preserves_in_progress_and_cancels_only_future",
+        "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations; apps.appointments.test_boundaries.BoundaryAndStateTests.test_closing_preserves_in_progress_and_cancels_only_future; apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_boundaries.BoundaryAndStateTests.test_closing_preserves_in_progress_and_cancels_only_future",
+        "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-01",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-01.1",
+        "AC-01.2",
+        "AC-01.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-02",
+      "description": "4 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-02.1",
+        "AC-02.2",
+        "AC-02.3",
+        "AC-02.4"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-03",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-03.1",
+        "AC-03.2",
+        "AC-03.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-04",
+      "description": "5 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-04.1",
+        "AC-04.2",
+        "AC-04.3",
+        "AC-04.4",
+        "AC-04.5"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-05",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-05.1",
+        "AC-05.2",
+        "AC-05.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-06",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-06.1",
+        "AC-06.2",
+        "AC-06.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-07",
+      "description": "4 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-07.1",
+        "AC-07.2",
+        "AC-07.3",
+        "AC-07.4"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-08",
+      "description": "3 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-08.1",
+        "AC-08.2",
+        "AC-08.3"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-09",
+      "description": "4 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-09.1",
+        "AC-09.2",
+        "AC-09.3",
+        "AC-09.4"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-10",
+      "description": "4 kabul kriterinin geliştirici doğrulaması",
+      "related": [
+        "AC-10.1",
+        "AC-10.2",
+        "AC-10.3",
+        "AC-10.4"
+      ],
+      "tests": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "status": "Pass",
+      "note": "",
+      "evidence": "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login; apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter",
+      "executed_matches": [
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login",
+        "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-18",
+      "description": "Öğrenci e-posta sahipliği doğrulaması",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
+      ],
+      "final_status": "Pass",
+      "real_environment_evidence": {
+        "test_id": "CR03-SMTP-REAL-01",
+        "file": "gmail-real-confirmed.json",
+        "scope": "Positive delivery, email verification and student login confirmed by user; existing automated negative tests preserved."
+      },
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "FR-19",
+      "description": "Güvenli yeniden gönderim",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "NFR-07",
+      "description": "Token, origin, CSRF ve SMTP güvenliği",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_csrf_and_get_do_not_consume_token",
+        "apps.accounts.test_verification.EmailVerificationTests.test_private_local_mail_sink_permissions",
+        "apps.accounts.test_verification.EmailVerificationTests.test_resend_cannot_target_another_person_from_anonymous_or_own_session",
+        "apps.accounts.test_verification.EmailVerificationTests.test_verification_expires_preproof_session_and_does_not_bypass_login_lock"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_csrf_and_get_do_not_consume_token; apps.accounts.test_verification.EmailVerificationTests.test_private_local_mail_sink_permissions; apps.accounts.test_verification.EmailVerificationTests.test_resend_cannot_target_another_person_from_anonymous_or_own_session; apps.accounts.test_verification.EmailVerificationTests.test_verification_expires_preproof_session_and_does_not_bypass_login_lock",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_csrf_and_get_do_not_consume_token",
+        "apps.accounts.test_verification.EmailVerificationTests.test_private_local_mail_sink_permissions",
+        "apps.accounts.test_verification.EmailVerificationTests.test_resend_cannot_target_another_person_from_anonymous_or_own_session",
+        "apps.accounts.test_verification.EmailVerificationTests.test_verification_expires_preproof_session_and_does_not_bypass_login_lock"
+      ],
+      "final_status": "Pass",
+      "real_environment_evidence": {
+        "test_id": "CR03-SMTP-REAL-01",
+        "file": "gmail-real-confirmed.json",
+        "scope": "Positive delivery, email verification and student login confirmed by user; existing automated negative tests preserved."
+      },
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-09",
+      "description": "Doğrulanmamış öğrenci korumalı işlem yapamaz",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-10",
+      "description": "24 saat, tek kullanım, hesaba/adrese bağlama",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-11",
+      "description": "60 saniye, hesap başına 5/saat, IP başına 10/saat",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_account_limit_survives_ip_rotation"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_account_limit_survives_ip_rotation",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_account_limit_survives_ip_rotation"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BR-12",
+      "description": "Eski öğrenci bayrağı kanıt sayılmaz; ilişkiler korunur",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_common_v11_database_without_data_loss",
+        "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_dilara_database_without_data_loss",
+        "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_zeynep_database_preserves_unused_email_metadata"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_common_v11_database_without_data_loss; apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_dilara_database_without_data_loss; apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_zeynep_database_preserves_unused_email_metadata",
+      "executed_matches": [
+        "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_common_v11_database_without_data_loss",
+        "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_dilara_database_without_data_loss",
+        "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_zeynep_database_preserves_unused_email_metadata"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "US-11",
+      "description": "Öğrenci olarak adresimi doğrulayıp işlem yapmak istiyorum",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-11.1",
+      "description": "Kayıt doğrulanmamış hesap oluşturur",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-11.2",
+      "description": "Geçerli tek kullanımlık token doğrular",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-11.3",
+      "description": "Bozuk/değişmiş/süresi dolmuş token reddedilir",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-11.4",
+      "description": "Yeni token eskisini iptal eder ve gönderim sınırlanır",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-11.5",
+      "description": "Doğrudan öğrenci servisi doğrulama engelini aşamaz",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-11.6",
+      "description": "E-posta değişince önceki bağlantı geçersizdir",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_email_change_invalidates_link"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_email_change_invalidates_link",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_email_change_invalidates_link"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-11.7",
+      "description": "Doğrulama pasif hesabı veya kilidi kaldırmaz",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_inactive_and_locked_account_state_is_preserved"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_inactive_and_locked_account_state_is_preserved",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_inactive_and_locked_account_state_is_preserved"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "AC-11.8",
+      "description": "Gönderim hatası doğrulama sağlamaz",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_delivery_failure_does_not_verify_or_leak_exception"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_delivery_failure_does_not_verify_or_leak_exception",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_delivery_failure_does_not_verify_or_leak_exception"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "UC-06",
+      "description": "Kayıt, posta, onay, giriş; alternatif hata/yeniden gönderim",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "E-08",
+      "description": "Bekleme/onay/başarılı/geçersiz/sona ermiş bağlantı ekranları",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens",
+      "executed_matches": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    },
+    {
+      "id": "BG-05",
+      "description": "Bir token en fazla bir kez tüketilir",
+      "related": [
+        "CR-03"
+      ],
+      "tests": [
+        "apps.accounts.test_profile_concurrency.VerificationRaceTests.test_two_confirmations_consume_once"
+      ],
+      "status": "Pass",
+      "note": "İşveren onayı öğrenci tarafından bildirildi; gerçek kanıt bekleniyor.",
+      "evidence": "apps.accounts.test_profile_concurrency.VerificationRaceTests.test_two_confirmations_consume_once",
+      "executed_matches": [
+        "apps.accounts.test_profile_concurrency.VerificationRaceTests.test_two_confirmations_consume_once"
+      ],
+      "final_status": "Pass",
+      "method": "Önceden doğrulanmış teknik yürütme"
+    }
+  ],
+  "independent_uat": {
+    "tested_commit": "881e8f362557131e1dd1f9be2fd8e1003f57c320",
+    "decision": "Koşullu Kabul",
+    "cases": [
+      {
+        "id": "UAT-01",
+        "criterion": "AC-04.1",
+        "requirements": [
+          "FR-07"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "15.45–15.47",
+        "status": "Pass",
+        "expected": "14.00–16.00 için iki saatlik bireysel rezervasyon, numara, Aktif ve iki Dolu dilim.",
+        "observed": "14.00–16.00 rezervasyonu Aktif, numarası görünür, 14.00 ve 15.00 dilimleri Dolu.",
+        "limitation": "Manuel tarayıcı boyutu teyit edilmedi.",
+        "proof": "M-01–M-04 ve salt okunur SQLite JSON."
+      },
+      {
+        "id": "UAT-02",
+        "criterion": "AC-05.1",
+        "requirements": [
+          "FR-08",
+          "FR-09"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "Yaklaşık 15.51",
+        "status": "Pass",
+        "expected": "Tam 60 dakika kala iptal, İptal Edildi ve iki dilim Müsait.",
+        "observed": "Sabit saat 15.00 iken 16.00 başlangıçlı kayıt iptal edildi, iki dilim Müsait.",
+        "limitation": "İptal isteğinin ayrı zaman damgası mevcut değil. Sabit saat ve oturum bitiş kaydı destekliyor.",
+        "proof": "M-05–M-07 ve SQLite TXT."
+      },
+      {
+        "id": "UAT-03",
+        "criterion": "AC-07.1",
+        "requirements": [
+          "FR-11"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "15.56–15.58",
+        "status": "Pass",
+        "expected": "Yarın 14.20 diliminde tam 10 karakterlik konuda talep, Talep Edildi ve Dolu.",
+        "observed": "14.20 için 10 karakterlik talep oluştu, istenen durum ve doluluk doğrulandı.",
+        "limitation": "Talep öncesi form görüntüsü yok.",
+        "proof": "M-08–M-09 ve SQLite TXT."
+      },
+      {
+        "id": "UAT-04",
+        "criterion": "AC-08.1",
+        "requirements": [
+          "FR-12"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "16.01–16.02",
+        "status": "Pass",
+        "expected": "Akademisyenin onayı sonrası öğrencinin listesinde Onaylandı.",
+        "observed": "Onay durumu akademisyen geçmişinde ve öğrenci listesinde görüldü.",
+        "limitation": "Tarihli değerlendirici beyanı ve sonradan eklenen ekranlar kullanıldı.",
+        "proof": "M-10–M-12 ve salt okunur SQLite JSON."
+      },
+      {
+        "id": "UAT-05",
+        "criterion": "AC-09.3",
+        "requirements": [
+          "FR-15"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "16.05–16.10",
+        "status": "Pass",
+        "expected": "Oda Kapalı ve iki aktif kayıt Yönetici Tarafından İptal.",
+        "observed": "Oda kapatıldı ve iki kayıt yönetici tarafından iptal edildi. Doluluk kalmadı.",
+        "limitation": "Eylemi bulmak için ChatGPT desteği alındı. Önizlemedeki sayı doğrulanmadı ve oda yeniden açılmadı.",
+        "proof": "M-13–M-16 ve salt okunur SQLite JSON."
+      }
+    ]
+  }
+}

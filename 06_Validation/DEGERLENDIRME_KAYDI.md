@@ -6,19 +6,23 @@
 
 ## Bağımsız kabul
 
-Senaryo adımları ve beklenen sonuçlar [UAT formunda](UAT_Report.pdf). Değerlendirici grup her senaryoyu sentetik hesaplarla çalıştırır. Her kanıtta senaryo ID, tarih ve sürüm bilgisi bulunur.
+Güncel görevler [özgün kabul kriterleri karşılaştırmasında](UAT_SENARYO_KARSILASTIRMASI.md) yer alır. UAT-01 için iki saat ve iki dilim, UAT-02 için tam 60 dakika, UAT-03 için yarın 14.20 ve tam 10 karakter, UAT-05 için iki rezervasyon kullanılır.
+
+Senaryolar 12.12.2026 tarihinde 881e8f3 üzerinde yürütüldü. Özgün rapora göre karar Koşullu Kabul. Ayrıntılı sınırlılıklar ve geliştirici yanıtı [kapanış kaydında](UAT_GELISTIRICI_YANITI.md) yer alır.
 
 | Senaryo | Kabul kriteri | Gözlenen sonuç | Pass / Fail | Kanıt | Geri bildirim |
 |---|---|---|---|---|---|
-| UAT-01 | AC-04.1 | | Yürütülmedi | | |
-| UAT-02 | AC-05.1 | | Yürütülmedi | | |
-| UAT-03 | AC-07.1 | | Yürütülmedi | | |
-| UAT-04 | AC-08.1 | | Yürütülmedi | | |
-| UAT-05 | AC-09.3 | | Yürütülmedi | | |
+| UAT-01 | AC-04.1 | 14.00–16.00 rezervasyonu Aktif, numarası görünür, 14.00 ve 15.00 dilimleri Dolu. | Pass | M-01–M-04 ve salt okunur SQLite JSON. | Manuel tarayıcı boyutu teyit edilmedi. |
+| UAT-02 | AC-05.1 | Sabit saat 15.00 iken 16.00 başlangıçlı kayıt iptal edildi, iki dilim Müsait. | Pass | M-05–M-07 ve SQLite TXT. | İptal isteğinin ayrı zaman damgası mevcut değil. Sabit saat ve oturum bitiş kaydı destekliyor. |
+| UAT-03 | AC-07.1 | 14.20 için 10 karakterlik talep oluştu, istenen durum ve doluluk doğrulandı. | Pass | M-08–M-09 ve SQLite TXT. | Talep öncesi form görüntüsü yok. |
+| UAT-04 | AC-08.1 | Onay durumu akademisyen geçmişinde ve öğrenci listesinde görüldü. | Pass | M-10–M-12 ve salt okunur SQLite JSON. | Tarihli değerlendirici beyanı ve sonradan eklenen ekranlar kullanıldı. |
+| UAT-05 | AC-09.3 | Oda kapatıldı ve iki kayıt yönetici tarafından iptal edildi. Doluluk kalmadı. | Pass | M-13–M-16 ve salt okunur SQLite JSON. | Eylemi bulmak için ChatGPT desteği alındı. Önizlemedeki sayı doğrulanmadı ve oda yeniden açılmadı. |
 
-**Kabul, koşullu kabul veya ret kararı ve gerekçesi** …  
-**Değerlendirici onayı ve tarih** …  
-**Geliştirici ekibin yanıtı ve varsa GitHub Issue** …
+**Karar** Koşullu Kabul. Bağımsız kullanılabilirlik ve bazı teknik koşullar açık.
+
+**Değerlendirici beyanı** 12.12.2026, imzalı belge sunulmadı.
+
+**Geliştirici yanıtı** [Yanıt taslağı ve kapanış tablosu](UAT_GELISTIRICI_YANITI.md).
 
 ## NFR-04 kullanılabilirlik ölçümü
 

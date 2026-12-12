@@ -1,0 +1,168 @@
+{
+  "rtm_identifiers": {
+    "mapped": 112,
+    "technical": 110,
+    "human": 2,
+    "with_execution": 112
+  },
+  "requirements_coverage": {
+    "original": {
+      "pass": 23,
+      "total": 23
+    },
+    "with_cr03": {
+      "pass": 26,
+      "total": 26
+    }
+  },
+  "independent_uat": {
+    "pass": 0,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 5
+  },
+  "main_at_audit": "1ec36f02475775aa686035b66323abeffed64936",
+  "main_ci": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48977094492",
+  "postgresql": {
+    "pass": 197,
+    "fail": 0,
+    "skip": 3,
+    "blocked": 0,
+    "not_run": 0
+  },
+  "sqlite": {
+    "pass": 184,
+    "fail": 0,
+    "skip": 16,
+    "blocked": 0,
+    "not_run": 0
+  },
+  "browser": {
+    "chromium": {
+      "pass": 20,
+      "total": 20
+    },
+    "firefox": {
+      "pass": 20,
+      "total": 20
+    },
+    "unique_scenarios": 20
+  },
+  "coverage": {
+    "executable_lines": [
+      1133,
+      1190
+    ],
+    "branches": [
+      229,
+      272
+    ],
+    "ast_statements": [
+      1060,
+      1111
+    ]
+  },
+  "defects": {
+    "product": 13,
+    "tooling": 2,
+    "closed": 15,
+    "nonblank_noncomment_python_loc": 1473,
+    "product_per_kloc": 8.8255
+  },
+  "score": {
+    "estimate": 83,
+    "rubric_max": 100,
+    "criteria": [
+      [
+        "Proje vizyonu ve SRS",
+        8,
+        10,
+        "Vizyon, özgün SRS ve CR-03 teknik revizyonu var. Onaylı SRS v1.0 bekleniyor."
+      ],
+      [
+        "User Story, AC ve Use Case",
+        7,
+        8,
+        "Özgün US/AC/UC izlenebilir. UAT eşleşmelerindeki farklar düzeltildi. Gerçek kabul bekleniyor."
+      ],
+      [
+        "Gereksinim incelemesi",
+        2,
+        5,
+        "Bulgular ve karar alanları hazır. İşverenin tarihli review ve kapanışı bekleniyor."
+      ],
+      [
+        "Test planı ve risk",
+        6,
+        7,
+        "STP ve risk dosyaları hazır. İlk GitHub kaydı kodla aynı commit'te."
+      ],
+      [
+        "Test tasarımı ve senaryolar",
+        8,
+        10,
+        "EP, BVA, karar ve durum geçişi, negatif ve eş zamanlılık kanıtı mevcut. Bağımsız yürütme açık."
+      ],
+      [
+        "İzlenebilirlik",
+        5,
+        5,
+        "112/112 kanıtlı kimlik. Özgün FR/NFR 23/23, CR-03 dâhil 26/26. İnsan ve teknik kaynaklar ayrı."
+      ],
+      [
+        "Çalışan uygulama",
+        5,
+        5,
+        "Django kaynak kodu, üç rol, migration, sentetik seed ve kurulum kılavuzu mevcut."
+      ],
+      [
+        "Statik analiz ve karşılıklı review",
+        10,
+        10,
+        "Ruff, LOC/CC/MI karşılaştırması, güvenlik taraması, karşılıklı inceleme ve son kişisel not mevcut."
+      ],
+      [
+        "Birim ve entegrasyon",
+        8,
+        8,
+        "En güncel PostgreSQL koşusu 21 birim + 176 entegrasyon Pass, 3 Skip."
+      ],
+      [
+        "Sistem ve fonksiyonel olmayan testler",
+        6,
+        7,
+        "İki tarayıcı, yük, kalıcılık, gerçek SMTP ve NFR-04 kanıtı var. Kullanılabilirlik hata adetleri ölçülmedi."
+      ],
+      [
+        "Bağımsız UAT",
+        0,
+        5,
+        "Beş senaryo Not Run. Bağımsız grubun kanıtı ve kararı bekleniyor."
+      ],
+      [
+        "Hata yönetimi ve regresyon",
+        5,
+        5,
+        "Mevcut hata ve CI kayıtları Issue ile eşlendi. Retest ve en az beş regresyon için kanıt mevcut."
+      ],
+      [
+        "Test otomasyonu ve CI",
+        5,
+        5,
+        "Başarılı ve kontrollü/gerçek başarısız CI kayıtları, kapsam eşikleri ve çıktılar mevcut."
+      ],
+      [
+        "Kalite metrikleri ve sonuç",
+        5,
+        5,
+        "Pay ve paydalar güncellendi. Teknik ve bağımsız ölçümler ayrıldı."
+      ],
+      [
+        "Bireysel katkı ve sunum",
+        3,
+        5,
+        "Katkı ve AI beyanları ile inceleme kayıtları mevcut. 17 Aralık canlı sunumu bekleniyor."
+      ]
+    ]
+  }
+}
