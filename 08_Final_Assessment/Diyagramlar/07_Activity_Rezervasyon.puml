@@ -1,0 +1,43 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 16
+skinparam dpi 220
+skinparam maxMessageSize 65
+skinparam classAttributeIconSize 0
+hide circle
+hide empty members
+title Rezervasyon oluşturma etkinlik diyagramı
+start
+:Form verisini doğrula;
+if (Form geçerli mi?) then (Evet)
+ :reserve() — atomic işlem başlat;
+ :lock_role() ile öğrenciyi kilitle ve denetle;
+ if (Öğrenci uygun mu?) then (Evet)
+  :Odayı select_for_update() ile kilitle;
+  :Tarih, saat, 1–3 saat süre, açık oda,\nkapasite ve gelecek kota koşullarını denetle;
+  if (Kurallar uygun mu?) then (Evet)
+   :İç atomic işlemde Reservation oluştur;
+   :ReservationSlot kayıtlarını ekle;\nUNIQUE(room_id, starts_at) denetimi;
+   if (IntegrityError oluştu mu?) then (Hayır)
+    :Transaction tamamla; başarı yanıtı;
+   else (Evet)
+    :İç işlemi geri al; ValidationError;
+    :Çakışma mesajı göster;
+   endif
+  else (Hayır)
+   :ValidationError; işlem geri alınır;
+   :Alan / iş kuralı hatasını göster;
+  endif
+ else (Hayır)
+  :PermissionDenied; işlem geri alınır;
+  :Yetki hatası yanıtı;
+ endif
+else (Hayır)
+ :Form hatalarını göster;
+endif
+stop
+
+@enduml
