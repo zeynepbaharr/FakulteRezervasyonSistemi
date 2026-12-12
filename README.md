@@ -204,3 +204,17 @@ Bu değişkenlere gerçek değerleri sadece yerel oturumunuzda girin. Django .en
 Gerçek teslim kontrolü: size ait alıcı adresiyle normal öğrenci kayıt formunu kullanın; gerekiyorsa STUDENT_EMAIL_DOMAIN ayarını kendi test adresinizin alanına yalnız ayrı demo ortamında ayarlayın. Alıcı kutusundan iletiyi açın, yeni parola ile doğrulayın, giriş yapın. Yeniden kullanım/geçersiz/süresi dolmuş bağlantı ve 60 saniye yeniden gönderme sınırını kontrol edin. Kayıt tarihi/SHA, sağlayıcı, teslim gecikmesi ve token/adres gizlenmiş gözlem kanıtını kaydedin. Parola veya bağlantı tokenini rapora koymayın. Gerçek kutu kontrolünü kullanıcı yapmalıdır; şu an sonuç Not Run.
 
 Otomatik Django testleri locmem backend veya mock SMTP kullanır; gerçek alıcılara e-posta göndermez. Üretim anahtarlarını CI’a eklemeyin. Gönderim başarısızsa mevcut Türkçe hata/yeni deneme mesajı korunur; rol/kilit/token süreleri değiştirilmez.
+
+## Gmail ile özel yerel doğrulama denemesi
+
+Proje kökündeki `.env` Git dışında tutulur ve POSIX izinleri 0600’dır. Gmail için `smtp.gmail.com`, 587, `EMAIL_USE_TLS=1`, `EMAIL_USE_SSL=0` hazırdır. Yerelde doldurulacaklar: `EMAIL_HOST_USER` (proje Gmail), `EMAIL_HOST_PASSWORD` (16 karakter uygulama parolası, boşluksuz), `DEFAULT_FROM_EMAIL` (aynı Gmail), `SMTP_TEST_RECIPIENT` (kontrol edilen alıcı Gmail). Bu bilgileri mesaja veya rapora yazmayın.
+
+Açık yerel başlatıcı `.env` dosyasını kabuk çalıştırmadan okur; üretim ve CI `src/manage.py` kullanmaya devam eder. Yerel dosya, başka ortamdan gelen PostgreSQL ayarlarını kaldırıp ayrı `/private/tmp/campus-gmail-verification.sqlite3` dosyasını kullanır; gerçek DB’ye dokunmaz. Gmail alan adı yalnız bu izole SMTP denemesi içindir; üretim öğrenci alan adı değişmez.
+
+```sh
+.venv314/bin/python 03_Application/run_local.py check
+.venv314/bin/python 03_Application/run_local.py migrate
+.venv314/bin/python 03_Application/run_local.py runserver 127.0.0.1:8003 --noreload
+```
+
+`.env` değiştiğinde yerel sunucuyu yeniden başlatın. Alıcı aynı bilgisayarda `http://127.0.0.1:8003` adresinden doğrulamayı tamamlayabilir. Posta kutusuna ulaştığını kullanıcı teyit etmeden teslim Pass yazılmaz. Bu aşamada gerçek mesaj henüz gönderilmedi. Özel ayar okuyucusunun dört testi geçti; bunlar mevcut 200 uygulama testine eklenmez.

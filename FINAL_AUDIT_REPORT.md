@@ -1,5 +1,16 @@
 # Nihai teslim denetimi
 
+## Devam kaydı - Gmail ve gönderilen UAT paketi
+
+Son tamamlanan uygulama/test commiti 135556b, PR #7. #36 push ve #37 PR CI bütün işleriyle başarılı. Önceki PostgreSQL 197 Pass/3 Skip, SQLite 184 Pass/16 Skip, AST deyim %95,41, satır %95,21 ve dal %84,19 değerleri korunur; bu devamda aynı tam koşular tekrar yapılmadı.
+
+Kullanıcı projeye özel Gmail, iki adımlı doğrulama ve uygulama parolası hazırladığını bildirdi. Kök `.env` 0600 izinli ve .gitignore tarafından dışlanmış olarak hazırlandı. Sabit Gmail 587 STARTTLS ayarı ve ayrı SQLite ile açık yerel başlatıcı hazır. Adres/parola/alıcı alanları kullanıcı tarafından yerelde doldurulacak; gizli değerler kaydedilmedi/yazdırılmadı. Dört yardımcı yapılandırma testi ve Django check Pass. **Gerçek SMTP mesaj gönderimi ve inbox teslimi henüz Not Run**; kullanıcı `.env hazır` diyene kadar bağımlı test başlatılmaz. Kullanıcı posta kutusu teyidi olmadan başarılı teslim iddiası yok.
+
+Masaüstünde bulunan orijinal `FakulteRezervasyonSistemi-UAT.zip` manifest source_commit değeri **99fcd35135fca4b2cf7d5556f227618b34bd02b9**. SHA256 **5207eb4d92c16ad5240653d1966ad525c40056865a735735bc1d6cd2ee862e02**. Orijinal dosya değişmedi. Fiilî gönderim tarihi verilmedi; alıcı sonuçları bekleniyor. Önceki “manifest SHA bilinmiyor” ifadesi bulunan dosya için artık geçerli değil. SMTP aday ZIP’i farklı adla üretilir; eski gönderilen paket üzerine yazılmaz. Etkilenen CR-03 ve beş akışın yeni sürüme regresyon ihtiyacı önceki teknik bölümde belirtilmiştir.
+
+Bağımsız UAT sonuçları ve işveren onayları henüz yok. NFR-04 gerçek koşul/geri bildirim teyidi, SMTP teslimi, hoca erişim kimliği ve sunum açık kalır. Yeni insan onayı veya katkı uydurulmaz; mevcut puan tahmini **80/100** değişmez.
+
+
 ## Son teknik ve akademik kapanış - 12.12.2026
 
 Güncel main `8f745a4`: PR #6 birleştirilmiş, önceki PR #2/#4 kapanışları ve karşılıklı incelemeler tamam. Mevcut v1.0/v1.1 etiketleri korunur. Bu güncelleme yalnız mevcut e-posta doğrulamasının SMTP ayarlarını ve ölçüm/teslim belgelerini tamamlar; şifre sıfırlama/bildirim veya yeni UI yoktur.

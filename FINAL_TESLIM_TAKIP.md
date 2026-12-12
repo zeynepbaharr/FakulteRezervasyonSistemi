@@ -49,3 +49,12 @@ Güncel karar: teknik aday hazır; insan kabulü eksik. Ayrıntılı kanıt ve 7
 - [x] v1.0/v1.1 tarihsel etiketleri kontrol edildi ve değiştirilmedi; güncel aday ayrıca tanımlandı.
 
 Son kayıt: `5444942` push edildi; PR #5 açık. Push #26 ve PR #27 bütün işleriyle success. ZIP temiz geçici dizinde migrate/seed iki kez/check ve üç rol UI girişi Pass; CRC/SHA256 manifest kontrolü Pass. Ham kanıtlar Evidence/Final içinde. Son teslim kaydı commiti ve aynı kod ağacının son CI durumu paket manifestinden okunur. Final ZIP ve UAT ZIP proje klasörü dışında, Masaüstü'ndedir. İçlerindeki TESLIM_MANIFEST.json gerçek SHA'yı belirtir. İnsan kabulü olmadan yeni nihai etiket veya merge uygulanmaz.
+
+## Gmail devam kaydı
+
+- [x] Orijinal UAT ZIP manifesti okundu: source_commit `99fcd35135fca4b2cf7d5556f227618b34bd02b9`; orijinal SHA256 5207eb4d92c16ad5240653d1966ad525c40056865a735735bc1d6cd2ee862e02, dosya değiştirilmedi.
+- [x] PR #7 #36/#37 CI success; önceki test/kapsam kanıtları korundu.
+- [x] 0600 özel `.env`, Gmail 587 STARTTLS ve izole yerel başlatıcı hazır; dört yapılandırma testi Pass.
+- [ ] Kullanıcı `.env` içindeki dört özel alanı doldurup hazır olduğunu bildirecek.
+- [ ] Gerçek öğrenci kayıt formundan gönderim; alıcı posta kutusunda kullanıcı teyidi; linkle doğrulama/yeni parola ve tekrar kullanım kontrolü. Henüz yapılmadı.
+- [ ] Eray/Tuna UAT sonuçları ve işveren onayları bekleniyor; insan koşulları eksik olduğu için puan 80/100 tahmini korunur.

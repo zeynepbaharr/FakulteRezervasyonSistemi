@@ -87,3 +87,7 @@ Kullanıcının PR #5 main merge’i bf34186 ve PR #2/#4 açıklamalı kapanış
 ## Son teknik kapanış - 12.12.2026
 
 Codex/ChatGPT desteğiyle SMTP SSL/STARTTLS yapılandırma güvenliği ve 3 mock test eklendi. Gerçek SMTP hesabı/alıcı kontrolü olmadığından inbox teslimi Not Run. AST giriş problarıyla ayrı statement ölçümü geliştirildi ve küçük örnekle doğrulandı; disk uygulama kaynağı yeniden yazılmaz. Opcode tanısal denemesi nihai ölçüm sayılmadı. 200 testli PostgreSQL/SQLite koşuları, Ruff ve migration kontrolü gerçek çıktıyla raporlandı. UAT gönderildi beyanı kaydedildi; eski paketin SHA’sı bilinmiyor. İnsan onayları/katılımcı geri bildirimi veya bağımsız UAT üretilmedi. Test/RTM/Bug XLSX ve PDF’ler güncellendi, eski içerik korundu. Yeni kapsam dışı özellik yok; mevcut etiketler taşınmadı.
+
+## Gmail devam hazırlığı
+
+135556b ve başarılı PR #7 #36/#37 tekrar doğrulandı; aynı tam testler yinelenmedi. Özel .env 0600 izinle ve gitignore korumasıyla hazırlandı; sırlar okunarak çıktıya verilmedi. Kabuk değerlendirmeyen açık yerel yapılandırma okuyucusu ve dört sahte değerli yardımcı test eklendi. Orijinal UAT ZIP manifesti salt okunur okundu, source_commit ve hash kaydedildi; dosya değiştirilmedi. Gerçek gönderim, inbox teyidi ve bağımsız UAT/onaylar henüz gerçekleşmiş gösterilmez.
