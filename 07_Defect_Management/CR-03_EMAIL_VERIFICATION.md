@@ -1,3 +1,9 @@
+# Güncel CR-03 onayı
+
+SRS v1.0 ve CR-03 kapsamı 12.12.2026 iki işveren ortak beyanıyla onaylı; imzalı belge değil. İşlev/token/kilit kuralları değiştirilmedi. Nihai karar Kabul. RR-02/05 yeni parola/önceki parola reddi belgelerde ve RTM’de eşlendi.
+
+## Tarihsel kayıt
+
 # CR-03 — Öğrenci e-posta sahipliği doğrulaması
 
 10 Aralık 2026. Önceki CR-01 ve CR-02 kayıtları incelendi; bu kimlik benzersizdir. Değişiklik gerekçesi: adres uzantısı, adres sahipliğini kanıtlamaz. Öğrenci bu talepte işveren görüşmesinde e-posta doğrulamasına onay verildiğini bildirdi. Mevcut olmayan imza/mesaj üretilmedi. Gerçek kanıt bağlantısı: **bekleniyor**. İşveren kişi/tarih/imza veya mesaj dosyası: **bekleniyor**. Bu belge imzalı SRS v1.0 değildir.

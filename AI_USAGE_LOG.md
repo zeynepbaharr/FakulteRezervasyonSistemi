@@ -11,7 +11,7 @@
 1. Yapay zekâ araçları analiz, planlama, doküman taslağı oluşturma, kod/test yazım desteği ve hata ayıklama amacıyla yardımcı araç olarak kullanılmaktadır.
 2. Yapay zekâ tarafından üretilen **hiçbir test sonucu, kapsam yüzdesi, hata kaydı, kullanıcı geri bildirimi veya bağımsız UAT çıktısı** uydurulmayacak; tüm test ve analiz sonuçları gerçek araç çalıştırmalarından elde edilecektir.
 3. İşveren ekibinin sorumluluğundaki `v1.0` gereksinim onayı veya `Requirements Review` sonuçları yapay zekâ ile uydurulmayacaktır.
-4. Üretilen tüm belgeler, mimari kararlar, kaynak kodlar ve testler ekip üyeleri (Zeynep Bahar Evcil ve Dilara Bebek) tarafından tek tek incelenecek, doğrulanacak ve sunumda (17.12.2026) bizzat açıklanabilecek düzeyde sahiplenilecektir.
+4. Üretilen tüm belgeler, mimari kararlar, kaynak kodlar ve testler ekip üyeleri ([anonim] ve [anonim]) tarafından tek tek incelenecek, doğrulanacak ve sunumda (17.12.2026) bizzat açıklanabilecek düzeyde sahiplenilecektir.
 
 ---
 
@@ -19,7 +19,7 @@
 
 | Kayıt ID | Tarih | Aşama | Kullanılan Araç | Kullanım Amacı | Üretilen Çıktılar | Ekip Doğrulaması ve Düzeltmeler | Sorumlu |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **AI-01** | 08.12.2026 | Aşama 1 | Antigravity (Google DeepMind) | Yönerge PDF'i (`VV FinalProjesi Yonerge (4).pdf`) ve İşveren Gereksinim Belgesi v0.1 (`Fakülte Çalışma Odası ve Akademisyen Randevu Sistem Gereksinimleri.docx`) üzerinde kapsamlı gereksinim analizi, boşluk/tutarsızlık tespiti, teknik mimari ve 11 aşamalı V&V planlaması taslaklarının oluşturulması | `PROJECT_ANALYSIS.md`, `REQUIREMENTS_GAP_ANALYSIS.md`, `TECHNICAL_ARCHITECTURE_PLAN.md`, `DEVELOPMENT_ROADMAP.md`, `TEAM_TASK_DISTRIBUTION.md`, `DELIVERABLE_CHECKLIST.md`, `AI_USAGE_LOG.md` | *Bekliyor:* Zeynep Bahar Evcil ve Dilara Bebek tarafından kaynak PDF/DOCX ile satır satır karşılaştırılacak, işveren ekibine iletilecek GAP soruları onaylanacak ve gerekli ekip düzeltmeleri bu sütuna işlenecektir. | Zeynep Bahar Evcil, Dilara Bebek |
+| **AI-01** | 08.12.2026 | Aşama 1 | Antigravity (Google DeepMind) | Yönerge PDF'i (`VV FinalProjesi Yonerge (4).pdf`) ve İşveren Gereksinim Belgesi v0.1 (`Fakülte Çalışma Odası ve Akademisyen Randevu Sistem Gereksinimleri.docx`) üzerinde kapsamlı gereksinim analizi, boşluk/tutarsızlık tespiti, teknik mimari ve 11 aşamalı V&V planlaması taslaklarının oluşturulması | `PROJECT_ANALYSIS.md`, `REQUIREMENTS_GAP_ANALYSIS.md`, `TECHNICAL_ARCHITECTURE_PLAN.md`, `DEVELOPMENT_ROADMAP.md`, `TEAM_TASK_DISTRIBUTION.md`, `DELIVERABLE_CHECKLIST.md`, `AI_USAGE_LOG.md` | *Bekliyor:* [anonim] ve [anonim] tarafından kaynak PDF/DOCX ile satır satır karşılaştırılacak, işveren ekibine iletilecek GAP soruları onaylanacak ve gerekli ekip düzeltmeleri bu sütuna işlenecektir. | [anonim], [anonim] |
 | **AI-02** | 09–10.12.2026 | Test planlama ve uygulama | OpenAI Codex | Django uygulaması, test planı, test senaryoları, izlenebilirlik matrisi ve otomatik testlerin hazırlanması | Uygulama kaynak kodu, başlangıç raporları ve GitHub Actions yapılandırması | Codex yerel Django testlerini çalıştırdı. Ekip incelemesi ve bağımsız kabul bekliyor. | Geliştirici ve QA ekibi |
 | **AI-03** | 09.12.2026 | Arayüz | OpenAI Codex ve ImageGen | Giriş ve kayıt düzeninin yenilenmesi, kütüphane görseli oluşturulması | Django şablonları, ortak CSS ve kampüs görseli | Codex giriş ve kayıt ekranlarını 1440 ve 390 pikselde tarayıcıda kontrol etti. | Geliştirici ve QA ekibi |
 
@@ -99,3 +99,7 @@ Kullanıcı gerçek Gmail teslimini, link doğrulamasını ve öğrenci girişin
 - **12.12.2026, OpenAI Codex.** Son denetimde geçmiş ve güncel belgeleri karşılaştırdı, sayıları arşivlenen kayıtlarla kontrol etti, mevcut gerçek hata kayıtlarını Issue bağlantılarıyla eşledi ve belgeleri yeniden düzenledi. Zeynep'in kişisel PR notu kullanıcı tarafından yayımlandı. Testler hakkındaki beyanı kendi yorumundadır. Bağımsız UAT ve işveren onayları için yeni veri üretilmedi.
 
 - **12.12.2026, OpenAI Codex.** Gelen UAT arşivini doğruladı, öğrenci numaralarını dışarıda bırakan kayıtlar üretti ve mevcut geliştirici testlerini seçerek regresyon çalıştırdı. Beş bağımsız Pass ve Koşullu Kabul kararı değerlendiriciye aittir. ChatGPT desteği alınan UAT-05, bağımsız ilk kullanım ölçümü sayılmadı.
+
+## Nihai işveren kabul entegrasyonu
+
+Gerçek Isveren_Final_Onay.zip CRC ve 11 hash doğrulandı. Özgünler özel arşivde, anonim kamu kopyaları ayrı. Ortak beyan imza olarak adlandırılmadı; bireysel boş alanlar doldurulmadı. PR22 ecf8036 tabanının tamamı korunarak RR04/05 kapak ve RTM eşitlemesi yapıldı. 27 hedefli regresyon geçti; yeni bağımsız test veya SMTP tekrarı üretilmedi. Tüm destek ve insan onayları kaynakları ayrılarak raporlandı.

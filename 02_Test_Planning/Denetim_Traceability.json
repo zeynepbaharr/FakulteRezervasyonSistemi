@@ -20,7 +20,9 @@
       "pass": 5,
       "fail": 0,
       "blocked": 0,
-      "not_run": 0
+      "not_run": 0,
+      "final_decision": "Kabul",
+      "new_test_during_reassessment": false
     }
   },
   "requirements": [
@@ -40,7 +42,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_1_student_role_after_registration"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-01.2",
@@ -58,7 +61,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-01.3",
@@ -76,7 +80,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-02.1",
@@ -94,7 +99,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-02.2",
@@ -112,7 +118,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-02.3",
@@ -130,7 +137,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_3_student_cannot_open_admin"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-02.4",
@@ -148,7 +156,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-03.1",
@@ -166,7 +175,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-03.2",
@@ -184,7 +194,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_2_two_taken_and_twelve_free_slots"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-03.3",
@@ -202,7 +213,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-04.1",
@@ -220,7 +232,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_1_number_active_and_two_busy_slots"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-04.2",
@@ -238,7 +251,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_2_conflict_rejected_without_partial_record"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-04.3",
@@ -256,7 +270,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_3_end_after_twenty_two_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-04.4",
@@ -274,7 +289,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_4_third_active_reservation_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-04.5",
@@ -292,7 +308,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-05.1",
@@ -310,7 +327,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_1_cancel_at_sixty_releases_slots"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-05.2",
@@ -328,7 +346,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_2_cancel_at_fifty_nine_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-05.3",
@@ -346,7 +365,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-06.1",
@@ -364,7 +384,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_1_office_hour_creates_three_slots"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-06.2",
@@ -382,7 +403,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_2_overlapping_office_hour_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-06.3",
@@ -400,7 +422,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-07.1",
@@ -418,7 +441,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_1_ten_character_topic_pending_and_busy"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-07.2",
@@ -436,7 +460,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_2_second_same_day_request_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-07.3",
@@ -454,7 +479,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_3_nine_character_topic_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-07.4",
@@ -472,7 +498,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-08.1",
@@ -490,7 +517,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-08.2",
@@ -508,7 +536,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_2_reject_releases_slot"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-08.3",
@@ -526,7 +555,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-09.1",
@@ -544,7 +574,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_1_room_capacity_twelve_visible"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-09.2",
@@ -562,7 +593,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-09.3",
@@ -580,7 +612,25 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_3_close_cancels_two_future_reservations"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "rr05_mapping": [
+        "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+        "apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it"
+      ],
+      "manual_scope_limit": "AC-09.3 two cancellations Pass; independent preview count/reopening not observed; accepted follow-up, not a new independent Pass.",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement",
+      "rr05_execution": [
+        {
+          "test": "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        }
+      ]
     },
     {
       "id": "AC-09.4",
@@ -598,7 +648,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-10.1",
@@ -616,7 +667,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_1_new_academic_visible"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-10.2",
@@ -634,7 +686,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_2_duplicate_academic_email_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-10.3",
@@ -652,7 +705,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-10.4",
@@ -670,7 +724,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BG-01",
@@ -688,7 +743,8 @@
         "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BG-02",
@@ -700,7 +756,8 @@
       "evidence": "06_Validation/DEGERLENDIRME_KAYDI.md",
       "executed_matches": [],
       "final_status": "Pass",
-      "method": "Ekip tarafından bildirilen insan ölçümü"
+      "method": "Ekip tarafından bildirilen insan ölçümü",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BG-03",
@@ -720,7 +777,8 @@
         "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BG-04",
@@ -732,7 +790,8 @@
       "evidence": "Evidence/Final/Performance/summary.json",
       "executed_matches": [],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-01",
@@ -750,7 +809,8 @@
         "apps.rooms.test_concurrency.ConcurrentBookingTests.test_two_students_competing_for_same_slot"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-02",
@@ -766,7 +826,8 @@
         "apps.appointments.test_boundaries.BoundaryAndStateTests.test_zero_one_three_four_hour_boundaries"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-03",
@@ -784,7 +845,8 @@
         "apps.appointments.test_boundaries.BoundaryAndStateTests.test_today_seventh_and_eighth_day_inclusive"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-04",
@@ -800,7 +862,8 @@
         "apps.appointments.test_boundaries.BoundaryAndStateTests.test_team_one_two_six_seven_and_capacity_one"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-05",
@@ -818,7 +881,8 @@
         "apps.rooms.test_booking_rules.BookingRuleTests.test_cancel_at_exactly_sixty_minutes"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-06",
@@ -842,7 +906,8 @@
         "apps.rooms.test_quota_integration.QuotaAndOccupancyTests.test_end_boundary_completes_without_releasing_future_occupied_hours_early"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-07",
@@ -860,7 +925,8 @@
         "apps.appointments.test_concurrency.TransactionRaceTests.test_same_student_daily_quota_across_different_blocks"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-08",
@@ -878,7 +944,8 @@
         "apps.appointments.test_concurrency.TransactionRaceTests.test_concurrent_fifth_login_failure_sets_one_fixed_lock"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "E-01",
@@ -896,7 +963,8 @@
         "apps.appointments.browser_tests.CampusBrowserTests.test_system_02_student_login_and_logout"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "E-02",
@@ -914,7 +982,8 @@
         "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "E-03",
@@ -934,7 +1003,8 @@
         "apps.appointments.browser_tests.CampusBrowserTests.test_system_14_closed_room_has_no_booking_submit"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "E-04",
@@ -954,7 +1024,8 @@
         "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "E-05",
@@ -972,7 +1043,8 @@
         "apps.appointments.browser_tests.CampusBrowserTests.test_system_15_reject_and_cancel_appointment"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "E-06",
@@ -990,7 +1062,8 @@
         "apps.appointments.browser_tests.CampusBrowserTests.test_system_08_academic_approves_appointment"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "E-07",
@@ -1008,7 +1081,8 @@
         "apps.appointments.browser_tests.CampusBrowserTests.test_system_12_all_screens_desktop_and_mobile"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-01",
@@ -1037,7 +1111,8 @@
         "file": "gmail-real-confirmed.json",
         "scope": "Positive registration, email verification and student login; mailbox and final login confirmed by user."
       },
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-02",
@@ -1058,7 +1133,8 @@
         "file": "gmail-real-confirmed.json",
         "scope": "Positive registration, email verification and student login; mailbox and final login confirmed by user."
       },
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-03",
@@ -1074,7 +1150,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_2_fifth_failure_locks_correct_password"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-04",
@@ -1096,7 +1173,8 @@
         "apps.rooms.test_discovery.DiscoveryTests.test_search_excludes_overlap_but_keeps_adjacent_time"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-05",
@@ -1112,7 +1190,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_1_three_rooms_and_capacities"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-06",
@@ -1134,7 +1213,8 @@
         "apps.rooms.test_discovery.DiscoveryTests.test_conflict_suggests_same_faculty_capacity_safely"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-07",
@@ -1164,7 +1244,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-08",
@@ -1182,7 +1263,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_1_approved_shown_in_student_history"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-09",
@@ -1206,7 +1288,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-10",
@@ -1230,7 +1313,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-11",
@@ -1252,7 +1336,8 @@
         "apps.rooms.test_discovery.DiscoveryTests.test_academic_search_and_nearest_available_are_real"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-12",
@@ -1276,7 +1361,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-13",
@@ -1292,7 +1378,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-14",
@@ -1310,7 +1397,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_2_room_capacity_thirteen_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-15",
@@ -1328,7 +1416,25 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "rr05_mapping": [
+        "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+        "apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it"
+      ],
+      "manual_scope_limit": "AC-09.3 two cancellations Pass; independent preview count/reopening not observed; accepted follow-up, not a new independent Pass.",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement",
+      "rr05_execution": [
+        {
+          "test": "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        }
+      ]
     },
     {
       "id": "FR-16",
@@ -1348,7 +1454,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_3_deactivation_prevents_login"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-17",
@@ -1364,7 +1471,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "NFR-01",
@@ -1376,7 +1484,8 @@
       "evidence": "Evidence/Final/Performance/summary.json",
       "executed_matches": [],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "NFR-02",
@@ -1392,7 +1501,8 @@
         "apps.accounts.test_security.AccountSecurityTests.test_registration_rejects_external_and_duplicate_email"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "NFR-03",
@@ -1414,7 +1524,8 @@
         "apps.appointments.test_boundaries.BoundaryAndStateTests.test_history_is_private_and_topic_is_html_escaped"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "NFR-04",
@@ -1426,7 +1537,8 @@
       "evidence": "06_Validation/DEGERLENDIRME_KAYDI.md",
       "executed_matches": [],
       "final_status": "Pass",
-      "method": "Ekip tarafından bildirilen insan ölçümü"
+      "method": "Ekip tarafından bildirilen insan ölçümü",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "NFR-05",
@@ -1438,7 +1550,8 @@
       "evidence": "Evidence/Final/persistence.json",
       "executed_matches": [],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "NFR-06",
@@ -1458,7 +1571,8 @@
         "apps.appointments.test_boundaries.BoundaryAndStateTests.test_500_and_404_hide_internal_details"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "UC-01",
@@ -1482,7 +1596,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "UC-02",
@@ -1512,7 +1627,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "UC-03",
@@ -1532,7 +1648,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "UC-04",
@@ -1568,7 +1685,8 @@
         "apps.appointments.test_boundaries.BoundaryAndStateTests.test_pending_expires_at_start_and_approved_completes_at_end"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "UC-05",
@@ -1588,7 +1706,25 @@
         "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "rr05_mapping": [
+        "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+        "apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it"
+      ],
+      "manual_scope_limit": "AC-09.3 two cancellations Pass; independent preview count/reopening not observed; accepted follow-up, not a new independent Pass.",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement",
+      "rr05_execution": [
+        {
+          "test": "apps.rooms.test_management.ManagementTests.test_room_closure_requires_confirmation_with_reservation_count",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.rooms.test_management.ManagementTests.test_room_close_cancels_booking_and_reopening_does_not_restore_it",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        }
+      ]
     },
     {
       "id": "US-01",
@@ -1612,7 +1748,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-02",
@@ -1639,7 +1776,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_4_inactive_login_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-03",
@@ -1663,7 +1801,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_03_3_started_slots_not_selectable"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-04",
@@ -1693,7 +1832,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_04_5_team_over_capacity_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-05",
@@ -1717,7 +1857,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_05_3_foreign_reservation_cannot_be_cancelled"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-06",
@@ -1741,7 +1882,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_06_3_invalid_block_duration_and_hours_rejected"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-07",
@@ -1768,7 +1910,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_07_4_cancel_approved_two_hours_before"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-08",
@@ -1792,7 +1935,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_08_3_foreign_academic_cannot_approve"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-09",
@@ -1819,7 +1963,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_09_4_closed_room_cannot_be_booked"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-10",
@@ -1846,7 +1991,8 @@
         "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_10_4_faculty_and_date_filter"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "FR-18",
@@ -1869,7 +2015,31 @@
         "file": "gmail-real-confirmed.json",
         "scope": "Positive delivery, email verification and student login confirmed by user; existing automated negative tests preserved."
       },
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "rr05_mapping": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+        "apps.accounts.test_verification.EmailVerificationTests.test_verification_requires_a_password_different_from_registration"
+      ],
+      "approved_semantics": "New validated password, old password invalid; GET alone cannot verify; lock/inactive unchanged.",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement",
+      "rr05_execution": [
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_verification_requires_a_password_different_from_registration",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        }
+      ]
     },
     {
       "id": "FR-19",
@@ -1887,7 +2057,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "NFR-07",
@@ -1916,7 +2087,8 @@
         "file": "gmail-real-confirmed.json",
         "scope": "Positive delivery, email verification and student login confirmed by user; existing automated negative tests preserved."
       },
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-09",
@@ -1934,7 +2106,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-10",
@@ -1952,7 +2125,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-11",
@@ -1970,7 +2144,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_account_limit_survives_ip_rotation"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BR-12",
@@ -1992,7 +2167,8 @@
         "apps.accounts.test_migration_integration.AccountHistoryMigrationTests.test_upgrade_zeynep_database_preserves_unused_email_metadata"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "US-11",
@@ -2010,7 +2186,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-11.1",
@@ -2028,7 +2205,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-11.2",
@@ -2046,7 +2224,31 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "rr05_mapping": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+        "apps.accounts.test_verification.EmailVerificationTests.test_verification_requires_a_password_different_from_registration"
+      ],
+      "approved_semantics": "New validated password, old password invalid; GET alone cannot verify; lock/inactive unchanged.",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement",
+      "rr05_execution": [
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_verification_requires_a_password_different_from_registration",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        }
+      ]
     },
     {
       "id": "AC-11.3",
@@ -2064,7 +2266,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-11.4",
@@ -2082,7 +2285,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_resend_cooldown_and_invalidates_previous_link"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-11.5",
@@ -2100,7 +2304,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_unverified_session_and_service_are_blocked"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-11.6",
@@ -2118,7 +2323,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_email_change_invalidates_link"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-11.7",
@@ -2136,7 +2342,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_inactive_and_locked_account_state_is_preserved"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "AC-11.8",
@@ -2154,7 +2361,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_delivery_failure_does_not_verify_or_leak_exception"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "UC-06",
@@ -2172,7 +2380,31 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "rr05_mapping": [
+        "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
+        "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+        "apps.accounts.test_verification.EmailVerificationTests.test_verification_requires_a_password_different_from_registration"
+      ],
+      "approved_semantics": "New validated password, old password invalid; GET alone cannot verify; lock/inactive unchanged.",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement",
+      "rr05_execution": [
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_success_replay_and_hash_storage",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        },
+        {
+          "test": "apps.accounts.test_verification.EmailVerificationTests.test_verification_requires_a_password_different_from_registration",
+          "status": "Pass",
+          "evidence": "05_Dynamic_Testing/Evidence/Final/final-approved-regression.txt"
+        }
+      ]
     },
     {
       "id": "E-08",
@@ -2190,7 +2422,8 @@
         "apps.accounts.test_verification.EmailVerificationTests.test_invalid_tampered_and_expired_tokens"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     },
     {
       "id": "BG-05",
@@ -2208,7 +2441,8 @@
         "apps.accounts.test_profile_concurrency.VerificationRaceTests.test_two_confirmations_consume_once"
       ],
       "final_status": "Pass",
-      "method": "Önceden doğrulanmış teknik yürütme"
+      "method": "Önceden doğrulanmış teknik yürütme",
+      "employer_final_decision": "Kabul / 12.12.2026 joint statement"
     }
   ],
   "independent_uat": {
@@ -2287,5 +2521,6 @@
         "proof": "M-13–M-16 ve salt okunur SQLite JSON."
       }
     ]
-  }
+  },
+  "approval_evidence": "06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json"
 }

@@ -1,30 +1,26 @@
 # Nihai teslim takibi
 
-## Kanıtı doğrulanan işler
+Nihai teslim adayı — 12.12.2026
 
-- 12 Aralık 2026 ana dal adayı `1ec36f02475775aa686035b66323abeffed64936`, [CI koşusu](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48977094492) ve incelenen ZIP manifesti birbiriyle eşleşiyor. Uygulama ağacı `48d6b70de2189302948b318a79f87be2609d11b1`. Denetim dalı bu kaynaktan açıldı. PR'ın kendi kontrolleri GitHub'da izlenir.
-- Beş ilk kullanım sonucu, kaynak sınırları ve önceki teyitsiz kayıtlar [katılımcı kaydında](06_Validation/DEGERLENDIRME_KAYDI.md) ve [NFR-04 raporunda](06_Validation/NFR04_Kullanilabilirlik_Raporu.md) belgeli.
-- [Gmail teyidi](05_Dynamic_Testing/Evidence/Final/gmail-real-confirmed.json) kullanıcı bildirimiyle teslim, bağlantı doğrulaması ve girişin geçtiğini gösteriyor.
-- [Zeynep'in kişisel inceleme notu](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/3#issuecomment-7651934640) ile [Dilara'nın PR #4 onayı](https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/4#pullrequestreview-6306909030) raporlarda kayıtlı.
-- GitHub API'sine kimlik bilgisi olmadan yapılan istek 200 ve public döndürdü. Hoca için ayrı depo daveti gerekmiyor. Hocanın bağlantıyı açtığına dair kayıt bulunmuyor.
+İki işverenin 12.12.2026 ortak nihai kararı KABUL. SRS v1.0, RR-01–RR-05, CR-03 kapsamı ve KK-01–KK-09 yeniden değerlendirmesi onaylandı. Bu kayıt ortak beyana dayanır; imzalı belge değildir. Ayrı bireysel görüşler boş bırakıldı, geriye tarihli kayıt üretilmedi. Özgün ZIP ve 11 hash doğrulanan dosya özel arşivde değişmeden saklanır. GitHub kopyaları öğrenci numaraları/tam adlar çıkarılarak anonimleştirildi; kaynak ve kopya hashleri ayrıdır.
 
-| Referans | Commit | Rol |
-|---|---|---|
-| `v1.0` | `61ced3e` | Tarihsel ilk sürüm |
-| `v1.1` | `5927b26` | Tarihsel etiket |
-| `v1.1-teslim` | `a1699de` | Kullanılabilirlik eklenmiş ara paket |
-| `v1.1-teslim.1` | `1ec36f0` | Son incelenen ZIP ve ana dal temeli |
+Önceki Koşullu Kabul tarihsel karardır. Bağımsız UAT 881e8f3 üzerinde 5 Pass, 0 Fail, 0 Blocked, 0 Not Run olarak korunur. Yeniden değerlendirmede yeni bağımsız test yapılmadı. UAT-05 destekli keşif, manuel önizleme sayısı ve yeniden açma eksikleri; UAT-02 zaman damgası ve UAT-03 talep öncesi görsel eksikleri kabulü engellemeyen takiplerdir. Yeni bağımsız SMTP/HTTPS, yük veya yeniden başlatma testi iddiası yoktur.
 
-Teslimde depo, mevcut `v1.1` etiketi ve güncel paket SHA'sını açıkça belirtin. Yeni denetim PR'ı ana dala alındığında teslim için o birleşimin SHA'sı ve CI sonucu kullanılmalıdır.
+PR #22 ecf8036 tüm dosya ve katkılarıyla aday tabanıdır; önceki kendi dalı yalnız ileri taşındı. Uygulama ağacı 48d6b70de2189302948b318a79f87be2609d11b1 değişmedi. Onaylı SRS kimlikleri korunur. FR-18/AC-11.2/UC-06 yeni parola ve eski parola reddine; FR-15/UC-05 sayılı önizleme ve geri getirmeyen yeniden açmaya ayrıca eşlendi. AC-09.3 Pass ile bağımsız önizleme/yeniden açma yürütmesi aynı iddia değildir. RR-04 belge kapakları ve RR-05 geliştirici RTM eşitlemesi bu adayda tamamlandı; işverenin özgün geçmiş beyanı değiştirilmedi.
 
-## Açık işlemler
+Gerekli teknik kontrol: kayıt/doğrulama ve oda yönetimi 27 hedefli SQLite regresyonu Pass (13,430 sn), SMTP yeniden gönderilmedi. Önceki tam ölçümler PostgreSQL 197 Pass/3 Skip, SQLite 184 Pass/16 Skip; 21 Unit/176 Integration; aynı 20 System senaryosu Chromium ve Firefox'ta 20'şer Pass. Bu sayılara 27 tekrar eklenmez. Satır 1133/1190=%95,21; dal 229/272=%84,19; ayrı AST deyim 1060/1111=%95,41. Kaynak kod değişmedi; CI yeni adayda tekrar izlenecek. 26/26 güncel aday doğrulaması ve Windows 3 Pass/1 POSIX Skip önceki PR #22 kanıtı olarak korunur.
 
-1. Bağımsız beş UAT sonucu 5 Pass ve karar Koşullu Kabul olarak kaydedildi. [Kapanış tablosu](06_Validation/UAT_GELISTIRICI_YANITI.md) için işveren teyidi gerekiyor.
-2. CR-03 tarihli onay beyanı rapor s.18'de kayıtlı. Onaylı SRS v1.0 ve Requirements Review kapanış kaydı bekleniyor.
-3. Ekibin teslim kanalında final gönderimi ve 17 Aralık canlı sunumu.
+Gereksinim yürütme kapsamı özgün FR/NFR 23/23, CR-03 dahil 26/26. Geniş RTM 112/112 kanıt eşli; 110 teknik, 2 insan kaydı. Teste eşleme, yürütme ve Pass ayrı alanlardır; işveren Kabul kararı tek başına yeni test Pass üretmez. NFR-04 13e8b08 serisi 17,2/8,6/28,4 sn ortalamalar ve her görevde 5/5; görev hata adedi ölçülmedi. Eski seri ile birleştirilmedi. Ürün hata envanteri 13, CI kaydı 2; toplam 15/15 kapalı. Yoğunluk 13/1,473 = 8,83 hata/KLOC tarihli 1ec36f0 seçimine aittir.
 
-Görev başına hata adedi ölçülmedi. İlk plan ve kodun aynı ilk commit'te görünmesi tarihsel süreç sapması olarak denetimde yer alıyor. [Denetim ve puanlama](FINAL_AUDIT_REPORT.md).
+Ekip içi tahmin 92/100; öğretim üyesi notu değildir. Belgelenen onaylar puana işlendi; geliştirme öncesi review/STP kronolojisi, boş bireysel görüşler, destekli UAT kapsamı ve henüz yapılmamış 17.12.2026 sunumu nedeniyle 100 verilmedi. Nihai kabul, teknik izlemelerin hepsinin yeniden test edildiği anlamına gelmez.
 
-## Canlı sunum
+Mevcut v1.0=61ced3e257be59730860a3e1f221ae539ab5f9f8 ve v1.1=5927b26255672430cc3d2ff31dde4cd5c0c3e5b8 tarihsel referansları değiştirilmez. Nihai aday SHA bu belgelere ait commit ve ZIP manifestindedir. v1.1 eski sürüm olduğundan yeni final etiketi için kullanıcı/öğretim üyesi kararı gerekir; etiket taşınmadı. Repo kimlik bilgisi olmadan erişilebilir; hocanın bizzat açtığı doğrulanamaz.
 
-İzole demo veritabanını açın. Öğrenciyle rezervasyon ve randevu talebi oluşturun, akademisyenle talebi onaylayın. Canlı bir testi çalıştırıp başarılı CI sonucunu ve BUG-01 önce/sonra kanıtını gösterin. Ardından iki öğrenci kendi katkısını ve kalite metriklerini açıklasın. [Demo kurulumu](DEMO_DATA.md).
+Özgün UAT ZIP/PDF/ham görüntüler ile işveren ZIP'inin dış Isveren_Paket_Inceleme bağlantıları bu onay arşivinde yoktur. GitHub'da anonim özet ve hashler vardır; bu dış özgün dosyaların hepsinin tekrar görüldüğü iddia edilmez. DOCX özgünleri kişisel bilgiler nedeniyle yalnız özel arşivdedir. Bu adayda yeni özellik, arayüz, migration veya bağımsız onay üretilmedi.
+
+## Gerçek kalan işlemler
+
+- Final PR için yetkili kişinin merge kararı; otomatik merge yok.
+- Nihai aday SHA ile eski v1.1 ayrımının teslim metninde bildirilmesi; gerekirse yeni final etiketi kararı.
+- Ders kanalına dosya/repo gönderimi ve 17.12.2026 bireysel sunum.
+- İşverence kabulü engellemeyen KK takipleri iyileştirme listesinde; yeniden UAT/SRS onayı istenmez.

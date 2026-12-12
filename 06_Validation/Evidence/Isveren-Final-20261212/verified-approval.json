@@ -1,0 +1,173 @@
+{
+  "source_zip_sha256": "9f2c1662b20444c5d446b80353f0d90f811ed1813c203f4cf583f8090c13164d",
+  "originals_private": true,
+  "hash_entries_verified": 11,
+  "source_files": [
+    {
+      "file": "Eray_Bireysel_Inceleme.md",
+      "original_sha256": "e91fded9883d4ebd6d9e828359a09944f24271f519640d13d80ce4f7856ef4eb"
+    },
+    {
+      "file": "ISVEREN_ONAY_FORMU.md",
+      "original_sha256": "47030a914af6894f712a66a27bc030ee1c6bbcf10125ba08ed44443647c8fa73"
+    },
+    {
+      "file": "Nihai_Kabul_Kaydi.md",
+      "original_sha256": "5b9e6ffdc61ea198af210291dfa27bc4af8ea02ad324943239111b96d87da699"
+    },
+    {
+      "file": "Ortak_Inceleme_Kaydi.md",
+      "original_sha256": "1d8bf2a44e4b52b6493d58083766120a4f038a7781895b0df20c22ebeaecfcba"
+    },
+    {
+      "file": "README.md",
+      "original_sha256": "c3805b9442b88f9d672a69539caea5a745dd6d2a9ea28a1e55b1b24b7cac627c"
+    },
+    {
+      "file": "Requirements_Review.docx",
+      "original_sha256": "358c0e97db805ec88727b7380b795168e1b5332ed6dc17dadb46781f249ec55d"
+    },
+    {
+      "file": "Requirements_Review.pdf",
+      "original_sha256": "a3eec51a857849bf1f61536ee68ea9f1a7b7c27c464289c049a2ee082f49d8c3"
+    },
+    {
+      "file": "SRS_v1.0.docx",
+      "original_sha256": "5f5806214191745878e707b1cc131d52ce1f9b05f36e11e544d5ccd8bcd9a71f"
+    },
+    {
+      "file": "SRS_v1.0.pdf",
+      "original_sha256": "25a5ebe6247b07fada0c8e7743eaeae6c0650b71e95cd66efb5e621ffd7ae667"
+    },
+    {
+      "file": "Tunahan_Bireysel_Inceleme.md",
+      "original_sha256": "0e31072cf846f58e1c5a1bc2429bd48cd135d9d6b2b20568d0c9f4ad6486cb20"
+    },
+    {
+      "file": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "original_sha256": "f31bc88c2b7ce7ad15baa8420d1273bd2bea705b728e3b6408ebdfa7881b128c"
+    }
+  ],
+  "public_copy_rule": "Student numbers and full personal names redacted; original PDFs/DOCX/MD remain unchanged in private archive. Public PDF hashes differ from approved originals for this reason.",
+  "public_hashes": {
+    "Requirements_Review.pdf": "b713471a3e1ff1738f41d5d6baa4da83a8dc0c0a5ec9a5aa7e0848f7590a5ed6",
+    "Tunahan_Bireysel_Inceleme.md": "92bcc3c1a1a6c3cccb4775558c87e691e0cf833c406c36b3142939afba2d4fdb",
+    "Eray_Bireysel_Inceleme.md": "992956f343496e306d5a68cf819de476ad829462b93fceadd9cd5cc870d16aa0",
+    "README.md": "0bbecf8f9598828a1e4843b1543e404f5d66501ce5de52f69323e2c73e11eebc",
+    "Nihai_Kabul_Kaydi.md": "f0db2e8abc270f53b5d335c04be301356bd58c8cf3951c053355d353117b908f",
+    "YENIDEN_DEGERLENDIRME_FORMU.md": "e0cfc92fccbbb0b5a901a1a3facc83d6c324c08ead9109d2586f9b6fc5a26b12",
+    "Ortak_Inceleme_Kaydi.md": "c6ea54ca92b5ee6284530cb743f61646f89943ebb99d4dfd72f11d14627c4280",
+    "ISVEREN_ONAY_FORMU.md": "57933a58ef50f48c915c3c5c1266c94a0ab451a65e4668652161f923da77ec67",
+    "SRS_v1.0.pdf": "2b5325265f597a0861185f22bd40d4a784517377774b2e9e0450a6a81bbfd41d"
+  },
+  "decision": "Kabul",
+  "decision_date": "12.12.2026",
+  "declaration": "joint employer statement, not signed document",
+  "new_independent_test": false,
+  "uat": {
+    "pass": 5,
+    "fail": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "tested_commit": "881e8f362557131e1dd1f9be2fd8e1003f57c320"
+  },
+  "external_references": [
+    {
+      "source": "README.md",
+      "target": "../Eray_Tuna_Isveren_Onay_Paketi.zip",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "README.md",
+      "target": "../Isveren_Paket_Inceleme/",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "README.md",
+      "target": "../Isveren_Paket_Inceleme/README.md",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "README.md",
+      "target": "../Isveren_Paket_Inceleme/PAKET_MANIFEST.json",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "README.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/CI_BAGLANTILARI.md",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "README.md",
+      "target": "../Fakülte%20Çalışma%20Odası%20ve%20Akademisyen%20Randevu%20Sistem%20Gereksinimleri.docx",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "README.md",
+      "target": "../UAT_Final_Delivery.zip",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "README.md",
+      "target": "../VV%20FinalProjesi%20Yonerge.pdf",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "Nihai_Kabul_Kaydi.md",
+      "target": "../UAT_Final_Delivery/UAT_Report.pdf",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/06_Validation/NFR04_Kullanilabilirlik_Raporu.md",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/05_Dynamic_Testing/Evidence/Final/firefox.txt",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/05_Dynamic_Testing/Evidence/Final/smtp-postgres.txt",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/05_Dynamic_Testing/Evidence/Final/Performance/summary.json",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/05_Dynamic_Testing/Evidence/Final/persistence.json",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/05_Dynamic_Testing/Evidence/Final/gmail-real-confirmed.json",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/06_Validation/Evidence/UAT-20261212/verified-uat.json",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/04_Test_Kanitlari/06_Validation/UAT_GELISTIRICI_YANITI.md",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "YENIDEN_DEGERLENDIRME_FORMU.md",
+      "target": "../Isveren_Paket_Inceleme/03_Isveren_Onaylari/ISVEREN_ONAY_FORMU.md",
+      "status": "external package reference; not contained in employer ZIP"
+    },
+    {
+      "source": "ISVEREN_ONAY_FORMU.md",
+      "target": "../UAT_Final_Delivery/UAT_Report.pdf",
+      "status": "external package reference; not contained in employer ZIP"
+    }
+  ],
+  "approved_identifiers_present_in_rtm": 99,
+  "source_application_unchanged_from_pr22": true
+}
