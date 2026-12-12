@@ -15,3 +15,23 @@ Riskler: e-posta bombardımanı (IP/hesap limiti), token ifşası (URL fragmenti
 Doğrulama: EP, 24 saat ve 60 saniye BVA, karar tablosu ve durum geçişi; token bozulması/replay/adres değişimi/teslim hatası/rol ve CSRF/PG yarışları. Ham sonuçlar Evidence/Stage3 altında; bağımsız insan kabulü beklenir.
 
 Doğrulama durumu öğrenci oturum hash’ine bağlanır. False/True değişimi eski oturumları geçersizleştirir; doğrulama öncesi oturum sahiplik onayıyla doğrudan yetki kazanmaz. Kullanıcı yeniden giriş yapar; mevcut kilit kontrolü çalışır. Akademisyen/yönetici oturum hash kuralı değişmez.
+
+## Son SMTP hazırlığı - 12.12.2026
+
+Django SMTP backend korunur. 587 STARTTLS/465 SSL ayarları ayrıldı; üretimde ikisinin kapalı/açık olması reddedilir. Doğrulama maili yeni parola adımını açıklar. Token/kilit/limit kuralları değişmez. SMTP transport ve doğrulama testleri 21 Pass; bunlar gerçek teslim değildir. Harici hesap/gönderen ve alıcı kutusu erişimi sağlanmadığı için inbox teslimi Not Run. Şifre sıfırlama/bildirim eklenmedi. README kurulum ve gerçek teslim kayıt adımlarını içerir.
+
+UAT paketinin gönderildiği kullanıcı tarafından bildirildi. Gönderilen ZIP’in SHA/manifesti ve tarih beyanı henüz iletilmedi; sürüm tahmin edilmez. Mevcut eski paket üzerine yeni gönderim yapılmış sayılmaz. Bu sürümde yeniden test kapsamı: yeni kayıt/doğrulama/yeniden gönderim/hatalı teslim ve TLS yapılandırması. UAT-01–05 iş kuralları değişmedi; yeni sürüme kabul aktarılırsa bu beş senaryonun kısa regresyonu ve ek CR-03 doğrulaması istenir.
+
+## Gerçek teslim teyidi
+
+Gerçek Gmail SMTP sonucu - 12.12.2026
+
+CR03-SMTP-REAL-01: Pass. 5e9286e sürümünde normal öğrenci kayıt formundan Gmail SMTP (587 STARTTLS) gönderimi yapıldı; uygulama gönderim hatası göstermedi. Kullanıcı iletinin Gmail kutusuna ulaştığını, bağlantıyla adresini doğruladığını ve öğrenci hesabıyla giriş yaptığını bu görüşmede teyit etti. Posta kutusu, doğrulama ve giriş sonucunun kaynağı kullanıcı teyididir; otomasyonun posta kutusunu okuduğu iddia edilmez. Tam tamamlanma saati ve teslim gecikmesi ölçülmedi. Adres, parola, token veya SECRET_KEY raporlanmaz. Kanıt: Evidence/Final/gmail-real-confirmed.json.
+
+Geçerli/geçersiz/süresi dolmuş/tekrar token, kilit/pasiflik ve yeniden gönderme testleri korunur. Yeni gerçek kutu denemesi yalnız geçerli kayıt-link-giriş akışıdır; diğer negatif senaryolar mevcut otomatik testlerde Pass. Yerel gizli anahtar yalnız özel .env içinde yenilendi; Git/ZIP dışında kaldı. Bu raporlama güncellemesinde üretim kodu değişmedi.
+
+Korunan sonuçlar: PostgreSQL 197 Pass / 3 Skip / 0 Fail; SQLite 184 Pass / 16 Skip / 0 Fail (200 keşif). 21 Unit, 176 Integration ve 20 farklı System senaryosu. Dört ayrı yerel ayar testi Pass. PR #7 CI #38/#39 bütün işleriyle success. Satır %95,21, dal %84,19; ayrı AST deyim 1060/1111 = %95,41. Yöntem ve sınırlar korunur. Gerçek SMTP senaryosu 200 otomatik testin içine tekrar eklenmez; bir ayrı gerçek teslim doğrulamasıdır.
+
+Bağımsız UAT hâlâ 5 Not Run. Eray/Tuna sonuçları ve işveren SRS/Review/CR-03 onayları gelmedi. SMTP kullanıcı teyidi işveren kapsam onayı veya bağımsız UAT değildir. NFR-04 süreleri korunur; ilk kullanım, yardımsızlık, tarih/sürüm ve geri bildirim teyitleri eksiktir. Hoca erişimi kimliği ve bireysel sunum teyitleri açık kalır.
+
+Tahmini değerlendirme 81/100: System ve fonksiyonel olmayan testler 5/7 yerine 6/7. Yalnız gerçek SMTP teslimi/doğrulama kanıtı için +1; NFR-04 eksikliği nedeniyle tam puan verilmez. Diğer 14 kriter değişmedi, aynı kanıt tekrar puanlanmadı. Nihai not öğretim üyesine aittir.

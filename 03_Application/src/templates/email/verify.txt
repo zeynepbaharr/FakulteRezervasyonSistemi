@@ -1,5 +1,5 @@
 ISUBÜ Kampüs Rezervasyon Sistemi
-E-posta adresinizi doğrulamak için bağlantıyı açıp onaylayın:
+E-posta adresinizi doğrulamak için bağlantıyı açın ve kayıt sırasında kullandığınızdan farklı yeni bir şifre belirleyin:
 {{ link }}
 Geçerlilik: {{ hours }} saat. Bu kaydı siz başlatmadıysanız mesajı dikkate almayın.
 Bu uygulama akademik bir prototiptir; üniversitenin resmî hizmeti değildir.

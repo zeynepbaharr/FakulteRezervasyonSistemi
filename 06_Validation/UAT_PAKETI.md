@@ -40,3 +40,7 @@ Ek CR-03 kontrolü: yeni öğrencinin ilk parolası ile link doğrulaması sonra
 ## Gönderilecek kısa mesaj
 
 “Merhaba, final projemizin bağımsız kabul testi için kurulum ve beş senaryoyu ekte paylaşıyoruz. Lütfen belirtilen sürümde, yönlendirmemiz olmadan uygulayıp gerçek sonuçları, geri bildirimleri ve kabul kararınızı forma kaydeder misiniz? Teknik sorun olursa senaryoyu Blocked işaretleyip ortamı not edebilirsiniz. Süreçte karşılaştığınız hataları silmeden paylaşmanızı rica ediyoruz.”
+
+## Gönderilen sürüm ve sonraki değişiklik
+
+Eray ve Tuna’ya gönderildiği kullanıcı tarafından bildirildi. Gerçek gönderim tarihi ve gönderilen ZIP manifest SHA’sı teyit bekler. Bu dosyanın yeni sürümü eski gönderilen paketi tanımlamaz. SMTP ayarı/mail metni güncellemesi CR-03 ekini etkiler; UAT-01–05 iş kuralları değişmedi. Kabul yeni sürüme taşınacaksa beş akış için kısa regresyon ve CR-03 tekrar kontrolü gerekir. Bağımsız sonuçlar henüz gelmedi.

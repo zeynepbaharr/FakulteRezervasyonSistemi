@@ -951,7 +951,12 @@
       "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_2_non_student_domain_rejected",
       "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_01_3_seven_character_password_rejected"
     ],
-    "final_status": "Pass"
+    "final_status": "Pass",
+    "real_environment_evidence": {
+      "test_id": "CR03-SMTP-REAL-01",
+      "file": "gmail-real-confirmed.json",
+      "scope": "Positive registration, email verification and student login; mailbox and final login confirmed by user."
+    }
   },
   {
     "id": "FR-02",
@@ -966,7 +971,12 @@
     "executed_matches": [
       "apps.appointments.test_acceptance.AcceptanceCriteriaTests.test_ac_02_1_academic_home"
     ],
-    "final_status": "Pass"
+    "final_status": "Pass",
+    "real_environment_evidence": {
+      "test_id": "CR03-SMTP-REAL-01",
+      "file": "gmail-real-confirmed.json",
+      "scope": "Positive registration, email verification and student login; mailbox and final login confirmed by user."
+    }
   },
   {
     "id": "FR-03",
@@ -1735,7 +1745,12 @@
     "executed_matches": [
       "apps.accounts.test_verification.EmailVerificationTests.test_registration_creates_unverified_account_and_both_email_parts"
     ],
-    "final_status": "Pass"
+    "final_status": "Pass",
+    "real_environment_evidence": {
+      "test_id": "CR03-SMTP-REAL-01",
+      "file": "gmail-real-confirmed.json",
+      "scope": "Positive delivery, email verification and student login confirmed by user; existing automated negative tests preserved."
+    }
   },
   {
     "id": "FR-19",
@@ -1775,7 +1790,12 @@
       "apps.accounts.test_verification.EmailVerificationTests.test_resend_cannot_target_another_person_from_anonymous_or_own_session",
       "apps.accounts.test_verification.EmailVerificationTests.test_verification_expires_preproof_session_and_does_not_bypass_login_lock"
     ],
-    "final_status": "Pass"
+    "final_status": "Pass",
+    "real_environment_evidence": {
+      "test_id": "CR03-SMTP-REAL-01",
+      "file": "gmail-real-confirmed.json",
+      "scope": "Positive delivery, email verification and student login confirmed by user; existing automated negative tests preserved."
+    }
   },
   {
     "id": "BR-09",
