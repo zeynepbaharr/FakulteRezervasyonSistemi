@@ -1,5 +1,21 @@
 # Final teslim takibi — 12.12.2026
 
+## Güncel kullanılabilirlik ve teslim durumu
+
+- Beş ilk kullanıcı, üç görevin her birini yardımsız ve 180 saniye içinde tamamladı. NFR-04 ve BG-02 süre ve tamamlama eşikleri karşılandı. Hata adetleri ayrıca ölçülmedi. [Katılımcı kaydı](06_Validation/DEGERLENDIRME_KAYDI.md#nfr-04-kullanılabilirlik-ölçümü).
+- Bağımsız UAT sonuçları ve kabul kararı ile Eray ve Tuna'nın SRS v1.0, gereksinim incelemesi ve CR-03 onayları bekleniyor.
+- Güncel teslim commit'i ve CI bilgisi ZIP manifestinde belirtilir. `v1.1` tarihsel sürüm etiketi olarak saklanır.
+
+Önceki bölümler önceki denetim anlarının kaydıdır. Güncel NFR-04 sonuçları bu ilk bölümde ve final PDF eklerindedir.
+
+### 17 Aralık canlı sunumu
+
+1. Ayrı demo veritabanını [demo kurulumuyla](DEMO_DATA.md) hazırlayın. Öğrenci, akademisyen ve yönetici girişini önceden deneyin.
+2. Öğrenci hesabıyla oda rezervasyonu ve akademisyen randevusu talebi oluşturun. Akademisyen hesabıyla talebi onaylayın.
+3. Bir rezervasyon veya randevu testini canlı çalıştırın ve teslim SHA’sının CI sonucunu açın.
+4. BUG-01 için başarısız CI kaydını ve düzeltme sonrası sonucu karşılaştırın. Kalite metriklerinden kapsam, performans ve kullanılabilirlik sonuçlarını gösterin.
+5. Zeynep ve Dilara kendi katkılarını ve testlerini [bireysel katkı raporu](08_Final_Assessment/Individual_Contributions.pdf) üzerinden ayrı ayrı teyit etsin ve anlatsın.
+
 ## Güncel gerçek SMTP teyidi
 
 Gerçek Gmail SMTP sonucu - 12.12.2026

@@ -1,5 +1,7 @@
 # Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi
 
+> **12 Aralık 2026 teslim güncellemesi.** Beş ilk kullanıcı, üç görevin her birini yardım almadan ve 180 saniye içinde tamamladı. [Katılımcı sonuçları](06_Validation/DEGERLENDIRME_KAYDI.md#nfr-04-kullanılabilirlik-ölçümü) ve [final teslim takibi](FINAL_TESLIM_TAKIP.md) günceldir. Bağımsız UAT ile işveren onayları bekleniyor. Tarihsel `v1.1` etiketi ve güncel kanıt paketi SHA’sı teslim manifestinde ayrı belirtilir. Aşağıdaki durum bölümleri tarihlidir.
+
 > Güncel main: `bf34186`; PR #5 birleştirildi, PR #2/#4 kapalı. Main CI #32 başarılı. Uygulama/test ağacı korunur; bağımsız UAT sonuçları bekleniyor. Güncel kayıt FINAL_AUDIT_REPORT.md başındadır; önceki açık PR ifadeleri tarihsel kayıttır.
 
 ## Nihai teslim adayı — 12.12.2026

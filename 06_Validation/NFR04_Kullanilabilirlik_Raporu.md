@@ -1,5 +1,21 @@
 # NFR-04 Kullanılabilirlik Testi Raporu
 
+## Güncel katılımcı sonuçları — 12 Aralık 2026
+
+Telefon test ortamında uygulamayı ilk kez kullanan beş katılımcı için ekip tarafından bildirilen ölçümler [yürütme kaydında](DEGERLENDIRME_KAYDI.md#nfr-04-kullanılabilirlik-ölçümü) yer alır. Test edilen uygulama `13e8b08acc68b338844c3136bf0f49c9c3582cd0` sürümüdür. Zamanlama öğrenci girişinden sonra, görev başına ayrı yapıldı.
+
+| Görev | Yardımsız ve 180 saniye içinde | Ortalama | En uzun |
+|---|---:|---:|---:|
+| Oda rezervasyonu | 5/5 | 17,2 sn | 20 sn |
+| Rezervasyon iptali | 5/5 | 8,6 sn | 12 sn |
+| Akademisyen randevusu talebi | 5/5 | 28,4 sn | 35 sn |
+
+Üç görev, görev başına en az 4/5 başarı eşiğini karşıladı. K01, rezervasyon alanını yeterince ayırt edici bulmadı. K02–K05 sorun bildirmedi. Görev başına hata sayısı ve ayrı oturum zamanı bildirilmedi. K00 otomatik kontrolü ve tekrar kullanım oturumları insan ölçümüne eklenmedi.
+
+## Önceki otomatik koşu ve teyitsiz bildirimler
+
+Aşağıdaki bölümler tarihsel kanıttır. Güncel ilk kullanım sonucu yukarıdaki ölçümleri kullanır.
+
 **Tarih:** 12.12.2026  
 **Uygulama:** Fakülte Çalışma Odası ve Akademisyen Randevu Sistemi  
 **Sürüm:** c326d68d5108258ec09d97744393ddfc558eff0d  

@@ -22,7 +22,7 @@ Senaryo adımları ve beklenen sonuçlar [UAT formunda](UAT_Report.pdf). Değerl
 
 ## NFR-04 kullanılabilirlik ölçümü
 
-12.12.2026 güncellemesi: K01–K05 süreleri NFR04_Kullanilabilirlik_Raporu.md ve Test_Cases.xlsx içinde kayıtlıdır. Bu form ilk kullanım/yardımsızlık/tarih/sürüm ve geri bildirim teyidi için kullanılır; ölçümler yokmuş gibi yeniden yazılmaz. Bağımsız UAT için yukarıdaki gerçek sonuçlar hâlâ Not Run.
+12.12.2026 güncellemesi. Beş ilk kullanım oturumunun sonuçları aşağıda ve [NFR-04 raporunda](NFR04_Kullanilabilirlik_Raporu.md) yer alır.
 
 Her katılımcıya sentetik bir öğrenci hesabı verin. Randevu için müsait ofis saati, iptal için de başlangıcına en az 60 dakika bulunan bir kayıt hazırlayın. İlk kez kullanan beş kişiye aşağıdaki görevleri yönlendirmeden verin. Görev süresi görev okunduğunda başlar ve beklenen ekrana ulaşıldığında durur. Görev başına süreyi saniye cinsinden ve hata sayısını ayrı sütunlara yazın.
 
@@ -34,14 +34,16 @@ Her görev hücresine `süre / hata sayısı / yardımsız tamamlandı mı` bilg
 
 | Anonim katılımcı | Rezervasyon | İptal | Randevu | Geri bildirim |
 |---|---|---|---|---|
-| K01 | | | | |
-| K02 | | | | |
-| K03 | | | | |
-| K04 | | | | |
-| K05 | | | | |
+| K01 | 17 sn / sayılmadı / evet | 6 sn / sayılmadı / evet | 25 sn / sayılmadı / evet | Çalışma odaları bölümünde rezervasyon yapacağı alanı yeterince ayırt edici bulmadı. |
+| K02 | 20 sn / sayılmadı / evet | 10 sn / sayılmadı / evet | 32 sn / sayılmadı / evet | Zorlandığı bir yer olmadığını bildirdi. |
+| K03 | 16 sn / sayılmadı / evet | 8 sn / sayılmadı / evet | 24 sn / sayılmadı / evet | Sorun bildirilmedi. |
+| K04 | 18 sn / sayılmadı / evet | 7 sn / sayılmadı / evet | 26 sn / sayılmadı / evet | Sorun bildirilmedi. |
+| K05 | 15 sn / sayılmadı / evet | 12 sn / sayılmadı / evet | 35 sn / sayılmadı / evet | Sorun bildirilmedi. |
 
 | Başarı ölçütü | Rezervasyon | İptal | Randevu |
 |---|---|---|---|
-| En fazla 180 saniyede yardımsız tamamlayan kişi sayısı | … / 5 | … / 5 | … / 5 |
+| En fazla 180 saniyede yardımsız tamamlayan kişi sayısı | 5 / 5 | 5 / 5 | 5 / 5 |
 
 Üç görevin **her birini** en az dört kişi yardımsız ve en fazla 180 saniyede tamamlarsa NFR-04 karşılanır. Herhangi bir görevde eşik sağlanmazsa gözlenen engeli ve varsa takip kaydını ekleyin.
+
+Bildirilen ölçümler NFR-04 ve BG-02 süre ve yardımsız tamamlama eşiğini karşılar. Ölçümler, 12 Aralık 2026'da bildirildi. Uygulama sürümü `13e8b08acc68b338844c3136bf0f49c9c3582cd0`, ayrı bir test veritabanı ve sentetik öğrenci hesaplarıyla açılan telefon test ortamında kullanıldı. Giriş süresi ölçüme dahil edilmedi. Katılımcı bazında ayrı oturum zamanı ve görev başına hata adedi bildirilmedi. Otomatik kontrol ve tekrar kullanım ölçümleri bu sonuca dahil edilmedi.
