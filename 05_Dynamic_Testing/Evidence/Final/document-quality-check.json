@@ -1,0 +1,1219 @@
+{
+  "date": "2026-12-12",
+  "main_baseline": "cac06977943f95adf7e92ff0e5ab1191b9459ebc",
+  "baseline_tag": "v1.1-teslim.2",
+  "employer_final_decision": "Kabul",
+  "new_independent_uat": false,
+  "current_main_ci": [
+    {
+      "id": 48996964499,
+      "run_number": 54,
+      "event": "push",
+      "head_sha": "cac06977943f95adf7e92ff0e5ab1191b9459ebc",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48996964499",
+      "jobs": [
+        {
+          "name": "browsers (firefox)",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "name": "test",
+          "conclusion": "success",
+          "status": "completed"
+        },
+        {
+          "name": "browsers (chromium)",
+          "conclusion": "success",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "github_pr_merge_records": {
+    "22": {
+      "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/22",
+      "merged": true,
+      "merge_commit_sha": "6fc15f747a1241e2b5e69b919bf1b8354337394c",
+      "author": "zeynepbaharr"
+    },
+    "23": {
+      "html_url": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/pull/23",
+      "merged": true,
+      "merge_commit_sha": "cac06977943f95adf7e92ff0e5ab1191b9459ebc",
+      "author": "Dilara-Bebek"
+    }
+  },
+  "stp_chronology": "İlk Git kaydı 61ced3e (10.12.2026 12:58:57 +03:00), çalışan uygulamayı, STP ve test tasarımlarını birlikte içerir. STP/Test Cases sonraki kayıtları 5927b26 (13:14:43) ve e1f79a5 (16:57:07) üzerindedir. Geliştirme öncesine ait bağımsız, tarihli STP/test tasarımı kanıtı bulunamadı. Belge iç tarihi veya PDF oluşturma metadatası, önceden hazırlanmış olduğunu kanıtlamaz. Süreç sapması: planlama önceliği doğrulanamıyor; geçmiş yeniden yazılmadı.",
+  "uat_missing_evidence": "Özgün UAT_Final_Delivery.zip (kayıtlı SHA-256 4440dab90134c44e745a653d2a62dd7001de80dd3b1d49ead9523ff4e441e8c6) yerel erişilebilir arşivlerde bulunamadı; yeniden açılıp incelendiği iddia edilmez. ecf8036 içindeki verified-uat.json ve anonim yürütme CSV’si tekrar incelendi. UAT-02: iptal isteğinin ayrı zaman damgası yok. UAT-03: talep öncesi form görseli yok. UAT-05: destekli işlem keşfi; manuel önizleme sayısı ve yeniden açma gözlemi yok. Geliştirici oda yönetimi testleri 27 Pass kaydının alt kümesidir; bağımsız insan kanıtı yerine kullanılmaz.",
+  "task_error_counts": "Not measured; not zero",
+  "source_and_ci_unchanged": true,
+  "new_technical_tests": false,
+  "visual_review": "17 updated PDF fronts and 3 workbook status sections rendered and inspected; historical pages labelled",
+  "documents": [
+    {
+      "file": "01_Requirements/ISVEREN_ONAY_FORMU.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "01_Requirements/Project_Vision.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "01_Requirements/Requirements_Review.pdf",
+      "scope": "delivery_document",
+      "pages": 5,
+      "readable": true
+    },
+    {
+      "file": "01_Requirements/SRS.pdf",
+      "scope": "delivery_document",
+      "pages": 17,
+      "readable": true
+    },
+    {
+      "file": "01_Requirements/SRS_CR03_Revision.pdf",
+      "scope": "delivery_document",
+      "pages": 4,
+      "readable": true
+    },
+    {
+      "file": "01_Requirements/SRS_v0.1.pdf",
+      "scope": "delivery_document",
+      "pages": 4,
+      "readable": true
+    },
+    {
+      "file": "01_Requirements/SRS_v1.0.pdf",
+      "scope": "delivery_document",
+      "pages": 17,
+      "readable": true
+    },
+    {
+      "file": "01_Requirements/Use_Case_Specs.pdf",
+      "scope": "delivery_document",
+      "pages": 3,
+      "readable": true
+    },
+    {
+      "file": "01_Requirements/User_Stories.pdf",
+      "scope": "delivery_document",
+      "pages": 5,
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Denetim_Traceability.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Improvement_Traceability.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Integration_Traceability.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Risk_Analysis.xlsx",
+      "scope": "delivery_document",
+      "formula_count": 12,
+      "formulas_preserved": true,
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Software_Test_Plan.pdf",
+      "scope": "delivery_document",
+      "pages": 4,
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Stage3_Traceability.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Test_Cases.xlsx",
+      "scope": "delivery_document",
+      "formula_count": 6,
+      "formulas_preserved": true,
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Test_Data/scenarios.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "02_Test_Planning/Traceability_Matrix.xlsx",
+      "scope": "delivery_document",
+      "formula_count": 22,
+      "formulas_preserved": true,
+      "readable": true
+    },
+    {
+      "file": "03_Application/tests/reference/zeynep-987ea96/README.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Code_Review_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/bandit-after.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/bandit-before.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/bandit-production-after.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/bandit-production-before.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/cc-after.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/cc-before.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/mi-after.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/mi-before.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/raw-after.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/raw-before.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/ruff-after.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/Improvement/ruff-before.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/bandit-v1.0.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/bandit-v1.1.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/radon-cc-v1.0.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/radon-cc-v1.1.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/radon-mi-v1.0.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/radon-mi-v1.1.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/radon-raw-v1.0.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/radon-raw-v1.1.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/ruff-v1.0.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Evidence/ruff-v1.1.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Improvement_Review.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "04_Static_Verification/Static_Analysis_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 1,
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/final-html/status.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/final.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/improvement-after.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/improvement-before.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/improvement-html/status.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/integration-html/status.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/integration.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/smtp-final.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/stage3-html/status.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/stage3.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/v1.0.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/v1.1-PostgreSQL.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Coverage_Report/v1.1.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/AdminFilters/visual-smoke.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Asama4/coverage-summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/CI-F401/coverage-summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/CI-F401/github-failed-runs.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final-main-cc23887/coverage.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final-main-cc23887/summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/Performance/summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/ci-5444942.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/document-checks.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/environment.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/github-reviews.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/github-snapshot.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/gmail-real-confirmed.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/main-merge-bf34186.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/package-runtime.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/package-validation.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/pdf-review-manifest.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/persistence.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/record-form-check.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/requirement-results.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/review-closure-20261212.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/statement-ast.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/statement-method-check.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/statement-opcode.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/static-metrics.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/tests-by-level.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Final/uat-original-manifest.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Improvement/Performance-Incomplete/summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Improvement/Performance/summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Improvement/browser-chrome.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Improvement/browser-firefox.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Improvement/postgresql.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Improvement/secret-scan.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Improvement/source-manifest.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Improvement/sqlite.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/Performance/summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/account-reviewed-sqlite.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/backend-sqlite.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/bandit-production-integration.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/baseline-sqlite.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-admin-extended.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-initial.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/browser-chrome-reviewed.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/browser-firefox-admin-extended.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/browser-firefox-initial.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/browser-firefox-reviewed.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/combined-sqlite-initial.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/environment.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/postgresql-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/postgresql-initial.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/postgresql-reviewed.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/provenance-audit.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/ruff.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Integration/sqlite-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/Demo-Initial/smoke.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/Demo/smoke.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/Performance-Session/summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/Performance/summary.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/account-label-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/bandit-production-complete.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/bandit-production-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/bandit-production-release.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/bandit-production-stage3.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/baseline.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/chrome-accepted.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/chrome-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/chrome-release.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/chrome-reviewed.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/chrome-session-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/chrome.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/compact-chrome.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/compact-firefox.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/contrast.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/discovery-race-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/discovery.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/document-qa.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/firefox-accepted.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/firefox-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/firefox-release.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/firefox-reviewed.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/firefox-session-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/first.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/official-colors.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/postgresql-complete.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/postgresql-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/postgresql-release.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/postgresql-reviewed.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/postgresql-session-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/postgresql.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/ruff.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/second.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/source-manifest.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/sqlite-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/sqlite-release.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/sqlite-session-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/ui-backend.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/verification-chrome.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/Stage3/verification-final.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/Demo/smoke.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/chrome-initial-preview-error.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/chromium-dark.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/chromium-light.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/firefox-dark.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/firefox-initial-preview-error.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/firefox-light.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/postgres.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI31/sqlite.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI32/visual-smoke.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Evidence/UI33/visual-smoke.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/INTEGRATION_TEST_REPORT.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Integration_Test_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/System_Test_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "05_Dynamic_Testing/Unit_Test_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "06_Validation/DEGERLENDIRME_KAYDI.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/Eray_Bireysel_Inceleme.md",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/ISVEREN_ONAY_FORMU.md",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/Nihai_Kabul_Kaydi.md",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/Ortak_Inceleme_Kaydi.md",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/README.md",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/Requirements_Review.pdf",
+      "scope": "source_evidence",
+      "pages": 4,
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/SRS_v1.0.pdf",
+      "scope": "source_evidence",
+      "pages": 17,
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/Tunahan_Bireysel_Inceleme.md",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/YENIDEN_DEGERLENDIRME_FORMU.md",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/Isveren-Final-20261212/verified-approval.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/NFR04-20261212/automatic-results.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/UAT-20261212/README.md",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Evidence/UAT-20261212/verified-uat.json",
+      "scope": "source_evidence",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/NFR04_Kullanilabilirlik_Raporu.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/UAT_GELISTIRICI_YANITI.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/UAT_PAKETI.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/UAT_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "06_Validation/UAT_SENARYO_KARSILASTIRMASI.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "06_Validation/Usability_Test_Plan.pdf",
+      "scope": "delivery_document",
+      "pages": 3,
+      "readable": true
+    },
+    {
+      "file": "07_Defect_Management/Bug_Report.xlsx",
+      "scope": "delivery_document",
+      "formula_count": 6,
+      "formulas_preserved": true,
+      "readable": true
+    },
+    {
+      "file": "07_Defect_Management/CI_F401_FIX.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "07_Defect_Management/CR-03_EMAIL_VERIFICATION.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "07_Defect_Management/Change_Request.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "07_Defect_Management/Change_Request_CR03.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "07_Defect_Management/Denetim_Issue_Kanitlari.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "07_Defect_Management/Regression_Test_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/AI_Usage_Declaration.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/Denetim_Metrikleri.json",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/IMPROVEMENT_ASSESSMENT.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/INTEGRATION_REVIEW.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/Individual_Contributions.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/Quality_Metrics_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/Stage3_Verification_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/TEAM_HANDOFF.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "08_Final_Assessment/VV_Summary_Report.pdf",
+      "scope": "delivery_document",
+      "pages": 2,
+      "readable": true
+    },
+    {
+      "file": "AI_USAGE_LOG.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "ASAMA4_FINAL_DURUM_RAPORU.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "CODE_REVIEW_PR2.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "DELIVERABLE_CHECKLIST.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "DEMO_DATA.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "DEVELOPMENT_ROADMAP.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "EMAIL_VERIFICATION_REPORT.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "FINAL_AUDIT_REPORT.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "FINAL_TESLIM_TAKIP.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "KALAN_INSAN_GOREVLERI.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "PROJECT_ANALYSIS.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "README.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "REQUIREMENTS_GAP_ANALYSIS.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "TEAM_TASK_DISTRIBUTION.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "TECHNICAL_ARCHITECTURE_PLAN.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "UI_UX_IMPROVEMENT_REPORT.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "UI_VISUAL_REVIEW.md",
+      "scope": "delivery_document",
+      "readable": true
+    },
+    {
+      "file": "VV FinalProjesi Yonerge (4).pdf",
+      "scope": "delivery_document",
+      "pages": 9,
+      "readable": true
+    }
+  ],
+  "errors": []
+}
