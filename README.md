@@ -33,9 +33,9 @@ PostgreSQL'e özgü eş zamanlılık testleri için örnek ayarları ve [CI yap�
 | Kapsam | Satır 1133/1190 (%95,21), dal 229/272 (%84,19), ayrı AST deyim 1060/1111 (%95,41) |
 | NFR-04 ve BG-02 | İlk kullanım bildiriminde görev başına 5/5, yardımsız ve ≤180 saniye. Hata sayıları ölçülmedi. |
 | Gerçek SMTP | Gmail teslimi, doğrulama ve giriş kullanıcı teyidiyle başarılı. |
-| Bağımsız UAT | 5 senaryo yürütülmedi. Gerçek değerlendirici sonuçları bekleniyor. |
+| Bağımsız UAT | 5 Pass / 0 Fail / 0 Blocked / 0 Not Run. 12.12.2026 kararı Koşullu Kabul. Test edilen aday 881e8f3. |
 
-[Final denetimi](FINAL_AUDIT_REPORT.md), [teslim takibi](FINAL_TESLIM_TAKIP.md), [katılımcı kaydı](06_Validation/DEGERLENDIRME_KAYDI.md) ve [UAT kaynak karşılaştırması](06_Validation/UAT_SENARYO_KARSILASTIRMASI.md) güncel durumun kaynaklarıdır. Tarihsel dosyalar [denetim öncesi arşivde](08_Final_Assessment/Archive/pre-denetim-1ec36f0) saklanır.
+[Final denetimi](FINAL_AUDIT_REPORT.md), [teslim takibi](FINAL_TESLIM_TAKIP.md), [katılımcı kaydı](06_Validation/DEGERLENDIRME_KAYDI.md) ve [UAT kaynak ve kapanış tablosu](06_Validation/UAT_GELISTIRICI_YANITI.md) güncel durumun kaynaklarıdır. Tarihsel dosyalar [denetim öncesi arşivde](08_Final_Assessment/Archive/pre-denetim-1ec36f0) saklanır.
 
 ## Sürümler ve lisanslar
 

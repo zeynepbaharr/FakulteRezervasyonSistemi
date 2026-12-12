@@ -2,8 +2,8 @@
 
 | İş | Gerekli kayıt |
 |---|---|
-| Bağımsız UAT | Ders sorumlusunca eşleştirilen grubun 5 senaryo sonucu, kanıt, geri bildirim ve kabul kararı |
-| İşveren onayı | Eray ve Tuna'dan tarihli SRS v1.0, Requirements Review kararları ve CR-03 onayı |
+| Bağımsız UAT | 5 Pass ve Koşullu Kabul kayıtlı. Koşulların kapatılması ve işverenin son karar teyidi bekleniyor. |
+| İşveren onayı | CR-03 tarihli beyanı mevcut. Onaylı bütünleşik SRS v1.0 ve Requirements Review kapanışı bekleniyor. |
 | Final gönderimi | Dersin teslim kanalındaki gönderim teyidi, depo URL'si, etiket ve güncel SHA |
 | Sunum | 17 Aralık'ta çalışan uygulama, canlı test, CI, iyileştirme örneği, kalite metrikleri ve iki öğrencinin bireysel açıklaması |
 

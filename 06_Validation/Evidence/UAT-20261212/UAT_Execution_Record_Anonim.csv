@@ -1,0 +1,6 @@
+Senaryo,AC,Sonuç,Tarih,Test edilen SHA,Gözlem,Kanıt sınırı,Kanıt
+UAT-01,AC-04.1,Pass,12.12.2026,881e8f362557131e1dd1f9be2fd8e1003f57c320,"14.00–16.00 rezervasyonu Aktif, numarası görünür, 14.00 ve 15.00 dilimleri Dolu.",Manuel tarayıcı boyutu teyit edilmedi.,M-01–M-04 ve salt okunur SQLite JSON.
+UAT-02,AC-05.1,Pass,12.12.2026,881e8f362557131e1dd1f9be2fd8e1003f57c320,"Sabit saat 15.00 iken 16.00 başlangıçlı kayıt iptal edildi, iki dilim Müsait.",İptal isteğinin ayrı zaman damgası mevcut değil. Sabit saat ve oturum bitiş kaydı destekliyor.,M-05–M-07 ve SQLite TXT.
+UAT-03,AC-07.1,Pass,12.12.2026,881e8f362557131e1dd1f9be2fd8e1003f57c320,"14.20 için 10 karakterlik talep oluştu, istenen durum ve doluluk doğrulandı.",Talep öncesi form görüntüsü yok.,M-08–M-09 ve SQLite TXT.
+UAT-04,AC-08.1,Pass,12.12.2026,881e8f362557131e1dd1f9be2fd8e1003f57c320,Onay durumu akademisyen geçmişinde ve öğrenci listesinde görüldü.,Tarihli değerlendirici beyanı ve sonradan eklenen ekranlar kullanıldı.,M-10–M-12 ve salt okunur SQLite JSON.
+UAT-05,AC-09.3,Pass,12.12.2026,881e8f362557131e1dd1f9be2fd8e1003f57c320,Oda kapatıldı ve iki kayıt yönetici tarafından iptal edildi. Doluluk kalmadı.,Eylemi bulmak için ChatGPT desteği alındı. Önizlemedeki sayı doğrulanmadı ve oda yeniden açılmadı.,M-13–M-16 ve salt okunur SQLite JSON.

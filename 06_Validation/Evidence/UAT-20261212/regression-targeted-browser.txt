@@ -1,0 +1,4 @@
+test_email_verification_browser_flow (apps.appointments.browser_tests.CampusBrowserTests.test_email_verification_browser_flow) ... ok
+Ran 1 test in 6.114s
+OK
+Browser: chromium 158.0.4370.61

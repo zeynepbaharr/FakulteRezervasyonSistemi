@@ -17,10 +17,10 @@
       }
     },
     "independent_uat": {
-      "pass": 0,
+      "pass": 5,
       "fail": 0,
       "blocked": 0,
-      "not_run": 5
+      "not_run": 0
     }
   },
   "requirements": [
@@ -2210,5 +2210,82 @@
       "final_status": "Pass",
       "method": "Önceden doğrulanmış teknik yürütme"
     }
-  ]
+  ],
+  "independent_uat": {
+    "tested_commit": "881e8f362557131e1dd1f9be2fd8e1003f57c320",
+    "decision": "Koşullu Kabul",
+    "cases": [
+      {
+        "id": "UAT-01",
+        "criterion": "AC-04.1",
+        "requirements": [
+          "FR-07"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "15.45–15.47",
+        "status": "Pass",
+        "expected": "14.00–16.00 için iki saatlik bireysel rezervasyon, numara, Aktif ve iki Dolu dilim.",
+        "observed": "14.00–16.00 rezervasyonu Aktif, numarası görünür, 14.00 ve 15.00 dilimleri Dolu.",
+        "limitation": "Manuel tarayıcı boyutu teyit edilmedi.",
+        "proof": "M-01–M-04 ve salt okunur SQLite JSON."
+      },
+      {
+        "id": "UAT-02",
+        "criterion": "AC-05.1",
+        "requirements": [
+          "FR-08",
+          "FR-09"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "Yaklaşık 15.51",
+        "status": "Pass",
+        "expected": "Tam 60 dakika kala iptal, İptal Edildi ve iki dilim Müsait.",
+        "observed": "Sabit saat 15.00 iken 16.00 başlangıçlı kayıt iptal edildi, iki dilim Müsait.",
+        "limitation": "İptal isteğinin ayrı zaman damgası mevcut değil. Sabit saat ve oturum bitiş kaydı destekliyor.",
+        "proof": "M-05–M-07 ve SQLite TXT."
+      },
+      {
+        "id": "UAT-03",
+        "criterion": "AC-07.1",
+        "requirements": [
+          "FR-11"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "15.56–15.58",
+        "status": "Pass",
+        "expected": "Yarın 14.20 diliminde tam 10 karakterlik konuda talep, Talep Edildi ve Dolu.",
+        "observed": "14.20 için 10 karakterlik talep oluştu, istenen durum ve doluluk doğrulandı.",
+        "limitation": "Talep öncesi form görüntüsü yok.",
+        "proof": "M-08–M-09 ve SQLite TXT."
+      },
+      {
+        "id": "UAT-04",
+        "criterion": "AC-08.1",
+        "requirements": [
+          "FR-12"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "16.01–16.02",
+        "status": "Pass",
+        "expected": "Akademisyenin onayı sonrası öğrencinin listesinde Onaylandı.",
+        "observed": "Onay durumu akademisyen geçmişinde ve öğrenci listesinde görüldü.",
+        "limitation": "Tarihli değerlendirici beyanı ve sonradan eklenen ekranlar kullanıldı.",
+        "proof": "M-10–M-12 ve salt okunur SQLite JSON."
+      },
+      {
+        "id": "UAT-05",
+        "criterion": "AC-09.3",
+        "requirements": [
+          "FR-15"
+        ],
+        "date": "12.12.2026",
+        "time_tr": "16.05–16.10",
+        "status": "Pass",
+        "expected": "Oda Kapalı ve iki aktif kayıt Yönetici Tarafından İptal.",
+        "observed": "Oda kapatıldı ve iki kayıt yönetici tarafından iptal edildi. Doluluk kalmadı.",
+        "limitation": "Eylemi bulmak için ChatGPT desteği alındı. Önizlemedeki sayı doğrulanmadı ve oda yeniden açılmadı.",
+        "proof": "M-13–M-16 ve salt okunur SQLite JSON."
+      }
+    ]
+  }
 }

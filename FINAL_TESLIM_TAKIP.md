@@ -19,8 +19,8 @@ Teslimde depo, mevcut `v1.1` etiketi ve güncel paket SHA'sını açıkça belir
 
 ## Açık işlemler
 
-1. Bağımsız grubun beş UAT sonucu, kanıtları ve kabul kararı.
-2. Eray ve Tuna'nın tarihli SRS v1.0, Requirements Review ve CR-03 onay kayıtları.
+1. Bağımsız beş UAT sonucu 5 Pass ve karar Koşullu Kabul olarak kaydedildi. [Kapanış tablosu](06_Validation/UAT_GELISTIRICI_YANITI.md) için işveren teyidi gerekiyor.
+2. CR-03 tarihli onay beyanı rapor s.18'de kayıtlı. Onaylı SRS v1.0 ve Requirements Review kapanış kaydı bekleniyor.
 3. Ekibin teslim kanalında final gönderimi ve 17 Aralık canlı sunumu.
 
 Görev başına hata adedi ölçülmedi. İlk plan ve kodun aynı ilk commit'te görünmesi tarihsel süreç sapması olarak denetimde yer alıyor. [Denetim ve puanlama](FINAL_AUDIT_REPORT.md).

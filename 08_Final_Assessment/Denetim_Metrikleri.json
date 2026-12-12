@@ -16,10 +16,10 @@
     }
   },
   "independent_uat": {
-    "pass": 0,
+    "pass": 5,
     "fail": 0,
     "blocked": 0,
-    "not_run": 5
+    "not_run": 0
   },
   "main_at_audit": "1ec36f02475775aa686035b66323abeffed64936",
   "main_ci": "https://github.com/zeynepbaharr/FakulteRezervasyonSistemi/actions/runs/48977094492",
@@ -70,14 +70,14 @@
     "product_per_kloc": 8.8255
   },
   "score": {
-    "estimate": 83,
+    "estimate": 88,
     "rubric_max": 100,
     "criteria": [
       [
         "Proje vizyonu ve SRS",
-        8,
+        9,
         10,
-        "Vizyon, özgün SRS ve CR-03 teknik revizyonu var. Onaylı SRS v1.0 bekleniyor."
+        "CR-03 tarihli işveren beyanı mevcut; onaylı bütünleşik SRS v1.0 bekleniyor."
       ],
       [
         "User Story, AC ve Use Case",
@@ -135,9 +135,9 @@
       ],
       [
         "Bağımsız UAT",
-        0,
+        4,
         5,
-        "Beş senaryo Not Run. Bağımsız grubun kanıtı ve kararı bekleniyor."
+        "Eski adayda beş manuel Pass ve tarihli Koşullu Kabul. Kanıt sınırlılıkları ve bağımsız kapanış açık."
       ],
       [
         "Hata yönetimi ve regresyon",
@@ -164,5 +164,38 @@
         "Katkı ve AI beyanları ile inceleme kayıtları mevcut. 17 Aralık canlı sunumu bekleniyor."
       ]
     ]
+  },
+  "uat_decision": {
+    "decision": "Koşullu Kabul",
+    "date": "12.12.2026",
+    "tested_commit": "881e8f362557131e1dd1f9be2fd8e1003f57c320"
+  },
+  "targeted_developer_regressions": {
+    "django": {
+      "run": 26,
+      "pass": 26,
+      "skip": 0,
+      "fail": 0
+    },
+    "local_configuration": {
+      "run": 4,
+      "pass": 3,
+      "skip": 1,
+      "fail": 0,
+      "skip_reason": "Windows koşusunda POSIX dosya kipi testi atlandı."
+    },
+    "chromium_edge": {
+      "run": 1,
+      "pass": 1,
+      "skip": 0,
+      "fail": 0
+    },
+    "kind": "Geliştirici regresyonu; bağımsız yeniden test değildir.",
+    "application_tree": "48d6b70de2189302948b318a79f87be2609d11b1",
+    "private_log_sha256": {
+      "targeted-django.txt": "f64944ac397f85f6cee9dafaa63418d8f67421e9f1a80e2f80c4e308de96f6d9",
+      "local-env.txt": "d32247eb3eaa635b6a22579a29d454548275d09cdd2b744d006090626486b894",
+      "targeted-browser.txt": "93e77ff733e5ece7dfbc2d8460fee9552cb0508aaef8623973986f5cd7b4dd5f"
+    }
   }
 }
