@@ -1,3 +1,9 @@
+# Güncel nihai karar
+
+İki işveren 12.12.2026 ortak beyanıyla KABUL verdi. Yeni bağımsız test yapılmadı; 5 Pass/0 Fail/0 Blocked/0 Not Run korundu. Önceki koşullar kabulü engellemeyen teknik takiplerdir. Onay: Evidence/Isveren-Final-20261212/Nihai_Kabul_Kaydi.md
+
+## Tarihsel Koşullu Kabul karşılığı
+
 # Koşullu kabul karşılığı ve geliştirici yanıtı
 
 ## Karar ve sürüm

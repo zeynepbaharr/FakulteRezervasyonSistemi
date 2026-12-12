@@ -1,10 +1,8 @@
-# Ekipten beklenen teslim kayıtları
+# Kalan işler
 
-| İş | Gerekli kayıt |
-|---|---|
-| Bağımsız UAT | 5 Pass ve Koşullu Kabul kayıtlı. Koşulların kapatılması ve işverenin son karar teyidi bekleniyor. |
-| İşveren onayı | CR-03 tarihli beyanı mevcut. Onaylı bütünleşik SRS v1.0 ve Requirements Review kapanışı bekleniyor. |
-| Final gönderimi | Dersin teslim kanalındaki gönderim teyidi, depo URL'si, etiket ve güncel SHA |
-| Sunum | 17 Aralık'ta çalışan uygulama, canlı test, CI, iyileştirme örneği, kalite metrikleri ve iki öğrencinin bireysel açıklaması |
+İşveren SRS v1.0/Review/CR-03 ve nihai Kabul tamam. Bağımsız UAT 5 Pass; yeniden bağımsız koşu yapılmadı. Onayları tekrar istemeyin.
 
-İki öğrencinin karşılıklı GitHub inceleme kayıtları, Zeynep'in son kişisel notu, gerçek Gmail teyidi ve beş ilk kullanım oturumu belgeli. Kullanılabilirlikte görev başına hata adedi ölçülmedi. Bu eksik, sıfır hata olarak doldurulmaz. GitHub'da test planı ve uygulama aynı ilk commit'tedir. [Denetim](FINAL_AUDIT_REPORT.md) ve [teslim takibi](FINAL_TESLIM_TAKIP.md).
+1. Son PR için merge kararı ve nihai teslim SHA kaydı.
+2. Eski v1.1 taşınmadan final sürüm/etiket sunum kararının verilmesi.
+3. Ders sistemine gönderim teyidi ve 17.12.2026 bireysel sunumu.
+4. KK-01–09 sınırları kabulü engellemeyen takipler: hata sayıları, bağımsız teknik tekrarlar, destekli keşif ve manuel önizleme/yeniden açma. Bunlar yapılmış gösterilmez.
