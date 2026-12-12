@@ -6,6 +6,8 @@
 
 ## Bağımsız kabul
 
+Güncel görevler [özgün kabul kriterleri karşılaştırmasında](UAT_SENARYO_KARSILASTIRMASI.md) yer alır. UAT-01 için iki saat ve iki dilim, UAT-02 için tam 60 dakika, UAT-03 için yarın 14.20 ve tam 10 karakter, UAT-05 için iki rezervasyon kullanılır.
+
 Senaryo adımları ve beklenen sonuçlar [UAT formunda](UAT_Report.pdf). Değerlendirici grup her senaryoyu sentetik hesaplarla çalıştırır. Her kanıtta senaryo ID, tarih ve sürüm bilgisi bulunur.
 
 | Senaryo | Kabul kriteri | Gözlenen sonuç | Pass / Fail | Kanıt | Geri bildirim |
