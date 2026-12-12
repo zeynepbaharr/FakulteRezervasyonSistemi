@@ -1,5 +1,21 @@
 # Nihai teslim denetimi
 
+## Güncel gerçek SMTP teyidi
+
+Gerçek Gmail SMTP sonucu - 12.12.2026
+
+CR03-SMTP-REAL-01: Pass. 5e9286e sürümünde normal öğrenci kayıt formundan Gmail SMTP (587 STARTTLS) gönderimi yapıldı; uygulama gönderim hatası göstermedi. Kullanıcı iletinin Gmail kutusuna ulaştığını, bağlantıyla adresini doğruladığını ve öğrenci hesabıyla giriş yaptığını bu görüşmede teyit etti. Posta kutusu, doğrulama ve giriş sonucunun kaynağı kullanıcı teyididir; otomasyonun posta kutusunu okuduğu iddia edilmez. Tam tamamlanma saati ve teslim gecikmesi ölçülmedi. Adres, parola, token veya SECRET_KEY raporlanmaz. Kanıt: Evidence/Final/gmail-real-confirmed.json.
+
+Geçerli/geçersiz/süresi dolmuş/tekrar token, kilit/pasiflik ve yeniden gönderme testleri korunur. Yeni gerçek kutu denemesi yalnız geçerli kayıt-link-giriş akışıdır; diğer negatif senaryolar mevcut otomatik testlerde Pass. Yerel gizli anahtar yalnız özel .env içinde yenilendi; Git/ZIP dışında kaldı. Bu raporlama güncellemesinde üretim kodu değişmedi.
+
+Korunan sonuçlar: PostgreSQL 197 Pass / 3 Skip / 0 Fail; SQLite 184 Pass / 16 Skip / 0 Fail (200 keşif). 21 Unit, 176 Integration ve 20 farklı System senaryosu. Dört ayrı yerel ayar testi Pass. PR #7 CI #38/#39 bütün işleriyle success. Satır %95,21, dal %84,19; ayrı AST deyim 1060/1111 = %95,41. Yöntem ve sınırlar korunur. Gerçek SMTP senaryosu 200 otomatik testin içine tekrar eklenmez; bir ayrı gerçek teslim doğrulamasıdır.
+
+Bağımsız UAT hâlâ 5 Not Run. Eray/Tuna sonuçları ve işveren SRS/Review/CR-03 onayları gelmedi. SMTP kullanıcı teyidi işveren kapsam onayı veya bağımsız UAT değildir. NFR-04 süreleri korunur; ilk kullanım, yardımsızlık, tarih/sürüm ve geri bildirim teyitleri eksiktir. Hoca erişimi kimliği ve bireysel sunum teyitleri açık kalır.
+
+Tahmini değerlendirme 81/100: System ve fonksiyonel olmayan testler 5/7 yerine 6/7. Yalnız gerçek SMTP teslimi/doğrulama kanıtı için +1; NFR-04 eksikliği nedeniyle tam puan verilmez. Diğer 14 kriter değişmedi, aynı kanıt tekrar puanlanmadı. Nihai not öğretim üyesine aittir.
+
+Aşağıdaki SMTP Not Run/teyit bekleniyor ifadeleri önceki tarihli durumdur.
+
 ## Devam kaydı - Gmail ve gönderilen UAT paketi
 
 Son tamamlanan uygulama/test commiti 135556b, PR #7. #36 push ve #37 PR CI bütün işleriyle başarılı. Önceki PostgreSQL 197 Pass/3 Skip, SQLite 184 Pass/16 Skip, AST deyim %95,41, satır %95,21 ve dal %84,19 değerleri korunur; bu devamda aynı tam koşular tekrar yapılmadı.
@@ -112,7 +128,7 @@ Yönergedeki tüm ana PDF/XLSX yolları mevcut; yeni SRS.pdf eklendi. 23 PDF'nin
 
 9. **Unit ve Integration: 8/8.** 18 Unit; 176 Integration Pass. DB/HTTP kullanan booking_rules Unit sayılmadı.
 
-10. **System ve fonksiyonel olmayan testler: 5/7.** 20 System iki tarayıcı; NFR-01 Pass. NFR-04 koşul teyidi ve gerçek SMTP eksik.
+10. **System ve fonksiyonel olmayan testler: 6/7.** 20 System iki tarayıcıda; NFR-01 Pass. Gmail gerçek teslimi, link doğrulaması ve öğrenci girişi kullanıcı teyidiyle Pass. NFR-04 koşul/geri bildirim teyidi bekler.
 
 11. **Bağımsız UAT: 0/5.** UAT_Report.pdf; 5 Given–When–Then hazır, 5 Not Run. Otomatik karşılıklar insan kabulü sayılmaz.
 
@@ -124,7 +140,7 @@ Yönergedeki tüm ana PDF/XLSX yolları mevcut; yeni SRS.pdf eklendi. 23 PDF'nin
 
 15. **Bireysel katkı ve sunum: 3/5.** Individual_Contributions.pdf; AI_Usage_Declaration.pdf; gerçek Git kayıtları. Her öğrencinin teyidi ve 17.12.2026 sunumu bekler.
 
-**Toplam: 80/100 tahmini (önceki 79/100; daha önce 78/100).** Önceki 78→79 artışı kod incelemesi kapanışı, son 79→80 artışı ayrı AST deyim ölçümü ve kapsam kanıtı içindir. UAT, işveren onayı, sunum veya kullanılabilirlik koşulları için yeni kanıt oluşmadığından diğer puanlar değiştirilmedi. Eksik insan kanıtları tamamlanmadan 100/100 iddiası yoktur. Nihai not Serap hocaya aittir.
+**Toplam: 81/100 tahmini (önceki 80/100; tarihsel 79/100 ve 78/100).** Önceki 78→79 artışı kod incelemesi kapanışı, son 79→80 artışı ayrı AST deyim ölçümü ve kapsam kanıtı içindir. UAT, işveren onayı, sunum veya kullanılabilirlik koşulları için yeni kanıt oluşmadığından diğer puanlar değiştirilmedi. Eksik insan kanıtları tamamlanmadan 100/100 iddiası yoktur. Nihai not Serap hocaya aittir.
 
 ## Sürüm, paket ve insan işlemleri
 

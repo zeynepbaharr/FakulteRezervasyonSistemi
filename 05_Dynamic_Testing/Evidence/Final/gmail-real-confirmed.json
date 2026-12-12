@@ -1,0 +1,21 @@
+{
+  "test_id": "CR03-SMTP-REAL-01",
+  "tested_commit": "5e9286e9fbd47ab622e3a7da03c30bb25f4b042e",
+  "provider": "Gmail SMTP",
+  "transport": "587 STARTTLS",
+  "registration_channel": "normal student UI",
+  "registration_submitted": true,
+  "send_failure_warning": false,
+  "mailbox_delivery": "Pass - user confirmed",
+  "email_verification": "Pass - user confirmed",
+  "post_verification_login": "Pass - user confirmed",
+  "confirmation_source": "User report; mailbox and final login not independently observed by automation",
+  "dispatch_time_utc": "2026-12-12T11:18:47.934877+00:00",
+  "confirmation_record_date": "2026-12-12",
+  "actual_confirmation_time": "not supplied",
+  "delivery_latency_seconds": null,
+  "independent_uat": false,
+  "nfr04_measurement": false,
+  "private_information_included": false,
+  "observer_note": "Waiting-page route assertion corrected to /eposta-bekleniyor/ from existing request log; no registration or email repeated."
+}

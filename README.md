@@ -218,3 +218,7 @@ Açık yerel başlatıcı `.env` dosyasını kabuk çalıştırmadan okur; üret
 ```
 
 `.env` değiştiğinde yerel sunucuyu yeniden başlatın. Alıcı aynı bilgisayarda `http://127.0.0.1:8003` adresinden doğrulamayı tamamlayabilir. Posta kutusuna ulaştığını kullanıcı teyit etmeden teslim Pass yazılmaz. Bu aşamada gerçek mesaj henüz gönderilmedi. Özel ayar okuyucusunun dört testi geçti; bunlar mevcut 200 uygulama testine eklenmez.
+
+### Gerçek Gmail sonucu
+
+CR03-SMTP-REAL-01, 5e9286e: Kullanıcı gerçek kutuya teslimi, bağlantıyla doğrulamayı ve öğrenci girişini teyit etti. Pass. Adres ve sırlar kaydedilmedi; bağımsız UAT veya işveren onayı değildir. Eski hazırlık bölümlerindeki henüz gönderilmedi/teyit bekleniyor ifadeleri tarihsel kayıttır.

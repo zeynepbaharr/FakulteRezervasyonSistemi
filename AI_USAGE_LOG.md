@@ -91,3 +91,7 @@ Codex/ChatGPT desteğiyle SMTP SSL/STARTTLS yapılandırma güvenliği ve 3 mock
 ## Gmail devam hazırlığı
 
 135556b ve başarılı PR #7 #36/#37 tekrar doğrulandı; aynı tam testler yinelenmedi. Özel .env 0600 izinle ve gitignore korumasıyla hazırlandı; sırlar okunarak çıktıya verilmedi. Kabuk değerlendirmeyen açık yerel yapılandırma okuyucusu ve dört sahte değerli yardımcı test eklendi. Orijinal UAT ZIP manifesti salt okunur okundu, source_commit ve hash kaydedildi; dosya değiştirilmedi. Gerçek gönderim, inbox teyidi ve bağımsız UAT/onaylar henüz gerçekleşmiş gösterilmez.
+
+## Gerçek SMTP kullanıcı teyidi
+
+Kullanıcı gerçek Gmail teslimini, link doğrulamasını ve öğrenci girişini bildirdi. Kaynakları ayrılarak anonim CR03-SMTP-REAL-01 kanıtına işlendi. Posta kutusu otomasyonla okunmadı; bağımsız UAT/onay veya NFR-04 sonucu üretilmedi. Gizli bilgiler, gerçek adresler ve tokenler kaydedilmedi. Kod değiştirilmedi; tahmin yalnız SMTP kanıtı için 80’den 81’e çıktı.
